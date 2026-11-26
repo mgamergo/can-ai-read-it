@@ -19,6 +19,7 @@ import { snapshotPool } from "./pools";
 import { ensureSettings } from "./settings";
 
 export const START_DELAY_MS = 15_000;
+export const EXCLUDED_KEPT = 2000;
 /** Printed estimate only, never enforced. The smoke test measured 1.25 (5 credits for 4 Sites); 1.4 leaves room for more Docs Surfaces. */
 export const EST_CREDITS_PER_SNAPSHOT_SITE = 1.4;
 
@@ -166,7 +167,8 @@ export const accept = internalMutation({
       cursor: a.cursor,
       claimed: [...claimed],
       excludedCount: snap.excludedCount + excluded.length,
-      excludedSample: [...snap.excludedSample, ...excluded].slice(0, 300),
+      // Enough room for every exclusion of a 1,200-Site list, which the "Not on the leaderboard" table shows.
+      excludedSample: [...snap.excludedSample, ...excluded].slice(0, EXCLUDED_KEPT),
     });
     return { accepted, full: accepted >= snap.limit };
   },

@@ -18,7 +18,7 @@ type Row = FunctionReturnType<typeof api.leaderboard.sites>["rows"][number];
 export type Tab = "sites" | "home" | "docs";
 type SortKey = "rank" | "domain" | "score" | "home" | "docs" | "industry";
 
-const PAGE = 20;
+export const PAGE = 20;
 const ALL = "all";
 
 function FilterSelect({ value, onChange, items, label }: { value: string; onChange: (v: string) => void; items: { value: string; label: string }[]; label: string }) {
@@ -55,7 +55,18 @@ function SortHead({ k, sort, onSort, children, className }: { k: SortKey; sort: 
 }
 
 /** The three leaderboards as one table with tabs. The tab is kept in the URL (`?tab=docs`) so it can be linked to. */
-export function Leaderboard({ board, initialTab = "sites", asPage = false }: { board: Preloaded<typeof api.leaderboard.sites>; initialTab?: Tab; asPage?: boolean }) {
+export function Leaderboard({
+  board,
+  initialTab = "sites",
+  asPage = false,
+  note,
+}: {
+  board: Preloaded<typeof api.leaderboard.sites>;
+  initialTab?: Tab;
+  asPage?: boolean;
+  /** A line under the description, e.g. a pointer to the Sites that couldn't be scored. */
+  note?: React.ReactNode;
+}) {
   const { rows, totals } = usePreloadedQuery(board);
   const [tab, setTabState] = useState<Tab>(initialTab);
   const Heading = asPage ? "h1" : "h2";
@@ -151,6 +162,7 @@ export function Leaderboard({ board, initialTab = "sites", asPage = false }: { b
                 ? "Every Site's homepage, scored on its own."
                 : `${totals.docs.toLocaleString()} developer docs, scored on their landing page.`}
           </p>
+          {note}
         </div>
         <Tabs value={tab} onValueChange={(v) => setTab(v as Tab)}>
           <TabsList className="h-9">
@@ -366,9 +378,9 @@ function pageItems(page: number, pages: number): (number | "gap")[] {
   return out;
 }
 
-function Pager({ page, pages, onPage }: { page: number; pages: number; onPage: (p: number) => void }) {
+export function Pager({ page, pages, onPage, label = "Leaderboard pages" }: { page: number; pages: number; onPage: (p: number) => void; label?: string }) {
   return (
-    <nav aria-label="Leaderboard pages" className="flex items-center gap-1">
+    <nav aria-label={label} className="flex items-center gap-1">
       <Button variant="outline" size="sm" onClick={() => onPage(page - 1)} disabled={page === 0} aria-label="Previous page">
         <ChevronLeftIcon />
         <span className="hidden sm:inline">Previous</span>

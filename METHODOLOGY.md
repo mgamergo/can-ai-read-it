@@ -119,6 +119,8 @@ When a Site's Surfaces give a bot different answers, the Site gets a **Mixed** b
 - **Featured:** 50 hand-picked Sites that matter to people building agents (agent sandboxes, AI labs and APIs, AI coding tools, developer platforms and frameworks, docs-heavy APIs). Entry Pages plus up to 25 pages.
 - **Community:** Sites added through a public Lookup. Entry Pages plus up to 10 pages. A Lookup can also be kept private; then it appears on no leaderboard or public page.
 
+Sites on the list that couldn't be scored are listed under the leaderboard, never in it, with the reason: the homepage refused a simple request, the domain redirects to another Site on the list, there's no website at the address, or our page reader isn't allowed to render it.
+
 Every result shows the date it was checked. A Lookup of a ranked Site reuses its scan if it's under 30 days old.
 
 ### Choosing Deep Pages

@@ -3,6 +3,8 @@ import { v } from "convex/values";
 import type { Doc } from "./_generated/dataModel";
 import { query } from "./_generated/server";
 import { INDUSTRIES } from "./lib/constants";
+import { CURATED } from "./lib/curated";
+import { type Rejection, classifyPreflight, failedScan, unreadable } from "./lib/rejections";
 import { AI_BOTS } from "./lib/robots";
 import { effectiveIndustry, listedSites, positions, sitePositions, snapshotScores } from "./results";
 import { readSettings } from "./settings";
@@ -170,6 +172,69 @@ export const stats = query({
       platforms,
       openness: { n: openBase.length },
       mixed: { count: mixedSites.length, ofWithDocs: openWithDocs.length, pct: pct(mixedSites.length, openWithDocs.length), examples: mixedSites.filter((s) => !s.hidden).slice(0, 8).map((s) => s.domain) },
+    };
+  },
+});
+
+/**
+ * Sites on the current Snapshot's list that aren't on the leaderboard, and why: turned away by the
+ * homepage preflight, refused by our page reader, no website, the same site as another one on the
+ * list, or a failed scan. Shown in their own table, never mixed into the rankings. Removal requests
+ * and hidden Sites are left out, as everywhere else.
+ */
+/** Position on the curated list, so tables keep the list's order; Sites not on it go last. */
+const listOrder = (domain: string) => CURATED.get(domain)?.order ?? Number.MAX_SAFE_INTEGER;
+
+export const rejected = query({
+  args: {},
+  handler: async (ctx) => {
+    const settings = await readSettings(ctx);
+    const snap = settings.currentSnapshotId ? await ctx.db.get(settings.currentSnapshotId) : null;
+    if (!snap) return null;
+    const sites = await ctx.db.query("sites").collect();
+    const listed = new Set(sites.filter((s) => s.label && !s.hidden && s.siteScore !== undefined).map((s) => s.domain));
+    const private_ = new Set([...(await ctx.db.query("blockedDomains").collect()).map((b) => b.domain), ...sites.filter((s) => s.hidden).map((s) => s.domain)]);
+
+    const found = new Map<string, Rejection>();
+    for (const e of snap.excludedSample) {
+      const r = classifyPreflight(e.reason);
+      if (r) found.set(e.domain, r);
+    }
+    const scans = await ctx.db
+      .query("scans")
+      .withIndex("by_snapshot", (q) => q.eq("snapshotId", snap._id))
+      .collect();
+    const bySite = new Map(sites.map((s) => [s.domain, s]));
+    for (const sc of scans) {
+      if (sc.status === "failed") found.set(sc.domain, failedScan(sc.error));
+      // Only this Snapshot's finished scans: an older scan's result says nothing about this run.
+      else if (sc.status === "done" && sc.siteScore === undefined) found.set(sc.domain, unreadable(bySite.get(sc.domain)?.homeRender));
+    }
+
+    const rows = [...found.entries()]
+      .filter(([domain]) => !listed.has(domain) && !private_.has(domain))
+      .map(([domain, r]) => {
+        const row = CURATED.get(domain);
+        // A redirect target that asked to be removed (or is hidden) isn't named.
+        const sameAs = r.sameAs && !private_.has(r.sameAs) ? r.sameAs : null;
+        return {
+          domain,
+          group: r.group,
+          what: r.sameAs && !sameAs ? "Redirects to another site" : r.what,
+          sameAs,
+          sameAsListed: sameAs ? listed.has(sameAs) : false,
+          industry: row?.industry ?? null,
+          list: row ? (row.group === "top" ? ("top1k" as const) : ("notable" as const)) : null,
+          trafficRank: row?.rank ?? null,
+        };
+      })
+      .sort((a, b) => listOrder(a.domain) - listOrder(b.domain) || a.domain.localeCompare(b.domain));
+    return {
+      snapshotName: snap.name,
+      listSize: snap.accepted + snap.excludedCount,
+      // Older Snapshots kept only their first 300 exclusions; then the table can't list them all.
+      incomplete: snap.excludedCount > snap.excludedSample.length,
+      rows,
     };
   },
 });
