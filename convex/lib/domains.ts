@@ -39,6 +39,7 @@ const PRIVATE_SUFFIXES = [
   "firebaseapp.com",
   "azurewebsites.net",
   "blogspot.com",
+  "js.org",
 ];
 
 export function publicSuffix(domain: string): string {
@@ -53,8 +54,9 @@ export function publicSuffix(domain: string): string {
 export function registrable(host: string): string {
   const h = host.toLowerCase().replace(/\.$/, "");
   const suf = publicSuffix(h);
+  if (h === suf) return h; // the host *is* a suffix, e.g. gov.uk or readthedocs.io
   const rest = h.slice(0, h.length - suf.length - 1).split(".").filter(Boolean);
-  if (!rest.length) return h; // the host *is* a suffix, e.g. gov.uk
+  if (!rest.length) return h;
   return `${rest[rest.length - 1]}.${suf}`;
 }
 

@@ -8,6 +8,12 @@ describe("domains", () => {
     expect(registrable("www.shop.example.com")).toBe("example.com");
     expect(registrable("news.bbc.co.uk")).toBe("bbc.co.uk");
     expect(registrable("acme.mintlify.app")).toBe("acme.mintlify.app");
+    expect(registrable("storybook.js.org")).toBe("storybook.js.org");
+  });
+  it("leaves a host that is itself a suffix alone", () => {
+    expect(registrable("readthedocs.io")).toBe("readthedocs.io");
+    expect(registrable("pages.dev")).toBe("pages.dev");
+    expect(registrable("gov.uk")).toBe("gov.uk");
   });
   it("normalizes what a visitor types", () => {
     expect(normalizeDomainInput("https://www.Stripe.com/docs?x=1")).toBe("stripe.com");
