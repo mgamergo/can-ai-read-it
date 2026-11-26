@@ -1,5 +1,6 @@
 // Public read queries: the Site Leaderboard, the Surface Leaderboards, chart data and the dataset.
 import { v } from "convex/values";
+import type { Doc } from "./_generated/dataModel";
 import { query } from "./_generated/server";
 import { INDUSTRIES } from "./lib/constants";
 import { AI_BOTS } from "./lib/robots";
@@ -48,6 +49,24 @@ export const sites = query({
 });
 
 const pct = (n: number, d: number) => (d ? Math.round((1000 * n) / d) / 10 : 0);
+
+type SiteDoc = Doc<"sites">;
+
+/**
+ * The three headline findings over a set of scored Sites and a set of checked Sites (Openness is
+ * read for every checked Site, including ones we couldn't score).
+ */
+function headlineOf(scored: SiteDoc[], checked: SiteDoc[]) {
+  const ratios = scored.map((s) => s.homeNoJsRatio).filter((r): r is number => typeof r === "number");
+  const withBots = checked.filter((s) => s.homeBots);
+  return {
+    n: scored.length,
+    opennessN: withBots.length,
+    needsJsPct: pct(ratios.filter((r) => r < 0.5).length, ratios.length),
+    blocksAnyAiBotPct: pct(withBots.filter((s) => Object.values(s.homeBots!).some((x) => x === "blocked")).length, withBots.length),
+    llmsTxtPct: pct(scored.filter((s) => s.homeLlms === "valid" || s.docsLlms === "valid").length, scored.length),
+  };
+}
 
 /**
  * Chart data. The headline charts use the current Snapshot's Sites (hidden ones included), because
@@ -125,8 +144,16 @@ export const stats = query({
     const blocksAny = openBase.filter((s) => s.homeBots && Object.values(s.homeBots).some((x) => x === "blocked")).length;
     const scores = base.map((s) => s.siteScore!).sort((a, b) => a - b);
 
+    // The same three findings over every Site on the leaderboards (Top 1k, Featured and Community),
+    // for the landing page, which talks about everything we've checked rather than the Snapshot alone.
+    const everyone = headlineOf(
+      all.filter((s) => s.label && !s.hidden),
+      checked.filter((s) => s.label && !s.hidden),
+    );
+
     return {
       snapshotName: name,
+      everyone,
       population: snap.length ? "snapshot" : "all",
       n,
       headline: {

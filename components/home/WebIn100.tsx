@@ -16,7 +16,7 @@ const SIDE = 10;
 
 /**
  * "If the web were 100 sites": one 10×10 grid that re-fills for each of the three headline
- * findings. Switching findings sends a wave across the grid from the top-left corner; the cells are
+ * findings, across every Site on the leaderboards (Top 1k, Featured and Community). Switching findings sends a wave across the grid from the top-left corner; the cells are
  * CSS transitions, so switching again mid-wave just redirects them.
  */
 export function WebIn100({ stats }: { stats: Stats }) {
@@ -24,15 +24,17 @@ export function WebIn100({ stats }: { stats: Stats }) {
   const [key, setKey] = useState<Key>("js");
   const ref = useRef<HTMLDivElement>(null);
   const seen = useInView(ref, onceInView);
-  if (!s.n) return null;
+  // Every Site on the leaderboards, not just the Snapshot: the landing page speaks for everything we've checked.
+  const e = s.everyone;
+  if (!e.n) return null;
 
-  const ofN = (n: number) => (s.population === "snapshot" ? `the top ${n.toLocaleString()} sites` : `the ${n.toLocaleString()} sites checked so far`);
+  const ofN = (n: number) => `the ${n.toLocaleString()} ${n === 1 ? "site" : "sites"} we've checked`;
   // Openness is read from robots.txt for every checked Site, including ones we couldn't score, so its base can be larger.
   const views: Record<Key, { tab: string; pct: number; of: string; text: string; note: string; href: string; more: string }> = {
     js: {
       tab: "Need JavaScript",
-      pct: s.headline.needsJsPct,
-      of: ofN(s.n),
+      pct: e.needsJsPct,
+      of: ofN(e.n),
       text: "show an AI agent less than half their homepage text unless it runs JavaScript.",
       note: "Many agents fetch plain HTML and never run scripts. What they don't get, they can't read.",
       href: "/findings#javascript",
@@ -40,8 +42,8 @@ export function WebIn100({ stats }: { stats: Stats }) {
     },
     blocks: {
       tab: "Block an AI bot",
-      pct: s.headline.blocksAnyAiBotPct,
-      of: ofN(s.openness.n),
+      pct: e.blocksAnyAiBotPct,
+      of: ofN(e.opennessN),
       text: "block at least one AI crawler in their robots.txt.",
       note: "Sites we couldn't score still count here. That's Openness: we report it next to the score and never inside it.",
       href: "/findings#bots",
@@ -49,8 +51,8 @@ export function WebIn100({ stats }: { stats: Stats }) {
     },
     llms: {
       tab: "Have llms.txt",
-      pct: s.headline.llmsTxtPct,
-      of: ofN(s.n),
+      pct: e.llmsTxtPct,
+      of: ofN(e.n),
       text: "publish a valid llms.txt, a plain-text map of the site written for AI agents.",
       note: "Checked on the homepage and, where there is one, on the docs.",
       href: "/findings#llms-txt",
