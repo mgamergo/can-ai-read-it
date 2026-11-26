@@ -16,7 +16,7 @@ import { snapshotPool } from "./pools";
 import { ensureSettings } from "./settings";
 
 export const START_DELAY_MS = 15_000;
-/** Measured in the smoke test; used only for the printed estimate, never for enforcement. */
+/** Printed estimate only, never enforced. The smoke test measured 1.25 (5 credits for 4 Sites); 1.4 leaves room for more Docs Surfaces. */
 export const EST_CREDITS_PER_SNAPSHOT_SITE = 1.4;
 
 export const start = internalMutation({
