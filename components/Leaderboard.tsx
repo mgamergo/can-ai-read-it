@@ -1,9 +1,9 @@
 "use client";
 import { type Preloaded, usePreloadedQuery } from "convex/react";
 import type { FunctionReturnType } from "convex/server";
-import { ArrowDownIcon, ArrowUpIcon, ChevronRightIcon, SearchIcon } from "lucide-react";
+import { ArrowDownIcon, ArrowUpIcon, ChevronLeftIcon, ChevronRightIcon, SearchIcon } from "lucide-react";
 import Link from "next/link";
-import { Fragment, useMemo, useState } from "react";
+import { Fragment, useMemo, useRef, useState } from "react";
 import { LabelBadge, OpennessBadge, PartBars, ScoreValue } from "@/components/Score";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -18,7 +18,7 @@ type Row = FunctionReturnType<typeof api.leaderboard.sites>["rows"][number];
 export type Tab = "sites" | "home" | "docs";
 type SortKey = "rank" | "domain" | "score" | "home" | "docs" | "industry";
 
-const PAGE = 50;
+const PAGE = 20;
 const ALL = "all";
 
 function FilterSelect({ value, onChange, items, label }: { value: string; onChange: (v: string) => void; items: { value: string; label: string }[]; label: string }) {
@@ -65,7 +65,9 @@ export function Leaderboard({ board, initialTab = "sites", asPage = false }: { b
   const [q, setQ] = useState("");
   const [sort, setSort] = useState<{ key: SortKey; dir: 1 | -1 }>({ key: "rank", dir: 1 });
   const [open, setOpen] = useState<string | null>(null);
-  const [shown, setShown] = useState(PAGE);
+  // The page belongs to one view of the list: any change of tab, filter, search or sort starts again at page 1.
+  const [paging, setPaging] = useState({ view: "", page: 0 });
+  const sectionRef = useRef<HTMLElement>(null);
 
   const industries = useMemo(() => [...new Set(rows.map((r) => r.industry).filter((x): x is string => !!x))].sort(), [rows]);
 
@@ -110,7 +112,6 @@ export function Leaderboard({ board, initialTab = "sites", asPage = false }: { b
 
   const setTab = (t: Tab) => {
     setTabState(t);
-    setShown(PAGE);
     setOpen(null);
     setSort({ key: "rank", dir: 1 });
     if (asPage) {
@@ -120,11 +121,24 @@ export function Leaderboard({ board, initialTab = "sites", asPage = false }: { b
       window.history.replaceState(window.history.state, "", url);
     }
   };
+  const view = [tab, industry, label, openness, q, sort.key, sort.dir].join("|");
+  const pages = Math.max(1, Math.ceil(list.length / PAGE));
+  const page = paging.view === view ? Math.min(paging.page, pages - 1) : 0;
+  const goTo = (p: number) => {
+    setPaging({ view, page: p });
+    setOpen(null);
+    // Bring the top of the table back into view when the new page starts above the fold.
+    const el = sectionRef.current;
+    if (el && el.getBoundingClientRect().top < 0) {
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      el.scrollIntoView({ block: "start", behavior: reduced ? "auto" : "smooth" });
+    }
+  };
   const onSort = (k: SortKey) => setSort((s) => (s.key === k ? { key: k, dir: s.dir === 1 ? -1 : 1 } : { key: k, dir: 1 }));
   const anyHosted = list.some((r) => r.docsHosted && r.docsScore !== null);
 
   return (
-    <section id="leaderboard" aria-labelledby="lb-title" className="mx-auto max-w-6xl px-4 sm:px-6">
+    <section ref={sectionRef} id="leaderboard" aria-labelledby="lb-title" className="mx-auto max-w-6xl scroll-mt-20 px-4 sm:px-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <Heading id="lb-title" className={cn("font-semibold tracking-tight", asPage ? "text-3xl sm:text-4xl" : "text-xl")}>
@@ -228,7 +242,7 @@ export function Leaderboard({ board, initialTab = "sites", asPage = false }: { b
                 </TableCell>
               </TableRow>
             )}
-            {list.slice(0, shown).map((r, i) => {
+            {list.slice(page * PAGE, page * PAGE + PAGE).map((r, i) => {
               const expanded = open === r.domain;
               return (
                 <Fragment key={r.domain}>
@@ -324,19 +338,71 @@ export function Leaderboard({ board, initialTab = "sites", asPage = false }: { b
       </div>
 
       <div className="mt-3 flex flex-wrap items-center justify-between gap-3 text-sm text-muted-foreground">
-        <span>
-          Showing {Math.min(shown, list.length).toLocaleString()} of {list.length.toLocaleString()}
+        <span className="tabular">
+          {list.length === 0
+            ? "No Sites"
+            : `Showing ${(page * PAGE + 1).toLocaleString()}–${Math.min(list.length, page * PAGE + PAGE).toLocaleString()} of ${list.length.toLocaleString()}`}
         </span>
-        {list.length > shown && (
-          <Button variant="outline" size="sm" onClick={() => setShown(shown + PAGE)}>
-            Show {Math.min(PAGE, list.length - shown)} more
-          </Button>
-        )}
+        {pages > 1 && <Pager page={page} pages={pages} onPage={goTo} />}
       </div>
       {anyHosted && tab !== "home" && (
         <p className="mt-3 text-xs text-muted-foreground">* Hosted Docs: the docs live on another domain and are credited to the Site that links to them as its own.</p>
       )}
     </section>
+  );
+}
+
+/** Page numbers with the first, the last and the neighbours of the current page; gaps become "…". */
+function pageItems(page: number, pages: number): (number | "gap")[] {
+  const keep = new Set([0, pages - 1, page - 1, page, page + 1].filter((p) => p >= 0 && p < pages));
+  // Fill a gap of exactly one page with that page rather than an ellipsis.
+  for (const p of [1, pages - 2]) if (keep.has(p - 1) && keep.has(p + 1)) keep.add(p);
+  const sorted = [...keep].sort((a, b) => a - b);
+  const out: (number | "gap")[] = [];
+  sorted.forEach((p, i) => {
+    if (i > 0 && p - sorted[i - 1] > 1) out.push("gap");
+    out.push(p);
+  });
+  return out;
+}
+
+function Pager({ page, pages, onPage }: { page: number; pages: number; onPage: (p: number) => void }) {
+  return (
+    <nav aria-label="Leaderboard pages" className="flex items-center gap-1">
+      <Button variant="outline" size="sm" onClick={() => onPage(page - 1)} disabled={page === 0} aria-label="Previous page">
+        <ChevronLeftIcon />
+        <span className="hidden sm:inline">Previous</span>
+      </Button>
+      {/* Phones: just "2 / 56". Wider screens: page numbers. */}
+      <span className="px-2 tabular sm:hidden" aria-live="polite">
+        {page + 1} / {pages}
+      </span>
+      <span className="hidden items-center gap-1 sm:flex">
+        {pageItems(page, pages).map((p, i) =>
+          p === "gap" ? (
+            <span key={`gap${i}`} className="px-1 text-muted-foreground" aria-hidden="true">
+              …
+            </span>
+          ) : (
+            <Button
+              key={p}
+              variant={p === page ? "secondary" : "ghost"}
+              size="sm"
+              className="min-w-7 tabular"
+              onClick={() => onPage(p)}
+              aria-label={`Page ${p + 1}`}
+              aria-current={p === page ? "page" : undefined}
+            >
+              {p + 1}
+            </Button>
+          ),
+        )}
+      </span>
+      <Button variant="outline" size="sm" onClick={() => onPage(page + 1)} disabled={page >= pages - 1} aria-label="Next page">
+        <span className="hidden sm:inline">Next</span>
+        <ChevronRightIcon />
+      </Button>
+    </nav>
   );
 }
 
