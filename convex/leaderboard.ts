@@ -57,17 +57,23 @@ const pct = (n: number, d: number) => (d ? Math.round((1000 * n) / d) / 10 : 0);
 export const stats = query({
   args: {},
   handler: async (ctx) => {
-    const all = (await ctx.db.query("sites").collect()).filter((s) => s.siteScore !== undefined && s.homeScore !== undefined);
+    const sites = await ctx.db.query("sites").collect();
+    const all = sites.filter((s) => s.siteScore !== undefined && s.homeScore !== undefined);
     const snap = all.filter((s) => s.inSnapshot);
     const base = snap.length ? snap : all.filter((s) => s.label);
     const n = base.length;
+    // Openness is read for free from robots.txt, so it counts every checked Site, including ones our
+    // page reader refused and that therefore have no score (DECISIONS-LOG 11).
+    const checked = sites.filter((s) => s.currentScanId && s.homeBots !== undefined);
+    const checkedSnap = checked.filter((s) => s.inSnapshot);
+    const openBase = snap.length ? checkedSnap : checked.filter((s) => s.label);
     const { name } = await snapshotScores(ctx);
 
     const bots = AI_BOTS.map((b) => {
       let blocked = 0;
       let partial = 0;
       let known = 0;
-      for (const s of base) {
+      for (const s of openBase) {
         if (!s.homeBots) continue;
         known++;
         const verdict = s.homeBots[b.token] ?? "allowed";
@@ -114,8 +120,9 @@ export const stats = query({
       .map(([platform, xs]) => ({ platform, count: xs.length, avg: Math.round((10 * xs.reduce((a, b) => a + b, 0)) / xs.length) / 10 }))
       .sort((a, b) => b.avg - a.avg);
 
-    const mixedSites = base.filter((s) => s.opennessMixed);
-    const blocksAny = base.filter((s) => s.homeBots && Object.values(s.homeBots).some((x) => x === "blocked")).length;
+    const mixedSites = openBase.filter((s) => s.opennessMixed);
+    const openWithDocs = openBase.filter((s) => s.docsUrl !== undefined);
+    const blocksAny = openBase.filter((s) => s.homeBots && Object.values(s.homeBots).some((x) => x === "blocked")).length;
     const scores = base.map((s) => s.siteScore!).sort((a, b) => a - b);
 
     return {
@@ -124,7 +131,7 @@ export const stats = query({
       n,
       headline: {
         needsJsPct: pct(needsJs, ratios.length),
-        blocksAnyAiBotPct: pct(blocksAny, base.filter((s) => s.homeBots).length),
+        blocksAnyAiBotPct: pct(blocksAny, openBase.filter((s) => s.homeBots).length),
         unrenderablePct: pct(unrenderable, n),
         medianScore: scores.length ? scores[Math.floor(scores.length / 2)] : null,
         llmsTxtPct: pct(base.filter((s) => s.homeLlms === "valid" || s.docsLlms === "valid").length, n),
@@ -134,7 +141,8 @@ export const stats = query({
       js,
       byIndustry,
       platforms,
-      mixed: { count: mixedSites.length, ofWithDocs: withDocs.length, pct: pct(mixedSites.length, withDocs.length), examples: mixedSites.filter((s) => !s.hidden).slice(0, 8).map((s) => s.domain) },
+      openness: { n: openBase.length },
+      mixed: { count: mixedSites.length, ofWithDocs: openWithDocs.length, pct: pct(mixedSites.length, openWithDocs.length), examples: mixedSites.filter((s) => !s.hidden).slice(0, 8).map((s) => s.domain) },
     };
   },
 });

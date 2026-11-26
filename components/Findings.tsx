@@ -199,7 +199,7 @@ export function Charts({ stats }: { stats: Preloaded<StatsQ> }) {
       </div>
       <Facts stats={stats} />
       <div className="mt-3 grid items-start gap-3 lg:grid-cols-2">
-        <ChartCard title="Who gets turned away" description="What each homepage's robots.txt tells each AI bot, as a share of homepages.">
+        <ChartCard title="Who gets turned away" description={`What the robots.txt on each of ${s.openness.n.toLocaleString()} homepages tells each AI bot. Sites we couldn't score still count here.`}>
           <LazyChart height={barsHeight(bots.length) + 30}>
             {(animate) => (
               <ChartContainer config={botConfig} className="aspect-auto w-full" style={{ height: barsHeight(bots.length) + 30 }}>
