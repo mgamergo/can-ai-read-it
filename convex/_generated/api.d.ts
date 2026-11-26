@@ -20,6 +20,7 @@ import type * as lib_curatedList from "../lib/curatedList.js";
 import type * as lib_deepPages from "../lib/deepPages.js";
 import type * as lib_domains from "../lib/domains.js";
 import type * as lib_exclusions from "../lib/exclusions.js";
+import type * as lib_rejections from "../lib/rejections.js";
 import type * as lib_robots from "../lib/robots.js";
 import type * as lib_scoring from "../lib/scoring.js";
 import type * as lib_snapshotList from "../lib/snapshotList.js";
@@ -55,6 +56,7 @@ declare const fullApi: ApiFromModules<{
   "lib/deepPages": typeof lib_deepPages;
   "lib/domains": typeof lib_domains;
   "lib/exclusions": typeof lib_exclusions;
+  "lib/rejections": typeof lib_rejections;
   "lib/robots": typeof lib_robots;
   "lib/scoring": typeof lib_scoring;
   "lib/snapshotList": typeof lib_snapshotList;
