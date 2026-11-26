@@ -14,7 +14,7 @@ export function LookupResult({ token }: { token: string }) {
       <div className="mx-auto grid max-w-6xl justify-items-start gap-4 px-4 py-16 sm:px-6">
         <h1 className="text-3xl font-semibold tracking-tight">No result at this link</h1>
         <p className="text-muted-foreground">Check that you copied the whole link.</p>
-        <Link href="/" className={buttonVariants()}>
+        <Link href="/leaderboard" className={buttonVariants()}>
           Back to the leaderboard
         </Link>
       </div>

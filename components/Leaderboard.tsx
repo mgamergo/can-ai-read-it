@@ -15,7 +15,7 @@ import { OPENNESS_LONG, hostOf } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 type Row = FunctionReturnType<typeof api.leaderboard.sites>["rows"][number];
-type Tab = "sites" | "home" | "docs";
+export type Tab = "sites" | "home" | "docs";
 type SortKey = "rank" | "domain" | "score" | "home" | "docs" | "industry";
 
 const PAGE = 50;
@@ -54,9 +54,11 @@ function SortHead({ k, sort, onSort, children, className }: { k: SortKey; sort: 
   );
 }
 
-export function Leaderboard({ board }: { board: Preloaded<typeof api.leaderboard.sites> }) {
+/** The three leaderboards as one table with tabs. The tab is kept in the URL (`?tab=docs`) so it can be linked to. */
+export function Leaderboard({ board, initialTab = "sites", asPage = false }: { board: Preloaded<typeof api.leaderboard.sites>; initialTab?: Tab; asPage?: boolean }) {
   const { rows, totals } = usePreloadedQuery(board);
-  const [tab, setTab] = useState<Tab>("sites");
+  const [tab, setTabState] = useState<Tab>(initialTab);
+  const Heading = asPage ? "h1" : "h2";
   const [industry, setIndustry] = useState(ALL);
   const [label, setLabel] = useState(ALL);
   const [openness, setOpenness] = useState(ALL);
@@ -106,6 +108,18 @@ export function Leaderboard({ board }: { board: Preloaded<typeof api.leaderboard
     });
   }, [rows, tab, industry, label, openness, q, sort]);
 
+  const setTab = (t: Tab) => {
+    setTabState(t);
+    setShown(PAGE);
+    setOpen(null);
+    setSort({ key: "rank", dir: 1 });
+    if (asPage) {
+      const url = new URL(window.location.href);
+      if (t === "sites") url.searchParams.delete("tab");
+      else url.searchParams.set("tab", t);
+      window.history.replaceState(window.history.state, "", url);
+    }
+  };
   const onSort = (k: SortKey) => setSort((s) => (s.key === k ? { key: k, dir: s.dir === 1 ? -1 : 1 } : { key: k, dir: 1 }));
   const anyHosted = list.some((r) => r.docsHosted && r.docsScore !== null);
 
@@ -113,10 +127,10 @@ export function Leaderboard({ board }: { board: Preloaded<typeof api.leaderboard
     <section id="leaderboard" aria-labelledby="lb-title" className="mx-auto max-w-6xl px-4 sm:px-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h2 id="lb-title" className="text-xl font-semibold tracking-tight">
-            {tab === "sites" ? "Site Leaderboard" : tab === "home" ? "Homepages" : "Docs"}
-          </h2>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <Heading id="lb-title" className={cn("font-semibold tracking-tight", asPage ? "text-3xl sm:text-4xl" : "text-xl")}>
+            {tab === "sites" ? "Site Leaderboard" : tab === "home" ? "Homepage Leaderboard" : "Docs Leaderboard"}
+          </Heading>
+          <p className={cn("mt-1 text-muted-foreground", asPage ? "mt-2" : "text-sm")}>
             {tab === "sites"
               ? `${totals.sites.toLocaleString()} Sites ranked by AI-Ready Score. Open a row to see its Surfaces.`
               : tab === "home"
@@ -124,7 +138,7 @@ export function Leaderboard({ board }: { board: Preloaded<typeof api.leaderboard
                 : `${totals.docs.toLocaleString()} developer docs, scored on their landing page.`}
           </p>
         </div>
-        <Tabs value={tab} onValueChange={(v) => (setTab(v as Tab), setShown(PAGE), setOpen(null), setSort({ key: "rank", dir: 1 }))}>
+        <Tabs value={tab} onValueChange={(v) => setTab(v as Tab)}>
           <TabsList className="h-9">
             <TabsTrigger value="sites" className="px-3">
               Sites

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ConvexClientProvider } from "@/components/ConvexClientProvider";
 import { Logo } from "@/components/Logo";
 import { LookupDialog } from "@/components/LookupBox";
+import { MotionProvider, NavLinks, NavTabs } from "@/components/NavLinks";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { SITE_URL } from "@/lib/format";
@@ -39,6 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="min-h-dvh">
         <ConvexClientProvider>
+          <MotionProvider>
           <TooltipProvider>
             <header className="sticky top-0 z-40 border-b bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
               <div className="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 sm:px-6">
@@ -47,16 +49,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   <span>Can AI Read It?</span>
                 </Link>
                 <nav aria-label="Main" className="ml-auto flex items-center gap-1 text-sm">
-                  <Link href="/#findings" className="hidden rounded-md px-2.5 py-1.5 text-muted-foreground transition-colors hover:text-foreground sm:block">
-                    Findings
-                  </Link>
-                  <Link href="/methodology" className="hidden rounded-md px-2.5 py-1.5 text-muted-foreground transition-colors hover:text-foreground sm:block">
-                    Methodology
-                  </Link>
+                  <NavLinks />
                   <LookupDialog />
                   <ThemeToggle />
                 </nav>
               </div>
+              <nav aria-label="Pages" className="mx-auto max-w-6xl">
+                <NavTabs />
+              </nav>
             </header>
             <main>{children}</main>
             <footer className="mt-24 border-t">
@@ -65,6 +65,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   Can AI Read It? scores how readable websites are for AI agents. Openness to AI crawlers is reported separately and never changes a score.
                 </p>
                 <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-2">
+                  <Link className="hover:text-foreground" href="/leaderboard">
+                    Leaderboard
+                  </Link>
+                  <Link className="hover:text-foreground" href="/findings">
+                    Findings
+                  </Link>
                   <Link className="hover:text-foreground" href="/methodology">
                     Methodology
                   </Link>
@@ -81,6 +87,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </div>
             </footer>
           </TooltipProvider>
+          </MotionProvider>
         </ConvexClientProvider>
       </body>
     </html>

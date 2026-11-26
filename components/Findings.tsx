@@ -105,9 +105,9 @@ export function Facts({ stats }: { stats: Preloaded<StatsQ> }) {
   );
 }
 
-function ChartCard({ title, description, children, className }: { title: string; description: string; children: React.ReactNode; className?: string }) {
+function ChartCard({ id, title, description, children, className }: { id?: string; title: string; description: string; children: React.ReactNode; className?: string }) {
   return (
-    <Card className={cn("min-w-0", className)}>
+    <Card id={id} className={cn("min-w-0 scroll-mt-20", className)}>
       <CardHeader>
         <CardTitle>{title}</CardTitle>
         <CardDescription>{description}</CardDescription>
@@ -164,9 +164,17 @@ const llmsConfig = {
 
 const singleConfig = { value: { label: "Value", color: "var(--chart-1)" } } satisfies ChartConfig;
 
-export function Charts({ stats }: { stats: Preloaded<StatsQ> }) {
+/** Every chart. On its own page (`asPage`) the title is the page's h1 and an empty index says so. */
+export function Charts({ stats, asPage = false }: { stats: Preloaded<StatsQ>; asPage?: boolean }) {
   const s = usePreloadedQuery(stats);
-  if (!s.n) return null;
+  const Heading = asPage ? "h1" : "h2";
+  if (!s.n)
+    return asPage ? (
+      <section className="mx-auto max-w-6xl px-4 sm:px-6">
+        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Findings</h1>
+        <p className="mt-2 text-muted-foreground">Nothing to chart yet: the first Snapshot hasn&rsquo;t run.</p>
+      </section>
+    ) : null;
 
   const bots = [...s.bots]
     .sort((a, b) => b.blockedPct + b.partialPct - (a.blockedPct + a.partialPct) || a.token.localeCompare(b.token))
@@ -188,18 +196,18 @@ export function Charts({ stats }: { stats: Preloaded<StatsQ> }) {
   const barsHeight = (n: number) => Math.max(120, n * 30 + 20);
 
   return (
-    <section id="findings" aria-labelledby="f-title" className="mx-auto mt-20 max-w-6xl scroll-mt-20 px-4 sm:px-6">
+    <section id="findings" aria-labelledby="f-title" className={cn("mx-auto max-w-6xl scroll-mt-20 px-4 sm:px-6", !asPage && "mt-20")}>
       <div className="mb-5">
-        <h2 id="f-title" className="text-xl font-semibold tracking-tight">
+        <Heading id="f-title" className={cn("font-semibold tracking-tight", asPage ? "text-3xl sm:text-4xl" : "text-xl")}>
           What we found
-        </h2>
-        <p className="mt-1 text-sm text-muted-foreground">
+        </Heading>
+        <p className={cn("text-muted-foreground", asPage ? "mt-2" : "mt-1 text-sm")}>
           {s.population === "snapshot" ? `Across ${s.snapshotName ?? "the Snapshot"}: ${s.n.toLocaleString()} Sites, hidden ones included.` : `Across all ${s.n.toLocaleString()} Sites checked so far.`}
         </p>
       </div>
       <Facts stats={stats} />
       <div className="mt-3 grid items-start gap-3 lg:grid-cols-2">
-        <ChartCard title="Who gets turned away" description={`What the robots.txt on each of ${s.openness.n.toLocaleString()} homepages tells each AI bot. Sites we couldn't score still count here.`}>
+        <ChartCard id="bots" title="Who gets turned away" description={`What the robots.txt on each of ${s.openness.n.toLocaleString()} homepages tells each AI bot. Sites we couldn't score still count here.`}>
           <LazyChart height={barsHeight(bots.length) + 30}>
             {(animate) => (
               <ChartContainer config={botConfig} className="aspect-auto w-full" style={{ height: barsHeight(bots.length) + 30 }}>
@@ -219,7 +227,7 @@ export function Charts({ stats }: { stats: Preloaded<StatsQ> }) {
         </ChartCard>
 
         <div className="grid gap-3">
-          <ChartCard title="llms.txt: docs lead, homepages lag" description="Share of each Surface with an llms.txt file.">
+          <ChartCard id="llms-txt" title="llms.txt: docs lead, homepages lag" description="Share of each Surface with an llms.txt file.">
             <LazyChart height={150}>
               {(animate) => (
                 <ChartContainer config={llmsConfig} className="aspect-auto h-[150px] w-full">
@@ -237,7 +245,7 @@ export function Charts({ stats }: { stats: Preloaded<StatsQ> }) {
             </LazyChart>
           </ChartCard>
 
-          <ChartCard title="How much text needs JavaScript" description="Homepages by the share of their text that is there without JavaScript. Left: almost nothing. Right: fully readable as plain HTML.">
+          <ChartCard id="javascript" title="How much text needs JavaScript" description="Homepages by the share of their text that is there without JavaScript. Left: almost nothing. Right: fully readable as plain HTML.">
             <LazyChart height={190}>
               {(animate) => (
                 <ChartContainer config={{ value: { label: "Homepages", color: "var(--chart-1)" } }} className="aspect-auto h-[190px] w-full">
@@ -256,7 +264,7 @@ export function Charts({ stats }: { stats: Preloaded<StatsQ> }) {
           </ChartCard>
         </div>
 
-        <ChartCard title="Score by industry" description="Average Site score per industry.">
+        <ChartCard id="industries" title="Score by industry" description="Average Site score per industry.">
           <LazyChart height={barsHeight(industries.length)}>
             {(animate) => (
               <ChartContainer config={{ ...singleConfig, value: { label: "Average score", color: "var(--chart-1)" } }} className="aspect-auto w-full" style={{ height: barsHeight(industries.length) }}>
@@ -274,7 +282,7 @@ export function Charts({ stats }: { stats: Preloaded<StatsQ> }) {
         </ChartCard>
 
         <div className="grid gap-3">
-          <ChartCard title="Which docs platforms read best" description="Average Docs score by platform, across every Site with docs.">
+          <ChartCard id="docs-platforms" title="Which docs platforms read best" description="Average Docs score by platform, across every Site with docs.">
             {platforms.length ? (
               <LazyChart height={barsHeight(platforms.length)}>
                 {(animate) => (
@@ -295,7 +303,7 @@ export function Charts({ stats }: { stats: Preloaded<StatsQ> }) {
             )}
           </ChartCard>
 
-          <ChartCard title="Mixed signals" description="Sites whose homepage and docs give AI bots different answers.">
+          <ChartCard id="mixed" title="Mixed signals" description="Sites whose homepage and docs give AI bots different answers.">
             <p className="text-4xl font-semibold tracking-tight">
               <CountUp value={s.mixed.count} />
             </p>
