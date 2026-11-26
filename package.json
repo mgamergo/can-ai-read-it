@@ -1,0 +1,39 @@
+{
+  "name": "can-ai-read-it",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.9"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "dev:convex": "convex dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p convex/tsconfig.json",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "scan:pilot": "convex run snapshot:start \"{\\\"limit\\\":50,\\\"pilot\\\":true}\"",
+    "scan:snapshot": "convex run snapshot:start \"{\\\"limit\\\":1000}\"",
+    "scan:featured": "convex run featured:start",
+    "scan:status": "convex run admin:status",
+    "seed": "convex run seed:all"
+  },
+  "dependencies": {
+    "@convex-dev/workpool": "^0.5.0",
+    "cheerio": "^1.2.0",
+    "convex": "^1.51.0",
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "eslint": "^10.15.0",
+    "eslint-config-next": "^16.4.6",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.0"
+  }
+}

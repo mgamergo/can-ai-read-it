@@ -1,0 +1,13 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# deps and builds
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+
+# local cache from the earlier CLI (plain-HTTP results, Tranco list). Not part of the repo.
+data/
