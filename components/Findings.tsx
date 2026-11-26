@@ -144,10 +144,18 @@ function pctFormatter(config: ChartConfig) {
   return PctRow;
 }
 
+// Allowed is a quiet neutral so the blocking stands out; it fills each bar to 100%.
 const botConfig = {
   blocked: { label: "Blocked", color: "var(--chart-1)" },
   partial: { label: "Partly blocked", color: "var(--chart-2)" },
+  allowed: { label: "Allowed", theme: { light: "oklch(0.9 0.01 264)", dark: "oklch(0.34 0.012 264)" } },
 } satisfies ChartConfig;
+
+/** Keeps legend items in the order the bars are stacked (Recharts sorts them alphabetically by default). */
+const stackOrder =
+  (keys: string[]) =>
+  (item: { dataKey?: unknown }): number =>
+    keys.indexOf(String(item.dataKey));
 
 const llmsConfig = {
   valid: { label: "Valid llms.txt", color: "var(--chart-1)" },
@@ -163,7 +171,13 @@ export function Charts({ stats }: { stats: Preloaded<StatsQ> }) {
   const bots = [...s.bots]
     .sort((a, b) => b.blockedPct + b.partialPct - (a.blockedPct + a.partialPct) || a.token.localeCompare(b.token))
     .slice(0, 12)
-    .map((b) => ({ token: b.token, blocked: b.blockedPct, partial: b.partialPct }));
+    .map((b) => ({
+      token: b.token,
+      blocked: b.blockedPct,
+      partial: b.partialPct,
+      // Homepages whose robots.txt couldn't be read are left out of `known`, so the three parts add up to 100%.
+      allowed: b.known ? Math.max(0, Math.round((100 - b.blockedPct - b.partialPct) * 10) / 10) : 0,
+    }));
   const llms = [
     { surface: "Homepages", valid: s.llms.homepages.valid, invalid: s.llms.homepages.invalid },
     { surface: "Docs", valid: s.llms.docs.valid, invalid: s.llms.docs.invalid },
@@ -185,7 +199,7 @@ export function Charts({ stats }: { stats: Preloaded<StatsQ> }) {
       </div>
       <Facts stats={stats} />
       <div className="mt-3 grid items-start gap-3 lg:grid-cols-2">
-        <ChartCard title="Who gets turned away" description="Share of homepages whose robots.txt blocks each AI bot.">
+        <ChartCard title="Who gets turned away" description="What each homepage's robots.txt tells each AI bot, as a share of homepages.">
           <LazyChart height={barsHeight(bots.length) + 30}>
             {(animate) => (
               <ChartContainer config={botConfig} className="aspect-auto w-full" style={{ height: barsHeight(bots.length) + 30 }}>
@@ -194,9 +208,10 @@ export function Charts({ stats }: { stats: Preloaded<StatsQ> }) {
                   <XAxis type="number" domain={[0, 100]} tickFormatter={(v) => `${v}%`} tickLine={false} axisLine={false} />
                   <YAxis type="category" dataKey="token" width={184} tickLine={false} axisLine={false} />
                   <ChartTooltip cursor={false} content={<ChartTooltipContent formatter={pctFormatter(botConfig)} />} />
-                  <ChartLegend content={<ChartLegendContent />} />
+                  <ChartLegend content={<ChartLegendContent />} itemSorter={stackOrder(["blocked", "partial", "allowed"])} />
                   <Bar dataKey="blocked" maxBarSize={22} stackId="a" fill="var(--color-blocked)" isAnimationActive={animate} animationDuration={900} />
-                  <Bar dataKey="partial" maxBarSize={22} stackId="a" fill="var(--color-partial)" radius={[0, 4, 4, 0]} isAnimationActive={animate} animationDuration={900} animationBegin={200} />
+                  <Bar dataKey="partial" maxBarSize={22} stackId="a" fill="var(--color-partial)" isAnimationActive={animate} animationDuration={900} animationBegin={200} />
+                  <Bar dataKey="allowed" maxBarSize={22} stackId="a" fill="var(--color-allowed)" radius={[0, 4, 4, 0]} isAnimationActive={animate} animationDuration={900} animationBegin={400} />
                 </BarChart>
               </ChartContainer>
             )}
@@ -213,7 +228,7 @@ export function Charts({ stats }: { stats: Preloaded<StatsQ> }) {
                     <XAxis type="number" domain={[0, 100]} tickFormatter={(v) => `${v}%`} tickLine={false} axisLine={false} />
                     <YAxis type="category" dataKey="surface" width={84} tickLine={false} axisLine={false} />
                     <ChartTooltip cursor={false} content={<ChartTooltipContent formatter={pctFormatter(llmsConfig)} />} />
-                    <ChartLegend content={<ChartLegendContent />} />
+                    <ChartLegend content={<ChartLegendContent />} itemSorter={stackOrder(["valid", "invalid"])} />
                     <Bar dataKey="valid" maxBarSize={22} stackId="a" fill="var(--color-valid)" isAnimationActive={animate} animationDuration={900} />
                     <Bar dataKey="invalid" maxBarSize={22} stackId="a" fill="var(--color-invalid)" radius={[0, 4, 4, 0]} isAnimationActive={animate} animationDuration={900} animationBegin={200} />
                   </BarChart>
