@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   description: "Every check, weight and formula behind the AI-Ready Score, and why Openness to AI crawlers is reported separately.",
 };
 
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 
 const D = POINTS.discoverability;
 const S = POINTS.structure;

@@ -7,7 +7,7 @@ import { displayFont } from "@/lib/ogFont";
 export const alt = "AI-Ready Score card";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const revalidate = 600;
+export const dynamic = "force-dynamic";
 
 // "stripe.com — AI-Ready 84 · #12 of 1,000" as a share card.
 export default async function Image({ params }: { params: Promise<{ domain: string }> }) {

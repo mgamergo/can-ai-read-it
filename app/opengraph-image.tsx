@@ -7,7 +7,7 @@ import { displayFont } from "@/lib/ogFont";
 export const alt = "Can AI read it? The leaderboard of how readable websites are for AI agents";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const revalidate = 600;
+export const dynamic = "force-dynamic";
 
 export default async function Image() {
   const card = await fetchQuery(api.leaderboard.card, {}).catch(() => null);

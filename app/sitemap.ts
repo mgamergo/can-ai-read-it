@@ -3,7 +3,7 @@ import type { MetadataRoute } from "next";
 import { api } from "@/convex/_generated/api";
 import { SITE_URL } from "@/lib/format";
 
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const sites = await fetchQuery(api.sites.listedDomains, {});

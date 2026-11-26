@@ -11,3 +11,4 @@ out/
 
 # local cache from the earlier CLI (plain-HTTP results, Tranco list). Not part of the repo.
 data/
+next-env.d.ts
