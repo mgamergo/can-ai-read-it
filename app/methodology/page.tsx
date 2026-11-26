@@ -18,13 +18,13 @@ export default async function Methodology() {
   const s = await fetchQuery(api.settings.publicSettings, {}).catch(() => null);
   const operators = [...new Set(AI_BOTS.map((b) => b.operator))];
   return (
-    <article className="wrap prose">
+    <article className="mx-auto max-w-3xl px-4 py-12 sm:px-6 text-[15px] leading-7 text-foreground/90 [&_h1]:text-4xl [&_h1]:font-semibold [&_h1]:tracking-tight [&_h1]:text-foreground [&_h1]:mb-6 [&_h2]:mt-12 [&_h2]:mb-3 [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:tracking-tight [&_h2]:text-foreground [&_h2]:scroll-mt-20 [&_h3]:mt-8 [&_h3]:mb-2 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:text-foreground [&_p]:mb-4 [&_ul]:mb-4 [&_ul]:list-disc [&_ul]:pl-5 [&_li]:mb-1.5 [&_a]:underline [&_a]:underline-offset-4 [&_b]:font-semibold [&_b]:text-foreground [&_table]:mb-6 [&_table]:w-full [&_table]:overflow-hidden [&_table]:rounded-lg [&_table]:border [&_table]:text-sm [&_td]:border-b [&_td]:px-3 [&_td]:py-2 [&_td:last-child]:w-16 [&_td:last-child]:text-right [&_td:last-child]:font-semibold [&_td:last-child]:tabular-nums">
       <h1>How scoring works</h1>
       <p>
         Can AI Read It? measures how <b>readable</b> a website is for an AI agent that actually tries to read it: can it retrieve the content, and understand it? Whether the site&rsquo;s
         policies <i>allow</i> AI crawlers is a separate question we call <b>Openness</b>. We show it next to the score and never mix it in.
       </p>
-      <p className="muted">Scoring version {SCORING_VERSION}. Every number on this page comes straight from the scoring code.</p>
+      <p className="text-sm text-muted-foreground">Scoring version {SCORING_VERSION}. Every number on this page comes straight from the scoring code.</p>
 
       <h2>What gets scored</h2>
       <ul>
@@ -87,7 +87,7 @@ export default async function Methodology() {
 
       <h3>2. Renderability</h3>
       <p>How much of the visible text is there without JavaScript, compared with the rendered page.</p>
-      <p className="formula">
+      <p className="my-4 rounded-lg border bg-muted/40 px-4 py-3 text-lg font-medium">
         {POINTS.renderability.full} × min(1, words without JS ÷ rendered words ÷ {POINTS.renderability.fullAtRatio})
       </p>
       <p>
@@ -142,7 +142,7 @@ export default async function Methodology() {
 
       <h2>From pages to Sites</h2>
       <p>A Surface&rsquo;s score is its Entry Page&rsquo;s score. A Site&rsquo;s score is:</p>
-      <p className="formula">Home + 0.5 × max(0, Docs − Home)</p>
+      <p className="my-4 rounded-lg border bg-muted/40 px-4 py-3 text-lg font-medium">Home + 0.5 × max(0, Docs − Home)</p>
       <p>
         or just Home when there are no docs. <b>Adding a front door for agents can never lower your score:</b> good docs lift a Site by half of how much better they are than the homepage,
         and weaker docs don&rsquo;t pull it down.

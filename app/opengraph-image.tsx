@@ -18,11 +18,11 @@ export default async function Image() {
   const sizes = [64, 46, 36, 30, 26];
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", background: "#f3f6ff", color: "#10173d", padding: 48, fontFamily: font ? "Bricolage" : undefined }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", background: "#f4f5f8", color: "#10173d", padding: 48, fontFamily: font ? "Geist" : undefined }}>
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", background: "#fff", borderRadius: 28, padding: "36px 40px", width: 560 }}>
           <div style={{ display: "flex", fontSize: 150, fontWeight: 800, letterSpacing: 14, lineHeight: 1 }}>CAN</div>
           <div style={{ display: "flex", fontSize: 92, fontWeight: 800, letterSpacing: 8, lineHeight: 1.05 }}>AI READ</div>
-          <div style={{ display: "flex", fontSize: 62, fontWeight: 800, letterSpacing: 6, color: "#2335f5", lineHeight: 1.15 }}>IT?</div>
+          <div style={{ display: "flex", fontSize: 62, fontWeight: 800, letterSpacing: 6, color: "#3b4fd8", lineHeight: 1.15 }}>IT?</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", marginLeft: 48, flex: 1 }}>
           {top.length ? (
@@ -39,6 +39,6 @@ export default async function Image() {
         </div>
       </div>
     ),
-    { ...size, fonts: font ? [{ name: "Bricolage", data: font, weight: 800 }] : undefined },
+    { ...size, fonts: font ? [{ name: "Geist", data: font, weight: 800 }] : undefined },
   );
 }

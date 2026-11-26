@@ -1,10 +1,15 @@
 "use client";
 import { useConvex } from "convex/react";
 import type { FunctionReturnType } from "convex/server";
+import { SearchIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
 import { api } from "@/convex/_generated/api";
 import { LABEL_TEXT } from "@/lib/format";
+import { cn } from "@/lib/utils";
 import { Turnstile } from "./Turnstile";
 
 type Check = Extract<FunctionReturnType<typeof api.lookups.check>, { ok: true }>;
@@ -14,7 +19,7 @@ type Visibility = "public" | "private";
  * The Lookup flow: type a domain → (if the Site isn't ranked yet) choose leaderboard or private →
  * pass Turnstile → the scan starts and you land on its result page.
  */
-export function LookupBox() {
+export function LookupBox({ onStarted }: { onStarted?: () => void }) {
   const convex = useConvex();
   const router = useRouter();
   const [input, setInput] = useState("");
@@ -54,8 +59,10 @@ export function LookupBox() {
         body: JSON.stringify({ domain: check.domain, visibility: check.ranked ? undefined : visibility, turnstileToken: token }),
       });
       const j = (await r.json()) as { ok: boolean; token?: string; message?: string };
-      if (j.ok && j.token) router.push(`/lookup/${j.token}`);
-      else {
+      if (j.ok && j.token) {
+        onStarted?.();
+        router.push(`/lookup/${j.token}`);
+      } else {
         setError(j.message ?? "The Lookup didn't start. Try again.");
         setBusy(false);
       }
@@ -69,14 +76,14 @@ export function LookupBox() {
   const ready = !!check && !!token && (ranked || !!visibility);
 
   return (
-    <div className="lookup" id="lookup">
-      <form onSubmit={onCheck} aria-label="Check a site">
+    <div className="grid gap-4">
+      <form onSubmit={onCheck} aria-label="Check a site" className="flex gap-2">
         <label htmlFor="domain" className="sr-only">
           Domain
         </label>
-        <input
+        <Input
           id="domain"
-          className="field"
+          className="h-10 text-base"
           inputMode="url"
           autoComplete="off"
           spellCheck={false}
@@ -87,46 +94,79 @@ export function LookupBox() {
             setCheck(null);
           }}
         />
-        <button className="btn" type="submit" disabled={busy || !input.trim()}>
-          Check a site
-        </button>
+        <Button type="submit" size="lg" className="h-10 px-4" disabled={busy || !input.trim()}>
+          Next
+        </Button>
       </form>
 
       {check && (
-        <div className="choice">
+        <div className="grid gap-3">
           {ranked ? (
-            <p>
-              <b>{check.domain}</b> is already on the leaderboard ({check.label ? LABEL_TEXT[check.label] : ""}).{" "}
-              {check.fresh ? "We'll show its scan from the last 30 days, and add a page-by-page check if it doesn't have one yet." : "Its last scan is over 30 days old, so we'll check it again."}
+            <p className="text-muted-foreground">
+              <span className="font-medium text-foreground">{check.domain}</span> is already on the leaderboard ({check.label ? LABEL_TEXT[check.label] : ""}).{" "}
+              {check.fresh ? "We'll show its scan from the last 30 days, adding a page-by-page check if it doesn't have one yet." : "Its last scan is over 30 days old, so we'll check it again."}
             </p>
           ) : (
             <>
-              <p>
-                <b>Before we look at {check.domain}:</b> should the result join the leaderboard, or stay private?
+              <p className="text-muted-foreground">
+                Should the result for <span className="font-medium text-foreground">{check.domain}</span> join the leaderboard, or stay private?
               </p>
-              <div className="choice-opts">
-                <button type="button" className="opt" aria-pressed={visibility === "public"} onClick={() => setVisibility("public")}>
-                  <b>Join the leaderboard</b>
-                  <span>Gets a public page and a rank, labeled Community.</span>
-                </button>
-                <button type="button" className="opt" aria-pressed={visibility === "private"} onClick={() => setVisibility("private")}>
-                  <b>Keep it private</b>
-                  <span>Only people with the result link can see it.</span>
-                </button>
+              <div className="grid gap-2 sm:grid-cols-2" role="radiogroup" aria-label="Visibility">
+                {(
+                  [
+                    ["public", "Join the leaderboard", "Gets a public page and a rank, labeled Community."],
+                    ["private", "Keep it private", "Only people with the result link can see it."],
+                  ] as const
+                ).map(([v, title, text]) => (
+                  <button
+                    key={v}
+                    type="button"
+                    role="radio"
+                    aria-checked={visibility === v}
+                    onClick={() => setVisibility(v)}
+                    className={cn(
+                      "rounded-lg border p-3 text-left transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                      visibility === v ? "border-brand bg-brand/5" : "hover:bg-muted",
+                    )}
+                  >
+                    <span className="block font-medium">{title}</span>
+                    <span className="mt-0.5 block text-xs text-muted-foreground">{text}</span>
+                  </button>
+                ))}
               </div>
             </>
           )}
           <Turnstile onToken={setToken} />
-          <button className="btn" type="button" onClick={onStart} disabled={!ready || busy}>
+          <Button size="lg" className="h-10" onClick={onStart} disabled={!ready || busy}>
             {busy ? "Starting…" : `Check ${check.domain}`}
-          </button>
+          </Button>
         </div>
       )}
       {error && (
-        <p className="notice err" role="alert">
+        <p className="rounded-lg bg-destructive/10 px-3 py-2 text-destructive" role="alert">
           {error}
         </p>
       )}
     </div>
+  );
+}
+
+/** The header button that opens the Lookup flow. */
+export function LookupDialog() {
+  const [open, setOpen] = useState(false);
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger render={<Button size="sm" className="ml-1 gap-1.5" />}>
+        <SearchIcon />
+        Check a site
+      </DialogTrigger>
+      <DialogContent className="sm:max-w-md">
+        <DialogHeader>
+          <DialogTitle>Check a site</DialogTitle>
+          <DialogDescription>We read it the way an AI agent would and score it from 0 to 100. It takes a minute or two.</DialogDescription>
+        </DialogHeader>
+        <LookupBox onStarted={() => setOpen(false)} />
+      </DialogContent>
+    </Dialog>
   );
 }

@@ -1,225 +1,362 @@
 "use client";
 import { type Preloaded, usePreloadedQuery } from "convex/react";
 import type { FunctionReturnType } from "convex/server";
+import { ArrowDownIcon, ArrowUpIcon, ChevronRightIcon, SearchIcon } from "lucide-react";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
+import { LabelBadge, OpennessBadge, PartBars, ScoreValue } from "@/components/Score";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { api } from "@/convex/_generated/api";
-import { LABEL_TEXT, OPENNESS_TEXT, band, fmtScore, hostOf } from "@/lib/format";
+import { OPENNESS_LONG, hostOf } from "@/lib/format";
+import { cn } from "@/lib/utils";
 
 type Row = FunctionReturnType<typeof api.leaderboard.sites>["rows"][number];
 type Tab = "sites" | "home" | "docs";
-type Parts = NonNullable<Row["homeParts"]>;
+type SortKey = "rank" | "domain" | "score" | "home" | "docs" | "industry";
 
 const PAGE = 50;
+const ALL = "all";
 
-export function PartBars({ parts }: { parts: Parts | null }) {
-  if (!parts) return <span className="bars" />;
-  const list: [string, number][] = [
-    ["Discoverability", parts.discoverability],
-    ["Renderability", parts.renderability],
-    ["Structure", parts.structure],
-    ["Signal-to-noise", parts.signal],
-  ];
+function FilterSelect({ value, onChange, items, label }: { value: string; onChange: (v: string) => void; items: { value: string; label: string }[]; label: string }) {
   return (
-    <span className="bars" aria-label={list.map(([n, v]) => `${n} ${Math.round(v)} of 25`).join(", ")}>
-      {list.map(([n, v]) => (
-        <i key={n} title={`${n}: ${Math.round(v)}/25`}>
-          <b style={{ width: `${(v / 25) * 100}%`, background: band((v / 25) * 100).color }} />
-        </i>
-      ))}
-    </span>
+    <Select value={value} onValueChange={(v) => onChange((v as string | null) ?? ALL)} items={items}>
+      <SelectTrigger aria-label={label} className="h-9 min-w-36 shrink-0 bg-background">
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent>
+        {items.map((i) => (
+          <SelectItem key={i.value} value={i.value}>
+            {i.label}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
   );
 }
 
-export function ScoreNum({ score, className = "score-big" }: { score: number | null; className?: string }) {
+function SortHead({ k, sort, onSort, children, className }: { k: SortKey; sort: { key: SortKey; dir: 1 | -1 }; onSort: (k: SortKey) => void; children: React.ReactNode; className?: string }) {
+  const active = sort.key === k;
   return (
-    <span className={className} style={{ color: score === null ? "var(--ink-3)" : band(score).color }}>
-      {fmtScore(score)}
-    </span>
+    <TableHead className={className} aria-sort={active ? (sort.dir === 1 ? "ascending" : "descending") : "none"}>
+      <button
+        type="button"
+        onClick={() => onSort(k)}
+        className={cn("inline-flex items-center gap-1 rounded-sm font-medium outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50", active && "text-foreground")}
+      >
+        {children}
+        {active ? sort.dir === 1 ? <ArrowUpIcon className="size-3.5" /> : <ArrowDownIcon className="size-3.5" /> : null}
+      </button>
+    </TableHead>
   );
 }
 
 export function Leaderboard({ board }: { board: Preloaded<typeof api.leaderboard.sites> }) {
   const { rows, totals } = usePreloadedQuery(board);
   const [tab, setTab] = useState<Tab>("sites");
-  const [industry, setIndustry] = useState("");
-  const [label, setLabel] = useState("");
-  const [openness, setOpenness] = useState("");
+  const [industry, setIndustry] = useState(ALL);
+  const [label, setLabel] = useState(ALL);
+  const [openness, setOpenness] = useState(ALL);
   const [q, setQ] = useState("");
+  const [sort, setSort] = useState<{ key: SortKey; dir: 1 | -1 }>({ key: "rank", dir: 1 });
   const [open, setOpen] = useState<string | null>(null);
   const [shown, setShown] = useState(PAGE);
 
   const industries = useMemo(() => [...new Set(rows.map((r) => r.industry).filter((x): x is string => !!x))].sort(), [rows]);
 
+  const rankOf = (r: Row) => (tab === "sites" ? r.rank : tab === "home" ? r.homeRank : r.docsRank);
+  const scoreOf = (r: Row) => (tab === "sites" ? r.siteScore : tab === "home" ? r.homeScore : r.docsScore);
+
   const list = useMemo(() => {
+    const rank = (r: Row) => (tab === "sites" ? r.rank : tab === "home" ? r.homeRank : (r.docsRank ?? 1e9));
+    const score = (r: Row) => (tab === "sites" ? r.siteScore : tab === "home" ? r.homeScore : (r.docsScore ?? -1));
     const filtered = rows.filter((r) => {
       if (tab === "docs" && r.docsScore === null) return false;
-      if (industry && r.industry !== industry) return false;
-      if (label && r.label !== label) return false;
+      if (industry !== ALL && r.industry !== industry) return false;
+      if (label !== ALL && r.label !== label) return false;
       if (openness === "mixed" && !r.opennessMixed) return false;
-      if (openness && openness !== "mixed") {
-        const o = tab === "docs" ? r.docsOpenness : r.homeOpenness;
-        if (o !== openness) return false;
-      }
+      if (openness !== ALL && openness !== "mixed" && (tab === "docs" ? r.docsOpenness : r.homeOpenness) !== openness) return false;
       if (q && !r.domain.includes(q.trim().toLowerCase())) return false;
       return true;
     });
-    const rankOf = (r: Row) => (tab === "sites" ? r.rank : tab === "home" ? r.homeRank : (r.docsRank ?? 1e9));
-    return filtered.sort((a, b) => rankOf(a) - rankOf(b) || a.domain.localeCompare(b.domain));
-  }, [rows, tab, industry, label, openness, q]);
+    const value = (r: Row): number | string => {
+      switch (sort.key) {
+        case "rank":
+          return rank(r);
+        case "domain":
+          return r.domain;
+        case "score":
+          return -score(r);
+        case "home":
+          return -r.homeScore;
+        case "docs":
+          return -(r.docsScore ?? -1);
+        case "industry":
+          return r.industry ?? "~";
+      }
+    };
+    return filtered.sort((a, b) => {
+      const va = value(a);
+      const vb = value(b);
+      const c = typeof va === "number" && typeof vb === "number" ? va - vb : String(va).localeCompare(String(vb));
+      return c * sort.dir || rank(a) - rank(b);
+    });
+  }, [rows, tab, industry, label, openness, q, sort]);
 
-  const scoreOf = (r: Row) => (tab === "sites" ? r.siteScore : tab === "home" ? r.homeScore : r.docsScore);
-  const rankOf = (r: Row) => (tab === "sites" ? r.rank : tab === "home" ? r.homeRank : r.docsRank);
-  const partsOf = (r: Row) => (tab === "docs" ? r.docsParts : r.homeParts);
+  const onSort = (k: SortKey) => setSort((s) => (s.key === k ? { key: k, dir: s.dir === 1 ? -1 : 1 } : { key: k, dir: 1 }));
   const anyHosted = list.some((r) => r.docsHosted && r.docsScore !== null);
 
   return (
-    <section id="leaderboard" className="wrap" aria-labelledby="lb-title">
-      <div className="sec-head">
+    <section id="leaderboard" aria-labelledby="lb-title" className="mx-auto max-w-6xl px-4 sm:px-6">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h2 id="lb-title">{tab === "sites" ? "Site Leaderboard" : tab === "home" ? "Homepages" : "Docs"}</h2>
-          <p className="muted">
+          <h2 id="lb-title" className="text-xl font-semibold tracking-tight">
+            {tab === "sites" ? "Site Leaderboard" : tab === "home" ? "Homepages" : "Docs"}
+          </h2>
+          <p className="mt-1 text-sm text-muted-foreground">
             {tab === "sites"
-              ? `${totals.sites.toLocaleString()} Sites, ranked by AI-Ready Score. Open a row to see its Surfaces.`
+              ? `${totals.sites.toLocaleString()} Sites ranked by AI-Ready Score. Open a row to see its Surfaces.`
               : tab === "home"
                 ? "Every Site's homepage, scored on its own."
                 : `${totals.docs.toLocaleString()} developer docs, scored on their landing page.`}
           </p>
         </div>
-        <div className="tabs" role="tablist" aria-label="Leaderboard">
-          {(
-            [
-              ["sites", "Sites"],
-              ["home", "Homepages"],
-              ["docs", "Docs"],
-            ] as const
-          ).map(([k, t]) => (
-            <button key={k} role="tab" aria-selected={tab === k} onClick={() => (setTab(k), setShown(PAGE), setOpen(null))}>
-              {t}
-            </button>
-          ))}
+        <Tabs value={tab} onValueChange={(v) => (setTab(v as Tab), setShown(PAGE), setOpen(null), setSort({ key: "rank", dir: 1 }))}>
+          <TabsList className="h-9">
+            <TabsTrigger value="sites" className="px-3">
+              Sites
+            </TabsTrigger>
+            <TabsTrigger value="home" className="px-3">
+              Homepages
+            </TabsTrigger>
+            <TabsTrigger value="docs" className="px-3">
+              Docs
+            </TabsTrigger>
+          </TabsList>
+        </Tabs>
+      </div>
+
+      <div className="mt-4 flex flex-wrap items-center gap-2">
+        <div className="relative w-full sm:w-64">
+          <SearchIcon className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Input aria-label="Find a site" placeholder="Find a site" value={q} onChange={(e) => setQ(e.target.value)} className="h-9 pl-8" />
+        </div>
+        <div className="-mx-4 flex w-[calc(100%+2rem)] gap-2 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:w-auto sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden">
+        <FilterSelect label="Industry" value={industry} onChange={setIndustry} items={[{ value: ALL, label: "All industries" }, ...industries.map((i) => ({ value: i, label: i }))]} />
+        <FilterSelect
+          label="Label"
+          value={label}
+          onChange={setLabel}
+          items={[
+            { value: ALL, label: "All labels" },
+            { value: "top1k", label: "Top 1k" },
+            { value: "featured", label: "Featured" },
+            { value: "community", label: "Community" },
+          ]}
+        />
+        <FilterSelect
+          label="Openness"
+          value={openness}
+          onChange={setOpenness}
+          items={[
+            { value: ALL, label: "Any Openness" },
+            { value: "open", label: "Open to AI bots" },
+            { value: "partial", label: "Partly open" },
+            { value: "closed", label: "Closed to AI bots" },
+            { value: "mixed", label: "Mixed signals" },
+          ]}
+        />
         </div>
       </div>
 
-      <div className="filters">
-        <label className="sr-only" htmlFor="f-q">
-          Find a site
-        </label>
-        <input id="f-q" placeholder="Find a site" value={q} onChange={(e) => setQ(e.target.value)} />
-        <label className="sr-only" htmlFor="f-ind">
-          Industry
-        </label>
-        <select id="f-ind" value={industry} onChange={(e) => setIndustry(e.target.value)}>
-          <option value="">All industries</option>
-          {industries.map((i) => (
-            <option key={i}>{i}</option>
-          ))}
-        </select>
-        <label className="sr-only" htmlFor="f-label">
-          Label
-        </label>
-        <select id="f-label" value={label} onChange={(e) => setLabel(e.target.value)}>
-          <option value="">Top 1k, Featured and Community</option>
-          <option value="top1k">Top 1k</option>
-          <option value="featured">Featured</option>
-          <option value="community">Community</option>
-        </select>
-        <label className="sr-only" htmlFor="f-open">
-          Openness
-        </label>
-        <select id="f-open" value={openness} onChange={(e) => setOpenness(e.target.value)}>
-          <option value="">Any Openness</option>
-          <option value="open">Open to AI bots</option>
-          <option value="partial">Partly open</option>
-          <option value="closed">Closed to AI bots</option>
-          <option value="mixed">Mixed (Surfaces disagree)</option>
-        </select>
-      </div>
-
-      {list.length === 0 ? (
-        <div className="empty">
-          {rows.length === 0 ? "The first Snapshot hasn't run yet. Check your own site above in the meantime." : "No Sites match these filters. Clear one to see more."}
-        </div>
-      ) : (
-        <ol className="board">
-          {list.slice(0, shown).map((r) => {
-            const expanded = open === r.domain;
-            const s = scoreOf(r);
-            return (
-              <li key={r.domain}>
-                <button className="rowbtn" aria-expanded={expanded} onClick={() => setOpen(expanded ? null : r.domain)}>
-                  <span className="rank">{rankOf(r) ?? "–"}</span>
-                  <span className="who">
-                    <span className="domain">
-                      {r.domain}
-                      {tab !== "home" && r.docsHosted && r.docsScore !== null ? <sup title="Hosted Docs">*</sup> : null}
-                    </span>
-                    <span className="meta">
-                      <span className={`pill ${r.label}`}>{LABEL_TEXT[r.label]}</span>
-                      {r.opennessMixed && <span className="pill mixed">Mixed Openness</span>}
-                      {r.industry && <span>{r.industry}</span>}
-                    </span>
-                  </span>
-                  <PartBars parts={partsOf(r)} />
-                  <ScoreNum score={s} />
-                  <svg className="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
-                    <path d="M9 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </button>
-                {expanded && (
-                  <div className="drawer">
-                    <div className="surf-grid">
-                      <div className="surf">
-                        <div className="line1">
-                          <b>Homepage</b>
-                          <ScoreNum score={r.homeScore} className="num" />
-                        </div>
-                        <span className="muted">{hostOf(r.homeUrl)}</span>
-                        <span>#{r.homeRank} on the Homepages leaderboard</span>
-                        <span className="muted">{OPENNESS_TEXT[r.homeOpenness]}</span>
+      <div className="mt-4 overflow-hidden rounded-xl border bg-card">
+        <Table>
+          <TableHeader className="bg-muted/40">
+            <TableRow className="hover:bg-transparent">
+              <SortHead k="rank" sort={sort} onSort={onSort} className="w-14 pl-4">
+                #
+              </SortHead>
+              <SortHead k="domain" sort={sort} onSort={onSort}>
+                Site
+              </SortHead>
+              <SortHead k="score" sort={sort} onSort={onSort} className="w-28">
+                {tab === "sites" ? "AI-Ready" : "Score"}
+              </SortHead>
+              <TableHead className="hidden w-44 md:table-cell">Breakdown</TableHead>
+              {tab === "sites" && (
+                <>
+                  <SortHead k="home" sort={sort} onSort={onSort} className="hidden w-20 lg:table-cell">
+                    Home
+                  </SortHead>
+                  <SortHead k="docs" sort={sort} onSort={onSort} className="hidden w-20 lg:table-cell">
+                    Docs
+                  </SortHead>
+                </>
+              )}
+              <TableHead className="hidden w-40 sm:table-cell">Openness</TableHead>
+              <SortHead k="industry" sort={sort} onSort={onSort} className="hidden w-44 xl:table-cell">
+                Industry
+              </SortHead>
+              <TableHead className="w-10 pr-3">
+                <span className="sr-only">Expand</span>
+              </TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {list.length === 0 && (
+              <TableRow className="hover:bg-transparent">
+                <TableCell colSpan={9} className="py-16 text-center text-muted-foreground">
+                  {rows.length === 0 ? "The first Snapshot hasn't run yet. Check your own site in the meantime." : "No Sites match these filters. Clear one to see more."}
+                </TableCell>
+              </TableRow>
+            )}
+            {list.slice(0, shown).map((r, i) => {
+              const expanded = open === r.domain;
+              return (
+                <Fragment key={r.domain}>
+                  <TableRow
+                    data-state={expanded ? "selected" : undefined}
+                    className="cursor-pointer motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-1"
+                    style={{ animationDelay: `${Math.min(i, 20) * 18}ms`, animationFillMode: "both" }}
+                    onClick={() => setOpen(expanded ? null : r.domain)}
+                  >
+                    <TableCell className="pl-4 text-muted-foreground tabular">{rankOf(r) ?? "–"}</TableCell>
+                    <TableCell className="max-w-0 min-w-40">
+                      <div className="flex items-center gap-2">
+                        <Link
+                          href={`/site/${r.domain}`}
+                          onClick={(e) => e.stopPropagation()}
+                          className="truncate font-medium hover:underline hover:underline-offset-4"
+                        >
+                          {r.domain}
+                          {tab !== "home" && r.docsHosted && r.docsScore !== null && <sup className="ml-0.5 text-muted-foreground">*</sup>}
+                        </Link>
+                        <span className="hidden sm:inline-flex">
+                          <LabelBadge label={r.label} />
+                        </span>
                       </div>
-                      {r.docsScore !== null ? (
-                        <div className="surf">
-                          <div className="line1">
-                            <b>
-                              Docs{r.docsHosted ? "*" : ""}
-                              {r.docsPlatform ? <span className="muted"> on {r.docsPlatform}</span> : null}
-                            </b>
-                            <ScoreNum score={r.docsScore} className="num" />
+                      <div className="mt-1 sm:hidden">
+                        <LabelBadge label={r.label} />
+                      </div>
+                      {r.title && <p className="mt-0.5 hidden truncate text-xs text-muted-foreground sm:block">{r.title}</p>}
+                    </TableCell>
+                    <TableCell>
+                      <ScoreValue score={scoreOf(r)} className="text-base" />
+                    </TableCell>
+                    <TableCell className="hidden md:table-cell">
+                      <PartBars parts={tab === "docs" ? r.docsParts : r.homeParts} />
+                    </TableCell>
+                    {tab === "sites" && (
+                      <>
+                        <TableCell className="hidden text-muted-foreground tabular lg:table-cell">{Math.round(r.homeScore)}</TableCell>
+                        <TableCell className="hidden text-muted-foreground tabular lg:table-cell">{r.docsScore === null ? "–" : Math.round(r.docsScore)}</TableCell>
+                      </>
+                    )}
+                    <TableCell className="hidden sm:table-cell">
+                      <OpennessBadge value={tab === "docs" ? r.docsOpenness : r.homeOpenness} mixed={tab === "sites" && r.opennessMixed} />
+                    </TableCell>
+                    <TableCell className="hidden truncate text-muted-foreground xl:table-cell">{r.industry ?? "–"}</TableCell>
+                    <TableCell className="pr-3">
+                      <ChevronRightIcon
+                        className={cn("size-4 text-muted-foreground motion-safe:transition-transform", expanded && "rotate-90")}
+                        aria-label={expanded ? "Collapse" : "Expand"}
+                      />
+                    </TableCell>
+                  </TableRow>
+                  {expanded && (
+                    <TableRow className="bg-muted/30 hover:bg-muted/30">
+                      <TableCell colSpan={9} className="p-0 whitespace-normal">
+                        <div className="grid gap-3 p-4 sm:grid-cols-2 motion-safe:animate-in motion-safe:fade-in-0">
+                          <SurfaceSummary
+                            title="Homepage"
+                            url={r.homeUrl}
+                            score={r.homeScore}
+                            rank={r.homeRank}
+                            board="Homepages"
+                            openness={r.homeOpenness}
+                          />
+                          {r.docsScore !== null ? (
+                            <SurfaceSummary
+                              title={`Docs${r.docsHosted ? "*" : ""}${r.docsPlatform ? ` on ${r.docsPlatform}` : ""}`}
+                              url={r.docsUrl}
+                              score={r.docsScore}
+                              rank={r.docsRank}
+                              board="Docs"
+                              openness={r.docsOpenness}
+                            />
+                          ) : (
+                            <div className="rounded-lg border border-dashed bg-background p-4 text-sm text-muted-foreground">
+                              No Docs Surface found, so the Site score is the Homepage score.
+                            </div>
+                          )}
+                          <div className="sm:col-span-2">
+                            <Button variant="outline" size="sm" render={<Link href={`/site/${r.domain}`} />}>
+                              Full breakdown for {r.domain}
+                            </Button>
                           </div>
-                          <span className="muted">{hostOf(r.docsUrl)}</span>
-                          <span>#{r.docsRank} on the Docs leaderboard</span>
-                          {r.docsOpenness && <span className="muted">{OPENNESS_TEXT[r.docsOpenness]}</span>}
                         </div>
-                      ) : (
-                        <div className="surf">
-                          <b>No Docs Surface found</b>
-                          <span className="muted">The Site score is its Homepage score.</span>
-                        </div>
-                      )}
-                    </div>
-                    <div>
-                      <Link className="btn ghost" href={`/site/${r.domain}`}>
-                        Full breakdown for {r.domain}
-                      </Link>
-                    </div>
-                  </div>
-                )}
-              </li>
-            );
-          })}
-        </ol>
-      )}
-      {list.length > shown && (
-        <div className="more">
-          <button className="btn ghost" onClick={() => setShown(shown + PAGE)}>
+                      </TableCell>
+                    </TableRow>
+                  )}
+                </Fragment>
+              );
+            })}
+          </TableBody>
+        </Table>
+      </div>
+
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-3 text-sm text-muted-foreground">
+        <span>
+          Showing {Math.min(shown, list.length).toLocaleString()} of {list.length.toLocaleString()}
+        </span>
+        {list.length > shown && (
+          <Button variant="outline" size="sm" onClick={() => setShown(shown + PAGE)}>
             Show {Math.min(PAGE, list.length - shown)} more
-          </button>
-        </div>
-      )}
+          </Button>
+        )}
+      </div>
       {anyHosted && tab !== "home" && (
-        <p className="footnote">* Hosted Docs: the docs live on another domain (such as a docs platform), and are credited to the Site that links to them as its own.</p>
+        <p className="mt-3 text-xs text-muted-foreground">* Hosted Docs: the docs live on another domain and are credited to the Site that links to them as its own.</p>
       )}
     </section>
+  );
+}
+
+function SurfaceSummary({
+  title,
+  url,
+  score,
+  rank,
+  board,
+  openness,
+}: {
+  title: string;
+  url: string | null;
+  score: number;
+  rank: number | null;
+  board: string;
+  openness: keyof typeof OPENNESS_LONG | null;
+}) {
+  return (
+    <div className="rounded-lg border bg-background p-4">
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <p className="font-medium">{title}</p>
+          <p className="truncate text-sm text-muted-foreground">{hostOf(url)}</p>
+        </div>
+        <ScoreValue score={score} className="text-2xl" />
+      </div>
+      <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
+        {rank !== null && (
+          <span>
+            #{rank} on {board}
+          </span>
+        )}
+        {openness && <span>{OPENNESS_LONG[openness]}</span>}
+      </div>
+    </div>
   );
 }
