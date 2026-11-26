@@ -114,7 +114,8 @@ When a Site's Surfaces give a bot different answers, the Site gets a **Mixed** b
 
 ## Where Sites come from
 
-- **Top 1k (the Snapshot):** one dated run over the [Tranco](https://tranco-list.eu) top-sites list. We fold subdomains into their registrable domain and drop CDN, infrastructure, ad-tech and tracking domains, link shorteners, hosting platforms, adult sites, regional duplicates of the same brand (`google.de` after `google.com`) and domains with no homepage. Then we take the top ~1,000 that are left. Entry Pages only.
+- **Top 1k (the Snapshot):** 1,000 of the most visited sites, picked by hand from a top-10,000 traffic ranking (`lists/companies-curated.csv`, rows marked `input`), each with its industry. One dated run checks them all. Because the list was picked by hand, none of our automatic filters apply: we only fold subdomains into their registrable domain, honour removal requests, skip domains with no readable homepage, and fold a domain that redirects to another one on the list into it (`cursor.sh` into `cursor.com`). Entry Pages only.
+- **Notable (the Snapshot):** 200 more sites from the same list (rows marked `added`), mostly AI and developer companies that matter to people building agents but aren't among the most visited. Checked in the same run, the same way. The charts on the Findings page are about the Top 1k; Notable Sites are ranked on the leaderboards and counted on the home page.
 - **Featured:** 50 hand-picked Sites that matter to people building agents (agent sandboxes, AI labs and APIs, AI coding tools, developer platforms and frameworks, docs-heavy APIs). Entry Pages plus up to 25 pages.
 - **Community:** Sites added through a public Lookup. Entry Pages plus up to 10 pages. A Lookup can also be kept private; then it appears on no leaderboard or public page.
 
@@ -126,7 +127,7 @@ One Firecrawl map of the Site lists its URLs (Hosted Docs add the links from the
 
 ## Industry labels
 
-Each Site gets one industry label from a fixed list, chosen by a small language model (Gemma 3 12B through OpenRouter) from the homepage title and meta description only. Labels can be corrected by hand.
+Each Site gets one industry label from a fixed list of 21: the 20 categories of the curated list, plus Other. Sites on the list take the industry the list gives them. Any other Site (Featured Sites not on the list, Community Sites) is labelled by a small language model (Gemma 3 12B through OpenRouter) from its homepage title and meta description only, and must pick from the same list. Labels can be corrected by hand.
 
 ## Percentiles and positions
 

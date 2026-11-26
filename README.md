@@ -89,8 +89,8 @@ Every scan command is an internal Convex function: it runs only with your deploy
 
 | What | Command | Budget | Credit limit |
 |---|---|---|---|
-| **Pilot** (50 Sites sampled across the top 1,000) | `npx convex run snapshot:start '{"limit":50,"pilot":true}'` | testing (1,300) | 150 (limit × 3); expect ~65–75 |
-| **Full Snapshot** (top ~1,000) | `npx convex run snapshot:start '{"limit":1000}'` | snapshot (2,000) | what's left of the snapshot budget; expect ~1,250–1,400 |
+| **Pilot** (50 Sites sampled across the list) | `npx convex run snapshot:start '{"limit":50,"pilot":true}'` | testing (1,300) | 150 (limit × 3); expect ~65–75 |
+| **Full Snapshot** (all 1,200 Sites on `lists/companies-curated.csv`) | `npx convex run snapshot:start` | snapshot (2,000) | what's left of the snapshot budget; expect ~1,500–1,700 |
 | **Featured scan** (all enabled Featured Sites, ≤25 pages each) | `npx convex run featured:start` | featured (1,250) | what's left of the featured budget |
 | Stop a Snapshot / Featured scan | `npx convex run snapshot:cancel` · `npx convex run featured:cancel` | | |
 | Progress, budgets and Firecrawl balance | `npx convex run admin:status` | | |
@@ -99,7 +99,9 @@ Shortcuts: `npm run scan:pilot`, `npm run scan:snapshot`, `npm run scan:featured
 
 The JSON quoting above is for bash/zsh. On Windows, the npm scripts are the easiest route (they handle the quoting).
 
-Optional arguments: `maxCredits` lowers the cap of a single run (`'{"limit":50,"pilot":true,"maxCredits":80}'`). `snapshot:start` also takes `domains` for an explicit list (the smoke test used this), and `featured:start` takes `domains` to scan only some Featured Sites.
+Optional arguments: `maxCredits` lowers the cap of a single run (`'{"limit":50,"pilot":true,"maxCredits":80}'`). `snapshot:start` also takes `domains` for an explicit list (the smoke test used this) and `source: "tranco"` to build the list from Tranco instead of the curated CSV, and `featured:start` takes `domains` to scan only some Featured Sites.
+
+**The Site list** is `lists/companies-curated.csv` (ADR 0003). After editing it, run `npm run list:curated` to regenerate `convex/lib/curatedList.ts`, then deploy. `npx convex run industry:applyList` gives Sites already in the database the list's industries (no Firecrawl credits).
 
 Other owner commands:
 

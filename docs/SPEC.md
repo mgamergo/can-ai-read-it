@@ -51,7 +51,7 @@ AI-Ready Score of an Entry Page: four parts × 25 points.
 ## Ways Sites get scanned
 | Scan | Which Sites | Depth |
 |---|---|---|
-| **Snapshot** | Tranco top list → top ~1,000 registrable domains after filtering (drop CDN/infra/ad/tracking, adult, and domains with no homepage). Label: **Top 1k**. | Entry Page of each Surface only |
+| **Snapshot** | The curated list `lists/companies-curated.csv` (ADR 0003): 1,000 sites picked from a top-10,000 traffic ranking, label **Top 1k**, and 200 added by hand, label **Notable**. No automatic filters; only removal requests, domains with no readable homepage and redirects to another Site on the list are left out. (Tranco is still available as a source.) | Entry Page of each Surface only |
 | **Featured** | 50 hand-picked Sites: agent sandboxes, AI labs and APIs, AI coding tools, dev platforms and frameworks, docs-heavy APIs. Stored as rows; the agent drafts the list. Label: **Featured**. | Entry Pages + Deep Pages, **25 pages max** per Site |
 | **Lookup** | Any domain a visitor types in. Label: **Community** if they make it public. | Entry Pages + Deep Pages, **10 pages max** |
 
@@ -64,7 +64,7 @@ AI-Ready Score of an Entry Page: four parts × 25 points.
 2. **Before the scan**, ask: *join the leaderboard, or keep it private?*
    - **Public:** the Site becomes a **Community Site**, with a `/site/<domain>` page and a place on the leaderboards.
    - **Private:** a **Private Lookup**. The result is visible only at an unguessable link, and appears on no leaderboard or public page.
-3. **Site already ranked** (Top 1k / Featured / Community): skip the question and keep the existing label.
+3. **Site already ranked** (Top 1k / Featured / Notable / Community): skip the question and keep the existing label.
    - If the stored scan is **under 30 days old**, reuse it and add Deep Page detail if it's missing.
    - If it's **30 days or older**, rescan.
 4. The result shows the Site's score, the per-Surface scores, the Openness badges, the Deep Page breakdown, and its **percentile within the Snapshot** ("better than 72% of the top 1,000").
@@ -73,7 +73,7 @@ AI-Ready Score of an Entry Page: four parts × 25 points.
 
 ## Leaderboards and pages
 - **Site Leaderboard:** Sites ranked by Site score.
-  - Each row has a label (Top 1k / Featured / Community) and opens like an accordion to show its Surfaces and their positions on the Surface Leaderboards.
+  - Each row has a label (Top 1k / Featured / Notable / Community) and opens like an accordion to show its Surfaces and their positions on the Surface Leaderboards.
   - Rows show the "mixed" Openness badge and the Hosted Docs asterisk where they apply.
 - **Surface Leaderboards:** separate **Homepages** and **Docs** tabs.
 - **Filters:** industry, label, and Openness.
@@ -90,15 +90,15 @@ AI-Ready Score of an Entry Page: four parts × 25 points.
 - **Dataset download:** the Snapshot as CSV/JSON. The repo should be ready to open-source at launch, but the owner does the publishing.
 
 ## Industry labels
-One AI call per Site through **OpenRouter**, using a small, cheap model (Gemma-class, around 12B; check current model names and prices, and prefer a cheap paid model over the rate-limited free ones). Input: homepage title + meta description. Output: one label from this fixed list:
-AI & ML · Developer Tools · Cloud & Infrastructure · SaaS & Productivity · E-commerce & Retail · News & Media · Social & Community · Search & Portals · Finance & Banking · Government · Education & Reference · Entertainment & Streaming · Gaming · Travel · Health · Other.
+Sites on the curated list take the industry the list gives them (ADR 0003). Every other Site gets one AI call through **OpenRouter**, using a small, cheap model (Gemma-class, around 12B; check current model names and prices, and prefer a cheap paid model over the rate-limited free ones). Input: homepage title + meta description. Output: one label from this fixed list (the curated list's 20 categories, plus Other):
+AI & Machine Learning · Developer Tools & Platforms · Cloud, Hosting & Infrastructure · Data, Databases & Analytics · Cybersecurity & Identity · SaaS & Productivity · Fintech & Payments · E-commerce & Retail · Marketing, Ads & Growth · News & Publishing · Media, Entertainment & Streaming · Social, Communication & Messaging · Consumer Tech & Hardware · Telecom & Networking · Gaming · Education · Government & Public Sector · Healthcare & Life Sciences · Travel, Mobility & Automotive · Food, Grocery & Delivery · Other.
 Manual corrections are stored as a field the owner can edit in the dashboard.
 
 ## Credit budget (enforced in code as separate limits, recorded in the credit ledger)
 About 11.3k credits are available on the account.
 | Use | Limit |
 |---|---|
-| Snapshot (Top 1k, Home + Docs Entry Pages) | ~2,000 |
+| Snapshot (Top 1k + Notable, 1,200 Sites, Home + Docs Entry Pages) | ~2,000 |
 | Featured (50 Sites × ≤25 pages) | ~1,250 |
 | Lookups (≤300/day) | ~4,500 |
 | Testing and re-runs | ~1,300 |

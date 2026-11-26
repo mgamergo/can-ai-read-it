@@ -168,6 +168,7 @@ export function Leaderboard({ board, initialTab = "sites", asPage = false }: { b
             { value: ALL, label: "All labels" },
             { value: "top1k", label: "Top 1k" },
             { value: "featured", label: "Featured" },
+            { value: "notable", label: "Notable" },
             { value: "community", label: "Community" },
           ]}
         />

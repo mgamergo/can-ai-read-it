@@ -44,6 +44,7 @@ export function PartBars({ parts, className }: { parts: Parts | null | undefined
 const LABEL_STYLE = {
   top1k: "bg-brand/10 text-brand",
   featured: "bg-score-1/15 text-[color-mix(in_oklch,var(--score-1)_55%,var(--foreground))]",
+  notable: "bg-score-2/15 text-[color-mix(in_oklch,var(--score-2)_55%,var(--foreground))]",
   community: "bg-score-3/15 text-[color-mix(in_oklch,var(--score-3)_55%,var(--foreground))]",
 } as const;
 

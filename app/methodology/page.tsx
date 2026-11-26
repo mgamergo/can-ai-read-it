@@ -171,8 +171,12 @@ export default async function Methodology() {
       <h2>Where Sites come from</h2>
       <ul>
         <li>
-          <b>Top 1k:</b> one dated Snapshot of the Tranco top-sites list, after dropping infrastructure, ad-tech, shorteners, hosting platforms, adult sites, regional duplicates and domains with
-          no homepage. Entry Pages only.
+          <b>Top 1k:</b> 1,000 of the most visited sites, picked by hand from a top-10,000 traffic ranking, each with its industry. All are checked in one dated Snapshot; only domains with no
+          readable homepage are left out. Entry Pages only.
+        </li>
+        <li>
+          <b>Notable:</b> 200 more sites, mostly AI and developer companies, added to the same list by hand because they matter to people building agents even though they aren&rsquo;t among the most
+          visited. Checked in the same Snapshot, the same way.
         </li>
         <li>
           <b>Featured:</b> 50 hand-picked Sites that matter to people building agents. Entry Pages plus up to 25 pages.
@@ -183,11 +187,11 @@ export default async function Methodology() {
       </ul>
       <p>
         Deep Pages come from one map of the Site: URLs are grouped by path, near-identical template pages are skipped, and we take one page per group, docs first, then product, pricing, blog
-        and others in turn. No AI picks pages. Industry labels come from one small model call (Gemma 3 12B) on the homepage title and description.
+        and others in turn. No AI picks pages. Industry labels come from the curated list, or for Sites not on it, one small model call (Gemma 3 12B) on the homepage title and description.
       </p>
 
       <h2>Percentiles</h2>
-      <p>&ldquo;Better than 72% of the top 1,000&rdquo; is the share of Sites in the current Snapshot with a strictly lower score.</p>
+      <p>&ldquo;Better than 72% of 1,200&rdquo; is the share of Sites in the current Snapshot (Top 1k and Notable) with a strictly lower score.</p>
 
       <h2>Rescoring</h2>
       <p>We store every raw measurement, so a change of weights rescores everything without fetching a page again. Each score records the scoring version it came from.</p>

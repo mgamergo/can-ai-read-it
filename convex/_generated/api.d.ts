@@ -15,6 +15,8 @@ import type * as featured from "../featured.js";
 import type * as industry from "../industry.js";
 import type * as leaderboard from "../leaderboard.js";
 import type * as lib_constants from "../lib/constants.js";
+import type * as lib_curated from "../lib/curated.js";
+import type * as lib_curatedList from "../lib/curatedList.js";
 import type * as lib_deepPages from "../lib/deepPages.js";
 import type * as lib_domains from "../lib/domains.js";
 import type * as lib_exclusions from "../lib/exclusions.js";
@@ -48,6 +50,8 @@ declare const fullApi: ApiFromModules<{
   industry: typeof industry;
   leaderboard: typeof leaderboard;
   "lib/constants": typeof lib_constants;
+  "lib/curated": typeof lib_curated;
+  "lib/curatedList": typeof lib_curatedList;
   "lib/deepPages": typeof lib_deepPages;
   "lib/domains": typeof lib_domains;
   "lib/exclusions": typeof lib_exclusions;

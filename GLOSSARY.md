@@ -63,6 +63,10 @@ A ranking of one kind of Surface only (Homepages, or Docs) by AI-Ready Score.
 One dated batch run that scores the whole list of Sites at once.
 _Avoid_: Crawl, run, batch
 
+**Notable Site**:
+A Site on the Snapshot's list that was added by hand because it matters to the audience, though it isn't among the most visited. It is scanned in the Snapshot like the rest, with no deeper scan.
+_Avoid_: Added site, extra site
+
 **Featured Site**:
 A Site hand-picked for a deeper scan than the Snapshot gives, because it matters to the audience (e.g. developer tools).
 _Avoid_: Spotlight, curated site

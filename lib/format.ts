@@ -12,7 +12,7 @@ export function band(score: number): { key: 0 | 1 | 2 | 3; verdict: string; colo
 
 export const fmtScore = (n: number | null | undefined) => (n === null || n === undefined ? "–" : String(Math.round(n)));
 
-export const LABEL_TEXT = { top1k: "Top 1k", featured: "Featured", community: "Community" } as const;
+export const LABEL_TEXT = { top1k: "Top 1k", featured: "Featured", notable: "Notable", community: "Community" } as const;
 
 export const OPENNESS_TEXT = {
   open: "Open",
