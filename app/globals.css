@@ -223,3 +223,31 @@
     }
   }
 }
+
+/* A soft brand glow that follows the pointer across a card (components/home/Spotlight.ts writes
+   --x and --y). Purely decorative: it sits behind the card's content and ignores the pointer. */
+@layer components {
+  .spotlight {
+    position: relative;
+    isolation: isolate;
+  }
+  .spotlight::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(360px circle at var(--x, 50%) var(--y, 50%), color-mix(in oklch, var(--brand) 9%, transparent), transparent 70%);
+    transition: opacity 300ms ease-out;
+  }
+  .spotlight:hover::before {
+    opacity: 1;
+  }
+  @media (hover: none), (forced-colors: active) {
+    .spotlight::before {
+      display: none;
+    }
+  }
+}

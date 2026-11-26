@@ -152,13 +152,23 @@ export function LookupBox({ onStarted }: { onStarted?: () => void }) {
 }
 
 /** The header button that opens the Lookup flow. */
-export function LookupDialog() {
+export function LookupDialog({
+  size = "sm",
+  variant = "default",
+  className = "ml-1 gap-1.5",
+  label = "Check a site",
+}: {
+  size?: "sm" | "default" | "lg";
+  variant?: "default" | "outline" | "secondary" | "ghost";
+  className?: string;
+  label?: string;
+}) {
   const [open, setOpen] = useState(false);
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger render={<Button size="sm" className="ml-1 gap-1.5" />}>
+      <DialogTrigger render={<Button size={size} variant={variant} className={className} />}>
         <SearchIcon />
-        Check a site
+        {label}
       </DialogTrigger>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>

@@ -67,7 +67,8 @@ float field(vec2 uv, vec2 res, float t) {
   float words = scanWord(px, res) * mix(0.28, 0.85, read);
   float beam = scanBeamLine(px) * 0.75;
   float clear = scanHole(scanR0, px) * scanHole(scanR1, px) * scanHole(scanR2, px) * scanHole(scanR3, px)
-              * scanHole(scanR4, px) * scanHole(scanR5, px) * scanHole(scanR6, px) * scanHole(scanR7, px);
+              * scanHole(scanR4, px) * scanHole(scanR5, px) * scanHole(scanR6, px) * scanHole(scanR7, px)
+              * scanHole(scanR8, px) * scanHole(scanR9, px);
   return max(words, beam) * clear;
 }
 `;
@@ -80,7 +81,7 @@ vec4 colorField(vec2 uv, vec2 res, float t) {
 }
 `;
 
-const MAX_LINES = 8;
+const MAX_LINES = 10;
 const NO_RECT = [-1000, -1000, -1000, -1000] as const;
 type Rect = readonly [number, number, number, number];
 
@@ -103,7 +104,8 @@ const beamAt = (time: number, speed: number, col: readonly [number, number]) => 
 /**
  * Measures the page column and every line of real text in it. A `data-scan="heading"` element
  * takes its whole row; a `data-scan="body"` element clears each of its lines to its ragged end,
- * so dithered words carry on after it.
+ * so dithered words carry on after it; a `data-scan="box"` element (a row of buttons) clears just
+ * its own box and isn't read by the beam.
  */
 function measure(section: HTMLElement, column: HTMLElement, block: HTMLElement, line: number): Geometry | null {
   const s = section.getBoundingClientRect();
@@ -117,6 +119,11 @@ function measure(section: HTMLElement, column: HTMLElement, block: HTMLElement, 
   const inks: Geometry["inks"] = [];
   for (const el of block.querySelectorAll<HTMLElement>("[data-scan]")) {
     const r = el.getBoundingClientRect();
+    if (el.dataset.scan === "box") {
+      // Controls (buttons, links): clear their own box and let dithered words run on past it.
+      rects.push([r.left - s.left - 8, r.top - s.top - 4, r.right - s.left + 14, r.bottom - s.top + 4]);
+      continue;
+    }
     inks.push({ el, left: r.left - s.left });
     if (el.dataset.scan === "heading") {
       rects.push([colLeft - 8, r.top - s.top - 2, colRight + 8, r.bottom - s.top + 2]);
@@ -141,7 +148,7 @@ function measure(section: HTMLElement, column: HTMLElement, block: HTMLElement, 
 }
 
 export type ReadingScanProps = Omit<DitherShaderProps, "field" | "colorField" | "uniforms" | "fallback" | "children"> & {
-  /** The page's real text. Mark the headline `data-scan="heading"` and paragraphs `data-scan="body"`. */
+  /** The page's real text. Mark the headline `data-scan="heading"`, paragraphs `data-scan="body"` and controls `data-scan="box"`. */
   children: React.ReactNode;
   /** Beam passes per second. Default 0.05 (one pass every 20 s). */
   scanSpeed?: number;
