@@ -1,12 +1,14 @@
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 
 export default function NotFound() {
   return (
     <div className="mx-auto grid max-w-6xl justify-items-start gap-4 px-4 py-24 sm:px-6">
       <h1 className="text-4xl font-semibold tracking-tight">Nothing to read here</h1>
       <p className="text-muted-foreground">This Site isn&rsquo;t on the leaderboard yet. Use &ldquo;Check a site&rdquo; at the top to add it.</p>
-      <Button render={<Link href="/" />}>Back to the leaderboard</Button>
+      <Link href="/" className={buttonVariants()}>
+        Back to the leaderboard
+      </Link>
     </div>
   );
 }

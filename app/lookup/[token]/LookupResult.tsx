@@ -2,7 +2,7 @@
 import { useQuery } from "convex/react";
 import Link from "next/link";
 import { ResultView } from "@/components/ResultView";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { api } from "@/convex/_generated/api";
 
 /** Live result of a Lookup: updates as the scan moves from free checks to Entry Pages to Deep Pages. */
@@ -14,7 +14,9 @@ export function LookupResult({ token }: { token: string }) {
       <div className="mx-auto grid max-w-6xl justify-items-start gap-4 px-4 py-16 sm:px-6">
         <h1 className="text-3xl font-semibold tracking-tight">No result at this link</h1>
         <p className="text-muted-foreground">Check that you copied the whole link.</p>
-        <Button render={<Link href="/" />}>Back to the leaderboard</Button>
+        <Link href="/" className={buttonVariants()}>
+          Back to the leaderboard
+        </Link>
       </div>
     );
   const working = r.status === "queued" || r.status === "running" || (r.result && !r.result.checkedAt && r.result.status !== "failed");

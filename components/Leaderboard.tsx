@@ -5,7 +5,7 @@ import { ArrowDownIcon, ArrowUpIcon, ChevronRightIcon, SearchIcon } from "lucide
 import Link from "next/link";
 import { Fragment, useMemo, useState } from "react";
 import { LabelBadge, OpennessBadge, PartBars, ScoreValue } from "@/components/Score";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -293,9 +293,9 @@ export function Leaderboard({ board }: { board: Preloaded<typeof api.leaderboard
                             </div>
                           )}
                           <div className="sm:col-span-2">
-                            <Button variant="outline" size="sm" render={<Link href={`/site/${r.domain}`} />}>
+                            <Link href={`/site/${r.domain}`} className={buttonVariants({ variant: "outline", size: "sm" })}>
                               Full breakdown for {r.domain}
-                            </Button>
+                            </Link>
                           </div>
                         </div>
                       </TableCell>
