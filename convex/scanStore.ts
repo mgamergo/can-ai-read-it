@@ -151,8 +151,11 @@ export async function computeScan(ctx: MutationCtx, scanId: Id<"scans">) {
   return { ...out, siteScore: total, mixed };
 }
 
-export function deriveLabel(s: Pick<Doc<"sites">, "featured" | "inSnapshot" | "communityOptIn">) {
-  return s.featured ? ("featured" as const) : s.inSnapshot ? ("top1k" as const) : s.communityOptIn ? ("community" as const) : undefined;
+export function deriveLabel(s: Pick<Doc<"sites">, "featured" | "inSnapshot" | "notable" | "communityOptIn">) {
+  if (s.featured) return "featured" as const;
+  if (s.inSnapshot) return "top1k" as const;
+  if (s.notable) return "notable" as const;
+  return s.communityOptIn ? ("community" as const) : undefined;
 }
 
 /** Copies a finished scan's results onto its Site row (only when it is the newest scan). */

@@ -4,11 +4,12 @@ export const PUBLIC_HOST = "canaireadit.mgamergo.space";
 export const USER_AGENT = `CanAIReadIt/1.0 (+https://${PUBLIC_HOST})`;
 
 /** Where a Site came from. Shown as the row label on the leaderboards. */
-export const SITE_LABELS = ["top1k", "featured", "community"] as const;
+export const SITE_LABELS = ["top1k", "featured", "notable", "community"] as const;
 export type SiteLabel = (typeof SITE_LABELS)[number];
 export const LABEL_TEXT: Record<SiteLabel, string> = {
   top1k: "Top 1k",
   featured: "Featured",
+  notable: "Notable",
   community: "Community",
 };
 
@@ -28,23 +29,32 @@ export const DEFAULT_SETTINGS = {
   removalRequestUrl: "https://github.com/OWNER/can-ai-read-it/issues/new?template=removal.md",
 };
 
-/** Fixed industry list from SPEC.md. The OpenRouter model must answer with exactly one of these. */
+/**
+ * Fixed industry list (ADR 0003): the 20 categories of the curated Site list, plus "Other" for
+ * Sites outside it. Sites on the list take its industry; the OpenRouter model labels the rest and
+ * must answer with exactly one of these.
+ */
 export const INDUSTRIES = [
-  "AI & ML",
-  "Developer Tools",
-  "Cloud & Infrastructure",
+  "AI & Machine Learning",
+  "Developer Tools & Platforms",
+  "Cloud, Hosting & Infrastructure",
+  "Data, Databases & Analytics",
+  "Cybersecurity & Identity",
   "SaaS & Productivity",
+  "Fintech & Payments",
   "E-commerce & Retail",
-  "News & Media",
-  "Social & Community",
-  "Search & Portals",
-  "Finance & Banking",
-  "Government",
-  "Education & Reference",
-  "Entertainment & Streaming",
+  "Marketing, Ads & Growth",
+  "News & Publishing",
+  "Media, Entertainment & Streaming",
+  "Social, Communication & Messaging",
+  "Consumer Tech & Hardware",
+  "Telecom & Networking",
   "Gaming",
-  "Travel",
-  "Health",
+  "Education",
+  "Government & Public Sector",
+  "Healthcare & Life Sciences",
+  "Travel, Mobility & Automotive",
+  "Food, Grocery & Delivery",
   "Other",
 ] as const;
 export type Industry = (typeof INDUSTRIES)[number];

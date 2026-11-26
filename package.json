@@ -14,7 +14,8 @@
     "lint": "eslint .",
     "test": "vitest run",
     "scan:pilot": "convex run snapshot:start \"{\\\"limit\\\":50,\\\"pilot\\\":true}\"",
-    "scan:snapshot": "convex run snapshot:start \"{\\\"limit\\\":1000}\"",
+    "scan:snapshot": "convex run snapshot:start",
+    "list:curated": "node scripts/curated-list.mjs",
     "scan:featured": "convex run featured:start",
     "scan:status": "convex run admin:status",
     "seed": "convex run seed:all"

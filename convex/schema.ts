@@ -9,7 +9,7 @@ import { defineSchema, defineTable } from "convex/server";
 import { v } from "convex/values";
 
 export const vBudget = v.union(v.literal("snapshot"), v.literal("featured"), v.literal("lookup"), v.literal("testing"));
-export const vLabel = v.union(v.literal("top1k"), v.literal("featured"), v.literal("community"));
+export const vLabel = v.union(v.literal("top1k"), v.literal("featured"), v.literal("notable"), v.literal("community"));
 export const vScanKind = v.union(v.literal("snapshot"), v.literal("featured"), v.literal("lookup"));
 export const vOwner = v.union(
   v.object({ kind: v.literal("snapshot"), id: v.id("snapshots") }),
@@ -43,13 +43,14 @@ export default defineSchema({
 
   sites: defineTable({
     domain: v.string(),
-    // Where the Site belongs. `label` is derived: featured > top1k > community; undefined = unlisted.
+    // Where the Site belongs. `label` is derived: featured > top1k > notable > community; undefined = unlisted.
     featured: v.boolean(),
-    inSnapshot: v.boolean(),
+    inSnapshot: v.boolean(), // in the current Snapshot's Top 1k group
+    notable: v.optional(v.boolean()), // in the current Snapshot's Notable group (ADR 0003)
     communityOptIn: v.boolean(),
     label: v.optional(vLabel),
     hidden: v.boolean(),
-    trancoRank: v.optional(v.number()),
+    trancoRank: v.optional(v.number()), // traffic rank from the Snapshot's list (Tranco or the curated list)
     industry: v.optional(v.string()),
     industryOverride: v.optional(v.string()),
     industryModel: v.optional(v.string()),
@@ -90,6 +91,8 @@ export default defineSchema({
     budget: vBudget,
     limit: v.number(),
     explicitDomains: v.optional(v.array(v.string())),
+    // Where the list came from (ADR 0003). Older Snapshots have none: they were built from Tranco.
+    source: v.optional(v.union(v.literal("curated"), v.literal("tranco"))),
     status: v.union(v.literal("building"), v.literal("scanning"), v.literal("done"), v.literal("canceled")),
     trancoListId: v.optional(v.string()),
     trancoFileId: v.optional(v.id("_storage")),

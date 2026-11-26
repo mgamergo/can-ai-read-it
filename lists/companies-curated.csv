@@ -1,0 +1,1201 @@
+rank,domain,company_name,industry,source,original_rank
+1,google.com,Google,Consumer Tech & Hardware,input,1
+2,cloudflare.com,Cloudflare,"Cloud, Hosting & Infrastructure",input,2
+3,amazonaws.com,Amazon Web Services,"Cloud, Hosting & Infrastructure",input,3
+4,facebook.com,Facebook,"Social, Communication & Messaging",input,4
+5,microsoft.com,Microsoft,Consumer Tech & Hardware,input,8
+6,youtube.com,YouTube,"Media, Entertainment & Streaming",input,10
+7,apple.com,Apple,Consumer Tech & Hardware,input,11
+8,instagram.com,Instagram,"Social, Communication & Messaging",input,13
+9,linkedin.com,LinkedIn,"Social, Communication & Messaging",input,16
+10,azure.com,Microsoft Azure,"Cloud, Hosting & Infrastructure",input,17
+11,twitter.com,Twitter,"Social, Communication & Messaging",input,18
+12,office.com,Microsoft 365,SaaS & Productivity,input,25
+13,amazon.com,Amazon,E-commerce & Retail,input,27
+14,github.com,GitHub,Developer Tools & Platforms,input,33
+15,wikipedia.org,Wikipedia,"Media, Entertainment & Streaming",input,38
+16,netflix.com,Netflix,"Media, Entertainment & Streaming",input,40
+17,x.com,X,"Social, Communication & Messaging",input,47
+18,pinterest.com,Pinterest,"Social, Communication & Messaging",input,54
+19,zoom.us,Zoom,SaaS & Productivity,input,59
+20,adobe.com,Adobe,SaaS & Productivity,input,60
+21,tiktok.com,TikTok,"Social, Communication & Messaging",input,62
+22,digicert.com,DigiCert,Cybersecurity & Identity,input,64
+23,whatsapp.com,WhatsApp,"Social, Communication & Messaging",input,66
+24,gandi.net,Gandi,"Cloud, Hosting & Infrastructure",input,68
+25,spotify.com,Spotify,"Media, Entertainment & Streaming",input,76
+26,epicgames.com,Epic Games,Gaming,input,77
+27,roblox.com,Roblox,Gaming,input,81
+28,vimeo.com,Vimeo,"Media, Entertainment & Streaming",input,82
+29,qq.com,QQ,"Social, Communication & Messaging",input,86
+30,intuit.com,Intuit,Fintech & Payments,input,90
+31,sentry.io,Sentry,"Data, Databases & Analytics",input,102
+32,europa.eu,European Union,Government & Public Sector,input,107
+33,chatgpt.com,ChatGPT,AI & Machine Learning,input,108
+34,reddit.com,Reddit,"Social, Communication & Messaging",input,111
+35,webex.com,Webex,SaaS & Productivity,input,119
+36,samsung.com,Samsung,Consumer Tech & Hardware,input,121
+37,openai.com,OpenAI,AI & Machine Learning,input,122
+38,nih.gov,NIH,Healthcare & Life Sciences,input,128
+39,dropbox.com,Dropbox,SaaS & Productivity,input,130
+40,outlook.com,Outlook,SaaS & Productivity,input,133
+41,apache.org,Apache Software Foundation,Developer Tools & Platforms,input,135
+42,archive.org,Internet Archive,"Media, Entertainment & Streaming",input,143
+43,tumblr.com,Tumblr,"Social, Communication & Messaging",input,147
+44,nytimes.com,The New York Times,News & Publishing,input,151
+45,shopify.com,Shopify,E-commerce & Retail,input,152
+46,ubuntu.com,Ubuntu,Developer Tools & Platforms,input,158
+47,telegram.org,Telegram,"Social, Communication & Messaging",input,159
+48,cnn.com,CNN,News & Publishing,input,165
+49,vk.com,VK,"Social, Communication & Messaging",input,167
+50,snapchat.com,Snapchat,"Social, Communication & Messaging",input,168
+51,telekom.net,Deutsche Telekom,Telecom & Networking,input,171
+52,paypal.com,PayPal,Fintech & Payments,input,176
+53,w3.org,W3C,Developer Tools & Platforms,input,177
+54,discord.com,Discord,"Social, Communication & Messaging",input,178
+55,godaddy.com,GoDaddy,"Cloud, Hosting & Infrastructure",input,188
+56,soundcloud.com,SoundCloud,"Media, Entertainment & Streaming",input,191
+57,theguardian.com,The Guardian,News & Publishing,input,192
+58,ebay.com,eBay,E-commerce & Retail,input,196
+59,kaspersky.com,Kaspersky,Cybersecurity & Identity,input,197
+60,hcaptcha.com,hCaptcha,Cybersecurity & Identity,input,199
+61,unity3d.com,Unity,Gaming,input,200
+62,comcast.net,Comcast,Telecom & Networking,input,201
+63,medium.com,Medium,"Media, Entertainment & Streaming",input,203
+64,wikimedia.org,Wikimedia,"Media, Entertainment & Streaming",input,207
+65,bbc.com,BBC,News & Publishing,input,211
+66,vk.ru,VK,"Social, Communication & Messaging",input,213
+67,oracle.com,Oracle,"Cloud, Hosting & Infrastructure",input,215
+68,amplitude.com,Amplitude,"Data, Databases & Analytics",input,217
+69,namecheap.com,Namecheap,"Cloud, Hosting & Infrastructure",input,219
+70,forbes.com,Forbes,News & Publishing,input,221
+71,stripe.com,Stripe,Fintech & Payments,input,224
+72,nist.gov,NIST,Government & Public Sector,input,230
+73,twitch.tv,Twitch,"Media, Entertainment & Streaming",input,231
+74,mit.edu,MIT,Education,input,232
+75,xiaomi.com,Xiaomi,Consumer Tech & Hardware,input,233
+76,charter.net,Charter,Telecom & Networking,input,238
+77,bbc.co.uk,BBC,News & Publishing,input,239
+78,salesforce.com,Salesforce,SaaS & Productivity,input,250
+79,sourceforge.net,SourceForge,Developer Tools & Platforms,input,253
+80,cpanel.net,cPanel,"Cloud, Hosting & Infrastructure",input,264
+81,hubspot.com,HubSpot,SaaS & Productivity,input,265
+82,who.int,World Health Organization,Healthcare & Life Sciences,input,267
+83,imdb.com,IMDb,"Media, Entertainment & Streaming",input,268
+84,datadoghq.com,Datadog,"Data, Databases & Analytics",input,273
+85,canva.com,Canva,SaaS & Productivity,input,275
+86,slack.com,Slack,SaaS & Productivity,input,276
+87,ibm.com,IBM,"Cloud, Hosting & Infrastructure",input,280
+88,hp.com,HP,Consumer Tech & Hardware,input,281
+89,reuters.com,Reuters,News & Publishing,input,282
+90,www.gov.uk,GOV.UK,Government & Public Sector,input,288
+91,zendesk.com,Zendesk,SaaS & Productivity,input,289
+92,booking.com,Booking.com,"Travel, Mobility & Automotive",input,295
+93,steampowered.com,Steam,Gaming,input,296
+94,jsdelivr.net,jsDelivr,Developer Tools & Platforms,input,298
+95,grammarly.com,Grammarly,AI & Machine Learning,input,302
+96,launchpad.net,Launchpad,Developer Tools & Platforms,input,306
+97,anthropic.com,Anthropic,AI & Machine Learning,input,312
+98,debian.org,Debian,Developer Tools & Platforms,input,319
+99,php.net,PHP,Developer Tools & Platforms,input,324
+100,avast.com,Avast,Cybersecurity & Identity,input,326
+101,weibo.com,Weibo,"Social, Communication & Messaging",input,330
+102,harvard.edu,Harvard,Education,input,334
+103,okta.com,Okta,Cybersecurity & Identity,input,336
+104,paloaltonetworks.com,Palo Alto Networks,Cybersecurity & Identity,input,338
+105,wsj.com,The Wall Street Journal,News & Publishing,input,340
+106,clarity.ms,Microsoft Clarity,"Data, Databases & Analytics",input,341
+107,dynatrace.com,Dynatrace,"Data, Databases & Analytics",input,342
+108,etsy.com,Etsy,E-commerce & Retail,input,343
+109,autodesk.com,Autodesk,SaaS & Productivity,input,344
+110,ea.com,Electronic Arts,Gaming,input,349
+111,tradingview.com,TradingView,Fintech & Payments,input,350
+112,nvidia.com,NVIDIA,Consumer Tech & Hardware,input,351
+113,gnu.org,GNU,Developer Tools & Platforms,input,354
+114,bsky.app,Bluesky,"Social, Communication & Messaging",input,357
+115,alibaba.com,Alibaba,E-commerce & Retail,input,358
+116,cdc.gov,CDC,Healthcare & Life Sciences,input,359
+117,dell.com,Dell,Consumer Tech & Hardware,input,366
+118,xboxlive.com,Xbox Live,Gaming,input,368
+119,un.org,United Nations,Government & Public Sector,input,369
+120,checkpoint.com,Check Point,Cybersecurity & Identity,input,371
+121,aliyun.com,Alibaba Cloud,"Cloud, Hosting & Infrastructure",input,376
+122,stanford.edu,Stanford,Education,input,382
+123,claude.ai,Claude,AI & Machine Learning,input,392
+124,nasa.gov,NASA,Government & Public Sector,input,393
+125,plesk.com,Plesk,"Cloud, Hosting & Infrastructure",input,394
+126,name.com,Name.com,"Cloud, Hosting & Infrastructure",input,397
+127,taobao.com,Taobao,E-commerce & Retail,input,398
+128,bloomberg.com,Bloomberg,News & Publishing,input,399
+129,gitlab.com,GitLab,Developer Tools & Platforms,input,400
+130,washingtonpost.com,The Washington Post,News & Publishing,input,404
+131,visualstudio.com,Visual Studio,Developer Tools & Platforms,input,405
+132,mi.com,Xiaomi,Consumer Tech & Hardware,input,407
+133,atlassian.net,Atlassian Cloud,Developer Tools & Platforms,input,411
+134,aliexpress.com,AliExpress,E-commerce & Retail,input,415
+135,myqcloud.com,Tencent Cloud,"Cloud, Hosting & Infrastructure",input,422
+136,temu.com,Temu,E-commerce & Retail,input,424
+137,substack.com,Substack,"Media, Entertainment & Streaming",input,425
+138,steamcommunity.com,Steam Community,Gaming,input,426
+139,line.me,LINE,"Social, Communication & Messaging",input,428
+140,mcafee.com,McAfee,Cybersecurity & Identity,input,438
+141,dailymotion.com,Dailymotion,"Media, Entertainment & Streaming",input,440
+142,indeed.com,Indeed,Education,input,441
+143,bluehost.com,Bluehost,"Cloud, Hosting & Infrastructure",input,442
+144,duolingo.com,Duolingo,Education,input,446
+145,intel.com,Intel,Consumer Tech & Hardware,input,447
+146,braze.com,Braze,"Marketing, Ads & Growth",input,449
+147,trendmicro.com,Trend Micro,Cybersecurity & Identity,input,460
+148,mybluehost.me,Bluehost,"Cloud, Hosting & Infrastructure",input,461
+149,gmail.com,Gmail,SaaS & Productivity,input,462
+150,shein.com,SHEIN,E-commerce & Retail,input,469
+151,goodreads.com,Goodreads,"Media, Entertainment & Streaming",input,470
+152,walmart.com,Walmart,E-commerce & Retail,input,472
+153,huawei.com,Huawei,Consumer Tech & Hardware,input,473
+154,ietf.org,IETF,Developer Tools & Platforms,input,476
+155,hostgator.com,HostGator,"Cloud, Hosting & Infrastructure",input,477
+156,cnbc.com,CNBC,News & Publishing,input,478
+157,myhuaweicloud.com,Huawei Cloud,"Cloud, Hosting & Infrastructure",input,488
+158,businessinsider.com,Business Insider,News & Publishing,input,490
+159,oraclecloud.com,Oracle Cloud,"Cloud, Hosting & Infrastructure",input,491
+160,eventbrite.com,Eventbrite,"Media, Entertainment & Streaming",input,493
+161,foxnews.com,Fox News,News & Publishing,input,494
+162,scribd.com,Scribd,"Media, Entertainment & Streaming",input,501
+163,indiatimes.com,Times of India,News & Publishing,input,506
+164,npr.org,NPR,News & Publishing,input,507
+165,klaviyo.com,Klaviyo,"Marketing, Ads & Growth",input,508
+166,statista.com,Statista,"Data, Databases & Analytics",input,509
+167,shop.app,Shop,E-commerce & Retail,input,511
+168,playstation.com,PlayStation,Gaming,input,515
+169,docker.com,Docker,Developer Tools & Platforms,input,517
+170,mysql.com,MySQL,"Data, Databases & Analytics",input,529
+171,cursor.sh,Cursor,AI & Machine Learning,input,536
+172,sophos.com,Sophos,Cybersecurity & Identity,input,541
+173,stackoverflow.com,Stack Overflow,Developer Tools & Platforms,input,543
+174,cornell.edu,Cornell,Education,input,550
+175,eset.com,ESET,Cybersecurity & Identity,input,554
+176,threads.com,Threads,"Social, Communication & Messaging",input,555
+177,atlassian.com,Atlassian,Developer Tools & Platforms,input,556
+178,fandom.com,Fandom,"Media, Entertainment & Streaming",input,558
+179,ft.com,Financial Times,News & Publishing,input,562
+180,wired.com,Wired,News & Publishing,input,568
+181,mediatek.com,MediaTek,Consumer Tech & Hardware,input,578
+182,chinamobile.com,China Mobile,Telecom & Networking,input,579
+183,time.com,TIME,News & Publishing,input,582
+184,rakuten.co.jp,Rakuten,E-commerce & Retail,input,586
+185,noaa.gov,NOAA,Government & Public Sector,input,587
+186,twc.com,Spectrum,Telecom & Networking,input,593
+187,tripadvisor.com,Tripadvisor,"Travel, Mobility & Automotive",input,597
+188,supercell.com,Supercell,Gaming,input,599
+189,intercom.io,Intercom,SaaS & Productivity,input,602
+190,target.com,Target,E-commerce & Retail,input,603
+191,hotjar.com,Hotjar,"Data, Databases & Analytics",input,605
+192,jquery.com,jQuery,Developer Tools & Platforms,input,606
+193,dreamhost.com,DreamHost,"Cloud, Hosting & Infrastructure",input,608
+194,techcrunch.com,TechCrunch,News & Publishing,input,611
+195,digitalocean.com,DigitalOcean,"Cloud, Hosting & Infrastructure",input,612
+196,optimizely.com,Optimizely,"Data, Databases & Analytics",input,620
+197,box.com,Box,SaaS & Productivity,input,631
+198,ikea.com,IKEA,E-commerce & Retail,input,632
+199,meta.com,Meta,"Social, Communication & Messaging",input,639
+200,loc.gov,Library of Congress,Government & Public Sector,input,640
+201,usatoday.com,USA Today,News & Publishing,input,642
+202,verisign.com,Verisign,Cybersecurity & Identity,input,645
+203,berkeley.edu,UC Berkeley,Education,input,649
+204,fontawesome.com,Font Awesome,Developer Tools & Platforms,input,652
+205,supabase.co,Supabase,"Data, Databases & Analytics",input,655
+206,hicloud.com,Huawei Cloud,"Cloud, Hosting & Infrastructure",input,660
+207,globalsign.com,GlobalSign,Cybersecurity & Identity,input,665
+208,primevideo.com,Prime Video,"Media, Entertainment & Streaming",input,666
+209,rfc-editor.org,RFC Editor,Developer Tools & Platforms,input,667
+210,amazon.in,Amazon India,E-commerce & Retail,input,668
+211,sentinelone.net,SentinelOne,Cybersecurity & Identity,input,669
+212,fda.gov,FDA,Healthcare & Life Sciences,input,671
+213,cambridge.org,Cambridge,Education,input,672
+214,redhat.com,Red Hat,Developer Tools & Platforms,input,675
+215,uber.com,Uber,"Travel, Mobility & Automotive",input,679
+216,kick.com,Kick,"Media, Entertainment & Streaming",input,682
+217,surveymonkey.com,SurveyMonkey,"Marketing, Ads & Growth",input,683
+218,spectrum.com,Spectrum,Telecom & Networking,input,694
+219,bandcamp.com,Bandcamp,"Media, Entertainment & Streaming",input,695
+220,itch.io,itch.io,Gaming,input,697
+221,deepseek.com,DeepSeek,AI & Machine Learning,input,700
+222,bugsnag.com,Bugsnag,"Data, Databases & Analytics",input,705
+223,binance.com,Binance,Fintech & Payments,input,706
+224,airbnb.com,Airbnb,"Travel, Mobility & Automotive",input,707
+225,asus.com,ASUS,Consumer Tech & Hardware,input,713
+226,zoho.com,Zoho,SaaS & Productivity,input,723
+227,python.org,Python,Developer Tools & Platforms,input,726
+228,newrelic.com,New Relic,"Data, Databases & Analytics",input,730
+229,auth0.com,Auth0,Cybersecurity & Identity,input,741
+230,homedepot.com,Home Depot,E-commerce & Retail,input,747
+231,bestbuy.com,Best Buy,E-commerce & Retail,input,755
+232,ovh.net,OVH,"Cloud, Hosting & Infrastructure",input,758
+233,apnews.com,Associated Press,News & Publishing,input,759
+234,service-now.com,ServiceNow,SaaS & Productivity,input,762
+235,mailchimp.com,Mailchimp,"Marketing, Ads & Growth",input,763
+236,linode.com,Linode,"Cloud, Hosting & Infrastructure",input,765
+237,cnet.com,CNET,News & Publishing,input,767
+238,statuspage.io,Statuspage,Developer Tools & Platforms,input,768
+239,marriott.com,Marriott,"Travel, Mobility & Automotive",input,773
+240,viber.com,Viber,"Social, Communication & Messaging",input,774
+241,lenovo.com,Lenovo,Consumer Tech & Hardware,input,775
+242,nintendo.com,Nintendo,Gaming,input,779
+243,instructure.com,Instructure,Education,input,794
+244,recaptcha.net,reCAPTCHA,Cybersecurity & Identity,input,799
+245,pendo.io,Pendo,"Data, Databases & Analytics",input,808
+246,disneyplus.com,Disney+,"Media, Entertainment & Streaming",input,814
+247,mixpanel.com,Mixpanel,"Data, Databases & Analytics",input,818
+248,usps.com,USPS,Government & Public Sector,input,835
+249,theverge.com,The Verge,News & Publishing,input,840
+250,readthedocs.io,Read the Docs,Developer Tools & Platforms,input,854
+251,flipkart.com,Flipkart,E-commerce & Retail,input,865
+252,agoda.com,Agoda,"Travel, Mobility & Automotive",input,870
+253,bankofamerica.com,Bank of America,Fintech & Payments,input,872
+254,figma.com,Figma,Developer Tools & Platforms,input,880
+255,lg.com,LG,Consumer Tech & Hardware,input,898
+256,coupang.com,Coupang,E-commerce & Retail,input,902
+257,paramountplus.com,Paramount+,"Media, Entertainment & Streaming",input,904
+258,princeton.edu,Princeton,Education,input,909
+259,docker.io,Docker Hub,Developer Tools & Platforms,input,911
+260,latimes.com,Los Angeles Times,News & Publishing,input,912
+261,jetbrains.com,JetBrains,Developer Tools & Platforms,input,914
+262,state.gov,U.S. Department of State,Government & Public Sector,input,924
+263,character.ai,Character.AI,AI & Machine Learning,input,925
+264,mayoclinic.org,Mayo Clinic,Healthcare & Life Sciences,input,930
+265,twilio.com,Twilio,"Marketing, Ads & Growth",input,943
+266,lowes.com,Lowe's,E-commerce & Retail,input,949
+267,max.com,Max,"Media, Entertainment & Streaming",input,958
+268,hilton.com,Hilton,"Travel, Mobility & Automotive",input,965
+269,jd.com,JD.com,E-commerce & Retail,input,971
+270,blizzard.com,Blizzard,Gaming,input,972
+271,perplexity.ai,Perplexity,AI & Machine Learning,input,977
+272,huggingface.co,Hugging Face,AI & Machine Learning,input,983
+273,costco.com,Costco,E-commerce & Retail,input,986
+274,pandora.com,Pandora,"Media, Entertainment & Streaming",input,990
+275,intercom.com,Intercom,SaaS & Productivity,input,1002
+276,t-mobile.com,T-Mobile,Telecom & Networking,input,1008
+277,whitehouse.gov,White House,Government & Public Sector,input,1015
+278,wise.com,Wise,Fintech & Payments,input,1016
+279,ox.ac.uk,University of Oxford,Education,input,1030
+280,letterboxd.com,Letterboxd,"Media, Entertainment & Streaming",input,1035
+281,ovhcloud.com,OVHcloud,"Cloud, Hosting & Infrastructure",input,1048
+282,moneycontrol.com,Moneycontrol,Fintech & Payments,input,1051
+283,theatlantic.com,The Atlantic,News & Publishing,input,1057
+284,healthline.com,Healthline,Healthcare & Life Sciences,input,1061
+285,split.io,Split,"Data, Databases & Analytics",input,1062
+286,posthog.com,PostHog,"Data, Databases & Analytics",input,1064
+287,nypost.com,New York Post,News & Publishing,input,1070
+288,webmd.com,WebMD,Healthcare & Life Sciences,input,1094
+289,amd.com,AMD,Consumer Tech & Hardware,input,1095
+290,yale.edu,Yale,Education,input,1103
+291,tesla.com,Tesla,"Travel, Mobility & Automotive",input,1105
+292,letsencrypt.org,Let's Encrypt,Cybersecurity & Identity,input,1130
+293,postgresql.org,PostgreSQL,"Data, Databases & Analytics",input,1133
+294,vivo.com,vivo,Consumer Tech & Hardware,input,1138
+295,myntra.com,Myntra,E-commerce & Retail,input,1169
+296,fortune.com,Fortune,News & Publishing,input,1171
+297,indiamart.com,IndiaMART,E-commerce & Retail,input,1190
+298,stackexchange.com,Stack Exchange,Developer Tools & Platforms,input,1203
+299,cloud.com,Citrix Cloud,"Cloud, Hosting & Infrastructure",input,1205
+300,meesho.com,Meesho,E-commerce & Retail,input,1220
+301,kernel.org,Linux Kernel,Developer Tools & Platforms,input,1224
+302,makemytrip.com,MakeMyTrip,"Travel, Mobility & Automotive",input,1236
+303,coursera.org,Coursera,Education,input,1250
+304,att.com,AT&T,Telecom & Networking,input,1254
+305,kakao.com,Kakao,"Social, Communication & Messaging",input,1262
+306,riotgames.com,Riot Games,Gaming,input,1287
+307,naukri.com,Naukri,Education,input,1294
+308,irs.gov,IRS,Government & Public Sector,input,1306
+309,economist.com,The Economist,News & Publishing,input,1332
+310,gst.gov.in,GST,Government & Public Sector,input,1352
+311,bookmyshow.com,BookMyShow,"Media, Entertainment & Streaming",input,1374
+312,coinbase.com,Coinbase,Fintech & Payments,input,1390
+313,capitalone.com,Capital One,Fintech & Payments,input,1408
+314,mercadolibre.com,Mercado Libre,E-commerce & Retail,input,1409
+315,uidai.gov.in,UIDAI (Aadhaar),Government & Public Sector,input,1459
+316,epfindia.gov.in,EPFO,Government & Public Sector,input,1505
+317,1mg.com,1mg,Healthcare & Life Sciences,input,1519
+318,goodreturns.in,Goodreturns,Fintech & Payments,input,1522
+319,aajtak.in,Aaj Tak,News & Publishing,input,1526
+320,cam.ac.uk,University of Cambridge,Education,input,1528
+321,redbus.in,redBus,"Travel, Mobility & Automotive",input,1538
+322,indianrail.gov.in,Indian Railways,Government & Public Sector,input,1540
+323,screener.in,Screener,Fintech & Payments,input,1575
+324,shopsy.in,Shopsy,E-commerce & Retail,input,1630
+325,ndtv.com,NDTV,News & Publishing,input,1655
+326,threads.net,Threads,"Social, Communication & Messaging",input,1785
+327,qcloud.com,Tencent Cloud,"Cloud, Hosting & Infrastructure",input,1787
+328,newsweek.com,Newsweek,News & Publishing,input,1800
+329,bitdefender.com,Bitdefender,Cybersecurity & Identity,input,1803
+330,rapid7.com,Rapid7,Cybersecurity & Identity,input,1805
+331,akamai.com,Akamai,"Cloud, Hosting & Infrastructure",input,1815
+332,deezer.com,Deezer,"Media, Entertainment & Streaming",input,1827
+333,arstechnica.com,Ars Technica,News & Publishing,input,1846
+334,newyorker.com,The New Yorker,News & Publishing,input,1852
+335,hulu.com,Hulu,"Media, Entertainment & Streaming",input,1858
+336,snowflake.com,Snowflake,"Data, Databases & Analytics",input,1861
+337,cmu.edu,Carnegie Mellon,Education,input,1865
+338,zdnet.com,ZDNET,News & Publishing,input,1882
+339,peacocktv.com,Peacock,"Media, Entertainment & Streaming",input,1892
+340,ticketmaster.com,Ticketmaster,"Media, Entertainment & Streaming",input,1904
+341,elastic.co,Elastic,"Data, Databases & Analytics",input,1918
+342,hetzner.com,Hetzner,"Cloud, Hosting & Infrastructure",input,1921
+343,norton.com,Norton,Cybersecurity & Identity,input,1931
+344,kraken.com,Kraken,Fintech & Payments,input,1935
+345,segment.io,Segment,"Data, Databases & Analytics",input,1937
+346,udemy.com,Udemy,Education,input,1961
+347,1password.com,1Password,Cybersecurity & Identity,input,1962
+348,crowdstrike.com,CrowdStrike,Cybersecurity & Identity,input,1973
+349,broadcom.com,Broadcom,Consumer Tech & Hardware,input,1985
+350,wechat.com,WeChat,"Social, Communication & Messaging",input,1988
+351,mongodb.com,MongoDB,"Data, Databases & Analytics",input,1992
+352,npmjs.com,npm,Developer Tools & Platforms,input,1993
+353,fastcompany.com,Fast Company,News & Publishing,input,2009
+354,customer.io,Customer.io,"Marketing, Ads & Growth",input,2023
+355,sony.com,Sony,Consumer Tech & Hardware,input,2025
+356,segment.com,Segment,"Data, Databases & Analytics",input,2032
+357,bitbucket.org,Bitbucket,Developer Tools & Platforms,input,2038
+358,sap.com,SAP,SaaS & Productivity,input,2074
+359,squareup.com,Square,Fintech & Payments,input,2079
+360,notion.so,Notion,SaaS & Productivity,input,2093
+361,engadget.com,Engadget,News & Publishing,input,2099
+362,ahrefs.com,Ahrefs,"Marketing, Ads & Growth",input,2110
+363,nodejs.org,Node.js,Developer Tools & Platforms,input,2115
+364,railway.app,Railway,"Cloud, Hosting & Infrastructure",input,2121
+365,verizon.com,Verizon,Telecom & Networking,input,2130
+366,roche.com,Roche,Healthcare & Life Sciences,input,2135
+367,semrush.com,Semrush,"Marketing, Ads & Growth",input,2143
+368,ycombinator.com,Y Combinator,Developer Tools & Platforms,input,2147
+369,unity.com,Unity,Gaming,input,2150
+370,adp.com,ADP,SaaS & Productivity,input,2157
+371,americanexpress.com,American Express,Fintech & Payments,input,2166
+372,messenger.com,Messenger,"Social, Communication & Messaging",input,2175
+373,web.dev,web.dev,Developer Tools & Platforms,input,2176
+374,asana.com,Asana,SaaS & Productivity,input,2185
+375,hbomax.com,HBO Max,"Media, Entertainment & Streaming",input,2188
+376,ihg.com,IHG,"Travel, Mobility & Automotive",input,2198
+377,signal.org,Signal,"Social, Communication & Messaging",input,2213
+378,mastercard.com,Mastercard,Fintech & Payments,input,2223
+379,constantcontact.com,Constant Contact,"Marketing, Ads & Growth",input,2225
+380,bunny.net,Bunny.net,"Cloud, Hosting & Infrastructure",input,2249
+381,grafana.com,Grafana,"Data, Databases & Analytics",input,2250
+382,doordash.com,DoorDash,"Food, Grocery & Delivery",input,2253
+383,hpe.com,HPE,Consumer Tech & Hardware,input,2254
+384,xbox.com,Xbox,Gaming,input,2262
+385,metamask.io,MetaMask,Fintech & Payments,input,2263
+386,axios.com,Axios,News & Publishing,input,2272
+387,klarna.com,Klarna,Fintech & Payments,input,2300
+388,khanacademy.org,Khan Academy,Education,input,2302
+389,wpengine.com,WP Engine,"Cloud, Hosting & Infrastructure",input,2305
+390,politico.com,Politico,News & Publishing,input,2307
+391,lastpass.com,LastPass,Cybersecurity & Identity,input,2327
+392,schwab.com,Charles Schwab,Fintech & Payments,input,2331
+393,pypi.org,PyPI,Developer Tools & Platforms,input,2338
+394,cursor.com,Cursor,AI & Machine Learning,input,2348
+395,expedia.com,Expedia,"Travel, Mobility & Automotive",input,2356
+396,cpanel.com,cPanel,"Cloud, Hosting & Infrastructure",input,2378
+397,groww.in,Groww,Fintech & Payments,input,2410
+398,inc.com,Inc.,News & Publishing,input,2413
+399,crunchyroll.com,Crunchyroll,"Media, Entertainment & Streaming",input,2418
+400,affirm.com,Affirm,Fintech & Payments,input,2440
+401,audible.com,Audible,"Media, Entertainment & Streaming",input,2455
+402,ford.com,Ford,"Travel, Mobility & Automotive",input,2465
+403,tenable.com,Tenable,Cybersecurity & Identity,input,2467
+404,okx.com,OKX,Fintech & Payments,input,2483
+405,starbucks.com,Starbucks,"Food, Grocery & Delivery",input,2490
+406,instacart.com,Instacart,"Food, Grocery & Delivery",input,2492
+407,zscaler.com,Zscaler,Cybersecurity & Identity,input,2500
+408,fidelity.com,Fidelity,Fintech & Payments,input,2521
+409,canonical.com,Canonical,Developer Tools & Platforms,input,2531
+410,githubcopilot.com,GitHub Copilot,AI & Machine Learning,input,2543
+411,vanguard.com,Vanguard,Fintech & Payments,input,2552
+412,databricks.com,Databricks,"Data, Databases & Analytics",input,2558
+413,powerbi.com,Power BI,"Data, Databases & Analytics",input,2579
+414,wayfair.com,Wayfair,E-commerce & Retail,input,2583
+415,evernote.com,Evernote,SaaS & Productivity,input,2585
+416,hyatt.com,Hyatt,"Travel, Mobility & Automotive",input,2592
+417,mastodon.social,Mastodon,"Social, Communication & Messaging",input,2600
+418,tmall.com,Tmall,E-commerce & Retail,input,2614
+419,digilocker.gov.in,DigiLocker,Government & Public Sector,input,2627
+420,pw.live,Physics Wallah,Education,input,2631
+421,malwarebytes.com,Malwarebytes,Cybersecurity & Identity,input,2666
+422,medlineplus.gov,MedlinePlus,Healthcare & Life Sciences,input,2689
+423,webflow.com,Webflow,Developer Tools & Platforms,input,2701
+424,phantom.app,Phantom,Fintech & Payments,input,2702
+425,robinhood.com,Robinhood,Fintech & Payments,input,2706
+426,rockstargames.com,Rockstar Games,Gaming,input,2728
+427,accor.com,Accor,"Travel, Mobility & Automotive",input,2775
+428,tidal.com,Tidal,"Media, Entertainment & Streaming",input,2776
+429,hindustantimes.com,Hindustan Times,News & Publishing,input,2800
+430,ryanair.com,Ryanair,"Travel, Mobility & Automotive",input,2822
+431,redis.io,Redis,"Data, Databases & Analytics",input,2828
+432,airtable.com,Airtable,SaaS & Productivity,input,2829
+433,clickup.com,ClickUp,SaaS & Productivity,input,2843
+434,pinduoduo.com,Pinduoduo,E-commerce & Retail,input,2859
+435,indianexpress.com,The Indian Express,News & Publishing,input,2863
+436,minecraft.net,Minecraft,Gaming,input,2895
+437,go.dev,Go,Developer Tools & Platforms,input,2907
+438,vercel.com,Vercel,"Cloud, Hosting & Infrastructure",input,2918
+439,visa.com,Visa,Fintech & Payments,input,2936
+440,venturebeat.com,VentureBeat,News & Publishing,input,2947
+441,ubisoft.com,Ubisoft,Gaming,input,2985
+442,lovable.app,Lovable,AI & Machine Learning,input,2994
+443,tableau.com,Tableau,"Data, Databases & Analytics",input,2996
+444,mojang.com,Mojang,Gaming,input,3000
+445,freshdesk.com,Freshdesk,SaaS & Productivity,input,3007
+446,thehindu.com,The Hindu,News & Publishing,input,3016
+447,rottentomatoes.com,Rotten Tomatoes,"Media, Entertainment & Streaming",input,3024
+448,ubereats.com,Uber Eats,"Food, Grocery & Delivery",input,3025
+449,fortinet.com,Fortinet,Cybersecurity & Identity,input,3033
+450,unrealengine.com,Unreal Engine,Gaming,input,3036
+451,caltech.edu,Caltech,Education,input,3041
+452,snapcraft.io,Snapcraft,Developer Tools & Platforms,input,3057
+453,nokia.com,Nokia,Consumer Tech & Hardware,input,3111
+454,wellsfargo.com,Wells Fargo,Fintech & Payments,input,3113
+455,crunchbase.com,Crunchbase,"Data, Databases & Analytics",input,3185
+456,docusign.com,DocuSign,SaaS & Productivity,input,3194
+457,usa.gov,USA.gov,Government & Public Sector,input,3199
+458,glassdoor.com,Glassdoor,Education,input,3205
+459,elevenlabs.io,ElevenLabs,AI & Machine Learning,input,3210
+460,delta.com,Delta,"Travel, Mobility & Automotive",input,3234
+461,fullstory.com,FullStory,"Data, Databases & Analytics",input,3238
+462,monday.com,Monday.com,SaaS & Productivity,input,3241
+463,iterable.com,Iterable,"Marketing, Ads & Growth",input,3251
+464,vrbo.com,Vrbo,"Travel, Mobility & Automotive",input,3259
+465,chase.com,Chase,Fintech & Payments,input,3289
+466,clerk.com,Clerk,Cybersecurity & Identity,input,3297
+467,walgreens.com,Walgreens,Healthcare & Life Sciences,input,3302
+468,gog.com,GOG,Gaming,input,3320
+469,aa.com,American Airlines,"Travel, Mobility & Automotive",input,3331
+470,moz.com,Moz,"Marketing, Ads & Growth",input,3360
+471,postman.com,Postman,Developer Tools & Platforms,input,3367
+472,theregister.com,The Register,News & Publishing,input,3402
+473,bybit.com,Bybit,Fintech & Payments,input,3422
+474,mcdonalds.com,McDonald's,"Food, Grocery & Delivery",input,3436
+475,spacex.com,SpaceX,"Travel, Mobility & Automotive",input,3441
+476,jio.com,Jio,Telecom & Networking,input,3471
+477,toyota.com,Toyota,"Travel, Mobility & Automotive",input,3479
+478,granola.ai,Granola,AI & Machine Learning,input,3481
+479,hootsuite.com,Hootsuite,"Marketing, Ads & Growth",input,3507
+480,adyen.com,Adyen,Fintech & Payments,input,3511
+481,smartsheet.com,Smartsheet,SaaS & Productivity,input,3556
+482,bitwarden.com,Bitwarden,Cybersecurity & Identity,input,3573
+483,gitbook.io,GitBook,Developer Tools & Platforms,input,3574
+484,united.com,United Airlines,"Travel, Mobility & Automotive",input,3620
+485,lovable.dev,Lovable,AI & Machine Learning,input,3635
+486,bt.com,BT,Telecom & Networking,input,3636
+487,hotels.com,Hotels.com,"Travel, Mobility & Automotive",input,3663
+488,qualcomm.com,Qualcomm,Consumer Tech & Hardware,input,3693
+489,activision.com,Activision,Gaming,input,3713
+490,gatech.edu,Georgia Tech,Education,input,3718
+491,avg.com,AVG,Cybersecurity & Identity,input,3730
+492,netlify.com,Netlify,"Cloud, Hosting & Infrastructure",input,3765
+493,razorpay.com,Razorpay,Fintech & Payments,input,3772
+494,x.ai,xAI,AI & Machine Learning,input,3776
+495,dev.to,DEV Community,Developer Tools & Platforms,input,3785
+496,openrouter.ai,OpenRouter,AI & Machine Learning,input,3798
+497,telefonica.com,Telefónica,Telecom & Networking,input,3826
+498,citi.com,Citi,Fintech & Payments,input,3844
+499,edx.org,edX,Education,input,3857
+500,msi.com,MSI,Consumer Tech & Hardware,input,3863
+501,coca-cola.com,Coca-Cola,"Food, Grocery & Delivery",input,3874
+502,replit.com,Replit,AI & Machine Learning,input,3889
+503,indiatoday.in,India Today,News & Publishing,input,3896
+504,venmo.com,Venmo,Fintech & Payments,input,3906
+505,gamma.app,Gamma,AI & Machine Learning,input,3923
+506,neon.tech,Neon,"Data, Databases & Analytics",input,3938
+507,similarweb.com,Similarweb,"Marketing, Ads & Growth",input,3968
+508,cvs.com,CVS,Healthcare & Life Sciences,input,3973
+509,thenextweb.com,The Next Web,News & Publishing,input,3995
+510,mercedes-benz.com,Mercedes-Benz,"Travel, Mobility & Automotive",input,4030
+511,economictimes.com,Economic Times,Fintech & Payments,input,4057
+512,southwest.com,Southwest,"Travel, Mobility & Automotive",input,4076
+513,hotstar.com,JioHotstar,"Media, Entertainment & Streaming",input,4078
+514,news18.com,News18,News & Publishing,input,4098
+515,etrade.com,E*TRADE,Fintech & Payments,input,4099
+516,propublica.org,ProPublica,News & Publishing,input,4132
+517,gm.com,General Motors,"Travel, Mobility & Automotive",input,4136
+518,sproutsocial.com,Sprout Social,"Marketing, Ads & Growth",input,4164
+519,britishairways.com,British Airways,"Travel, Mobility & Automotive",input,4173
+520,growthbook.io,GrowthBook,"Data, Databases & Analytics",input,4183
+521,higgsfield.ai,Higgsfield,AI & Machine Learning,input,4203
+522,buffer.com,Buffer,"Marketing, Ads & Growth",input,4273
+523,creditkarma.com,Credit Karma,Fintech & Payments,input,4287
+524,opencode.ai,OpenCode,AI & Machine Learning,input,4310
+525,livemint.com,Mint,News & Publishing,input,4314
+526,plausible.io,Plausible,"Data, Databases & Analytics",input,4317
+527,hyundai.com,Hyundai,"Travel, Mobility & Automotive",input,4321
+528,easyjet.com,easyJet,"Travel, Mobility & Automotive",input,4327
+529,supabase.com,Supabase,"Data, Databases & Analytics",input,4336
+530,codepen.io,CodePen,Developer Tools & Platforms,input,4341
+531,gohugo.io,Hugo,Developer Tools & Platforms,input,4433
+532,eclipse.org,Eclipse Foundation,Developer Tools & Platforms,input,4446
+533,producthunt.com,Product Hunt,Developer Tools & Platforms,input,4473
+534,kia.com,Kia,"Travel, Mobility & Automotive",input,4487
+535,opensea.io,OpenSea,Fintech & Payments,input,4495
+536,hashicorp.com,HashiCorp,Developer Tools & Platforms,input,4530
+537,freshworks.com,Freshworks,SaaS & Productivity,input,4581
+538,kaggle.com,Kaggle,"Data, Databases & Analytics",input,4600
+539,qualys.com,Qualys,Cybersecurity & Identity,input,4629
+540,greenhouse.io,Greenhouse,SaaS & Productivity,input,4654
+541,crypto.com,Crypto.com,Fintech & Payments,input,4685
+542,midjourney.com,Midjourney,AI & Machine Learning,input,4695
+543,lilly.com,Eli Lilly,Healthcare & Life Sciences,input,4730
+544,oppo.com,OPPO,Consumer Tech & Hardware,input,4767
+545,kubernetes.io,Kubernetes,Developer Tools & Platforms,input,4838
+546,jal.co.jp,Japan Airlines,"Travel, Mobility & Automotive",input,4860
+547,dominos.com,Domino's,"Food, Grocery & Delivery",input,4928
+548,zomato.com,Zomato,"Food, Grocery & Delivery",input,4943
+549,lufthansa.com,Lufthansa,"Travel, Mobility & Automotive",input,4945
+550,framer.com,Framer,Developer Tools & Platforms,input,4962
+551,marketo.com,Marketo,"Marketing, Ads & Growth",input,5015
+552,realme.com,realme,Consumer Tech & Hardware,input,5062
+553,blinkit.com,Blinkit,"Food, Grocery & Delivery",input,5086
+554,revolut.com,Revolut,Fintech & Payments,input,5095
+555,byd.com,BYD,"Travel, Mobility & Automotive",input,5098
+556,dashlane.com,Dashlane,Cybersecurity & Identity,input,5189
+557,emirates.com,Emirates,"Travel, Mobility & Automotive",input,5235
+558,tailwindcss.com,Tailwind CSS,Developer Tools & Platforms,input,5269
+559,jpmorgan.com,JPMorgan,Fintech & Payments,input,5301
+560,n8n.io,n8n,AI & Machine Learning,input,5349
+561,lyft.com,Lyft,"Travel, Mobility & Automotive",input,5390
+562,airtel.in,Airtel,Telecom & Networking,input,5413
+563,monster.com,Monster,Education,input,5419
+564,runwayml.com,Runway,AI & Machine Learning,input,5420
+565,vuejs.org,Vue.js,Developer Tools & Platforms,input,5453
+566,ana.co.jp,ANA,"Travel, Mobility & Automotive",input,5497
+567,priceline.com,Priceline,"Travel, Mobility & Automotive",input,5505
+568,meta.ai,Meta AI,AI & Machine Learning,input,5508
+569,kayak.com,Kayak,"Travel, Mobility & Automotive",input,5523
+570,heroku.com,Heroku,"Cloud, Hosting & Infrastructure",input,5665
+571,sendgrid.com,SendGrid,"Marketing, Ads & Growth",input,5669
+572,rivian.com,Rivian,"Travel, Mobility & Automotive",input,5694
+573,zee5.com,ZEE5,"Media, Entertainment & Streaming",input,5707
+574,acer.com,Acer,Consumer Tech & Hardware,input,5711
+575,mistral.ai,Mistral AI,AI & Machine Learning,input,5740
+576,vultr.com,Vultr,"Cloud, Hosting & Infrastructure",input,5793
+577,expo.dev,Expo,Developer Tools & Platforms,input,5822
+578,workday.com,Workday,SaaS & Productivity,input,5825
+579,kucoin.com,KuCoin,Fintech & Payments,input,5842
+580,sonyliv.com,SonyLIV,"Media, Entertainment & Streaming",input,5843
+581,stubhub.com,StubHub,"Media, Entertainment & Streaming",input,5900
+582,honda.com,Honda,"Travel, Mobility & Automotive",input,5913
+583,ziprecruiter.com,ZipRecruiter,Education,input,5929
+584,coda.io,Coda,SaaS & Productivity,input,5985
+585,afterpay.com,Afterpay,Fintech & Payments,input,6011
+586,goldmansachs.com,Goldman Sachs,Fintech & Payments,input,6030
+587,codecademy.com,Codecademy,Developer Tools & Platforms,input,6092
+588,kiro.dev,Kiro,AI & Machine Learning,input,6093
+589,blackrock.com,BlackRock,Fintech & Payments,input,6122
+590,rust-lang.org,Rust,Developer Tools & Platforms,input,6131
+591,motorola.com,Motorola,Consumer Tech & Hardware,input,6133
+592,basecamp.com,Basecamp,SaaS & Productivity,input,6134
+593,z.ai,Z.ai,AI & Machine Learning,input,6243
+594,statsig.com,Statsig,"Data, Databases & Analytics",input,6246
+595,zepto.co.in,Zepto,"Food, Grocery & Delivery",input,6254
+596,servicenow.com,ServiceNow,SaaS & Productivity,input,6255
+597,orange.com,Orange,Telecom & Networking,input,6271
+598,ajio.com,AJIO,E-commerce & Retail,input,6281
+599,morganstanley.com,Morgan Stanley,Fintech & Payments,input,6296
+600,incometax.gov.in,Income Tax India,Government & Public Sector,input,6305
+601,goindigo.in,IndiGo,"Travel, Mobility & Automotive",input,6374
+602,bamboohr.com,BambooHR,SaaS & Productivity,input,6436
+603,byjus.com,BYJU'S,Education,input,6519
+604,qwen.ai,Qwen,AI & Machine Learning,input,6540
+605,freecodecamp.org,freeCodeCamp,Developer Tools & Platforms,input,6571
+606,goibibo.com,Goibibo,"Travel, Mobility & Automotive",input,6583
+607,splunk.com,Splunk,"Data, Databases & Analytics",input,6586
+608,jnj.com,Johnson & Johnson,Healthcare & Life Sciences,input,6622
+609,practo.com,Practo,Healthcare & Life Sciences,input,6633
+610,otter.ai,Otter.ai,AI & Machine Learning,input,6680
+611,irctc.co.in,IRCTC,"Travel, Mobility & Automotive",input,6688
+612,swiggy.com,Swiggy,"Food, Grocery & Delivery",input,6798
+613,jetbrains.ai,JetBrains AI,AI & Machine Learning,input,6880
+614,qatarairways.com,Qatar Airways,"Travel, Mobility & Automotive",input,6937
+615,ixigo.com,ixigo,"Travel, Mobility & Automotive",input,7037
+616,bigbasket.com,BigBasket,"Food, Grocery & Delivery",input,7084
+617,vodafone.com,Vodafone,Telecom & Networking,input,7113
+618,pfizer.com,Pfizer,Healthcare & Life Sciences,input,7124
+619,nestle.com,Nestlé,"Food, Grocery & Delivery",input,7125
+620,crates.io,crates.io,Developer Tools & Platforms,input,7173
+621,lever.co,Lever,SaaS & Productivity,input,7214
+622,grubhub.com,Grubhub,"Food, Grocery & Delivery",input,7222
+623,navi.com,Navi,Fintech & Payments,input,7281
+624,linuxfoundation.org,Linux Foundation,Developer Tools & Platforms,input,7332
+625,react.dev,React,Developer Tools & Platforms,input,7384
+626,vedantu.com,Vedantu,Education,input,7421
+627,angelone.in,Angel One,Fintech & Payments,input,7431
+628,npci.org.in,NPCI,Fintech & Payments,input,7506
+629,looker.com,Looker,"Data, Databases & Analytics",input,7613
+630,linear.app,Linear,Developer Tools & Platforms,input,7646
+631,telekom.com,Deutsche Telekom,Telecom & Networking,input,7647
+632,cash.app,Cash App,Fintech & Payments,input,7662
+633,plaid.com,Plaid,Fintech & Payments,input,7719
+634,arm.com,Arm,Consumer Tech & Hardware,input,7875
+635,krisp.ai,Krisp,AI & Machine Learning,input,7892
+636,icicidirect.com,ICICI Direct,Fintech & Payments,input,7969
+637,croma.com,Croma,E-commerce & Retail,input,7995
+638,alibabacloud.com,Alibaba Cloud,"Cloud, Hosting & Infrastructure",input,8014
+639,singaporeair.com,Singapore Airlines,"Travel, Mobility & Automotive",input,8024
+640,phonepe.com,PhonePe,Fintech & Payments,input,8030
+641,canvaslms.com,Canvas LMS,Education,input,8049
+642,civitai.com,Civitai,AI & Machine Learning,input,8072
+643,humblebundle.com,Humble Bundle,Gaming,input,8097
+644,nykaafashion.com,Nykaa Fashion,E-commerce & Retail,input,8229
+645,paytm.com,Paytm,Fintech & Payments,input,8287
+646,jenkins.io,Jenkins,Developer Tools & Platforms,input,8452
+647,onlinesbi.sbi,State Bank of India,Fintech & Payments,input,8505
+648,openart.ai,OpenArt,AI & Machine Learning,input,8547
+649,fastly.com,Fastly,"Cloud, Hosting & Infrastructure",input,8585
+650,reliancedigital.in,Reliance Digital,E-commerce & Retail,input,8799
+651,glean.com,Glean,AI & Machine Learning,input,8854
+652,datacamp.com,DataCamp,Education,input,8857
+653,seaart.ai,SeaArt,AI & Machine Learning,input,8904
+654,alaskaair.com,Alaska Airlines,"Travel, Mobility & Automotive",input,9291
+655,checkout.com,Checkout.com,Fintech & Payments,input,9352
+656,suno.ai,Suno,AI & Machine Learning,input,9399
+657,browserstack.com,BrowserStack,Developer Tools & Platforms,input,9661
+658,codeium.com,Codeium,AI & Machine Learning,input,9669
+659,pg.com,Procter & Gamble,"Food, Grocery & Delivery",input,9997
+660,mail.ru,Mail.ru,"Social, Communication & Messaging",input,24
+661,dzen.ru,Dzen,"Social, Communication & Messaging",input,34
+662,bing.com,Bing,Consumer Tech & Hardware,input,45
+663,skype.com,Skype,SaaS & Productivity,input,57
+664,icloud.com,iCloud,"Cloud, Hosting & Infrastructure",input,58
+665,wordpress.org,WordPress,SaaS & Productivity,input,65
+666,yahoo.com,Yahoo,Consumer Tech & Hardware,input,72
+667,opera.com,Opera,Consumer Tech & Hardware,input,80
+668,baidu.com,Baidu,"Social, Communication & Messaging",input,88
+669,workers.dev,Cloudflare Workers,"Cloud, Hosting & Infrastructure",input,89
+670,mozilla.org,Mozilla,Consumer Tech & Hardware,input,93
+671,f5.com,F5,"Cloud, Hosting & Infrastructure",input,97
+672,wordpress.com,WordPress.com,SaaS & Productivity,input,99
+673,t-online.de,T-Online,Telecom & Networking,input,103
+674,ui.com,Ubiquiti,"Cloud, Hosting & Infrastructure",input,109
+675,yandex.ru,Yandex,Consumer Tech & Hardware,input,110
+676,windows.com,Windows,Consumer Tech & Hardware,input,126
+677,android.com,Android,Developer Tools & Platforms,input,138
+678,meraki.com,Cisco Meraki,"Cloud, Hosting & Infrastructure",input,154
+679,pages.dev,Cloudflare Pages,"Cloud, Hosting & Infrastructure",input,162
+680,forter.com,Forter,Cybersecurity & Identity,input,173
+681,flickr.com,Flickr,"Social, Communication & Messaging",input,180
+682,doi.org,DOI,News & Publishing,input,190
+683,brave.com,Brave,Consumer Tech & Hardware,input,194
+684,mts.ru,MTS,Telecom & Networking,input,204
+685,roku.com,Roku,Consumer Tech & Hardware,input,205
+686,criteo.com,Criteo,"Marketing, Ads & Growth",input,214
+687,sciencedirect.com,ScienceDirect,News & Publishing,input,220
+688,cisco.com,Cisco,"Cloud, Hosting & Infrastructure",input,229
+689,researchgate.net,ResearchGate,News & Publishing,input,237
+690,applovin.com,AppLovin,"Marketing, Ads & Growth",input,251
+691,linktr.ee,Linktree,"Social, Communication & Messaging",input,271
+692,launchdarkly.com,LaunchDarkly,Developer Tools & Platforms,input,272
+693,nature.com,Nature,News & Publishing,input,287
+694,ozon.ru,Ozon,E-commerce & Retail,input,291
+695,springer.com,Springer,News & Publishing,input,308
+696,wiley.com,Wiley,News & Publishing,input,311
+697,espn.com,ESPN,"Media, Entertainment & Streaming",input,327
+698,unisys.com,Unisys,SaaS & Productivity,input,335
+699,naver.com,Naver,"Social, Communication & Messaging",input,347
+700,branch.io,Branch,"Marketing, Ads & Growth",input,352
+701,bilibili.com,Bilibili,"Media, Entertainment & Streaming",input,353
+702,appsflyer.com,AppsFlyer,"Marketing, Ads & Growth",input,355
+703,ok.ru,Odnoklassniki,"Social, Communication & Messaging",input,356
+704,tp-link.com,TP-Link,Consumer Tech & Hardware,input,362
+705,netease.com,NetEase,Consumer Tech & Hardware,input,367
+706,weebly.com,Weebly,SaaS & Productivity,input,374
+707,wps.com,WPS Office,SaaS & Productivity,input,386
+708,issuu.com,Issuu,"Media, Entertainment & Streaming",input,389
+709,go.com,Disney,"Media, Entertainment & Streaming",input,396
+710,yandex.com,Yandex,Consumer Tech & Hardware,input,409
+711,duckduckgo.com,DuckDuckGo,Consumer Tech & Hardware,input,416
+712,aol.com,AOL,Consumer Tech & Hardware,input,417
+713,calendly.com,Calendly,Developer Tools & Platforms,input,419
+714,taboola.com,Taboola,"Marketing, Ads & Growth",input,420
+715,163.com,NetEase,Consumer Tech & Hardware,input,421
+716,unsplash.com,Unsplash,Developer Tools & Platforms,input,423
+717,arxiv.org,arXiv,Developer Tools & Platforms,input,437
+718,openstreetmap.org,OpenStreetMap,Developer Tools & Platforms,input,452
+719,yahoo.co.jp,Yahoo Japan,Consumer Tech & Hardware,input,456
+720,pixabay.com,Pixabay,Developer Tools & Platforms,input,463
+721,speedtest.net,Speedtest,"Cloud, Hosting & Infrastructure",input,465
+722,markmonitor.com,MarkMonitor,"Cloud, Hosting & Infrastructure",input,468
+723,force.com,Salesforce,SaaS & Productivity,input,471
+724,sina.com.cn,Sina,Consumer Tech & Hardware,input,481
+725,pubmatic.com,PubMatic,"Marketing, Ads & Growth",input,485
+726,selectel.ru,Selectel,"Cloud, Hosting & Infrastructure",input,492
+727,quora.com,Quora,"Social, Communication & Messaging",input,497
+728,teamviewer.com,TeamViewer,"Cloud, Hosting & Infrastructure",input,502
+729,blogger.com,Blogger,Consumer Tech & Hardware,input,520
+730,inmobi.com,InMobi,"Marketing, Ads & Growth",input,521
+731,firefox.com,Firefox,Consumer Tech & Hardware,input,531
+732,mozilla.com,Mozilla,Consumer Tech & Hardware,input,535
+733,tandfonline.com,Taylor & Francis,News & Publishing,input,538
+734,mega.co.nz,MEGA,"Cloud, Hosting & Infrastructure",input,539
+735,fast.com,Fast.com,"Cloud, Hosting & Infrastructure",input,546
+736,oup.com,Oxford University Press,News & Publishing,input,548
+737,behance.net,Behance,Developer Tools & Platforms,input,553
+738,sohu.com,Sohu,Consumer Tech & Hardware,input,557
+739,timeweb.ru,Timeweb,"Cloud, Hosting & Infrastructure",input,563
+740,ca.gov,State of California,Government & Public Sector,input,564
+741,goskope.com,Netskope,Cybersecurity & Identity,input,566
+742,dailymail.com,Daily Mail,News & Publishing,input,571
+743,deviantart.com,DeviantArt,"Social, Communication & Messaging",input,574
+744,slideshare.net,SlideShare,SaaS & Productivity,input,575
+745,squarespace.com,Squarespace,SaaS & Productivity,input,580
+746,wix.com,Wix,SaaS & Productivity,input,594
+747,ieee.org,IEEE,News & Publishing,input,596
+748,mdpi.com,MDPI,News & Publishing,input,604
+749,unesco.org,UNESCO,Government & Public Sector,input,609
+750,ring.com,Ring,Consumer Tech & Hardware,input,616
+751,onetrust.com,OneTrust,Cybersecurity & Identity,input,617
+752,sagepub.com,SAGE,News & Publishing,input,619
+753,doubleverify.com,DoubleVerify,"Marketing, Ads & Growth",input,622
+754,iso.org,ISO,Government & Public Sector,input,626
+755,avito.ru,Avito,E-commerce & Retail,input,634
+756,merriam-webster.com,Merriam-Webster,News & Publishing,input,635
+757,telegraph.co.uk,The Telegraph,News & Publishing,input,636
+758,ups.com,UPS,"Travel, Mobility & Automotive",input,638
+759,service.gov.uk,GOV.UK services,Government & Public Sector,input,646
+760,nike.com,Nike,E-commerce & Retail,input,653
+761,jotform.com,Jotform,Developer Tools & Platforms,input,656
+762,tencent.com,Tencent,Consumer Tech & Hardware,input,659
+763,bitrix24.ru,Bitrix24,SaaS & Productivity,input,661
+764,elpais.com,El País,News & Publishing,input,664
+765,tubi.io,Tubi,"Media, Entertainment & Streaming",input,670
+766,britannica.com,Britannica,News & Publishing,input,673
+767,beget.ru,Beget,"Cloud, Hosting & Infrastructure",input,674
+768,free.fr,Free,Telecom & Networking,input,676
+769,cbsnews.com,CBS News,News & Publishing,input,680
+770,spiegel.de,Der Spiegel,News & Publishing,input,681
+771,shopee.com.br,Shopee,E-commerce & Retail,input,685
+772,lemonde.fr,Le Monde,News & Publishing,input,690
+773,fb.com,Facebook,"Social, Communication & Messaging",input,692
+774,outbrain.com,Outbrain,"Marketing, Ads & Growth",input,696
+775,deepl.com,DeepL,AI & Machine Learning,input,702
+776,cookielaw.org,OneTrust,Cybersecurity & Identity,input,711
+777,wildberries.ru,Wildberries,E-commerce & Retail,input,724
+778,craigslist.org,Craigslist,E-commerce & Retail,input,727
+779,jamfcloud.com,Jamf,Cybersecurity & Identity,input,728
+780,anydesk.com,AnyDesk,"Cloud, Hosting & Infrastructure",input,735
+781,mediafire.com,MediaFire,"Cloud, Hosting & Infrastructure",input,740
+782,wattpad.com,Wattpad,"Media, Entertainment & Streaming",input,742
+783,shopee.co.id,Shopee,E-commerce & Retail,input,743
+784,dailymail.co.uk,Daily Mail,News & Publishing,input,749
+785,bild.de,Bild,News & Publishing,input,750
+786,independent.co.uk,The Independent,News & Publishing,input,751
+787,sberbank.ru,Sberbank,Fintech & Payments,input,753
+788,cloudinary.com,Cloudinary,Developer Tools & Platforms,input,756
+789,agora.io,Agora,Developer Tools & Platforms,input,760
+790,arcgis.com,Esri ArcGIS,SaaS & Productivity,input,766
+791,nikkei.com,Nikkei,News & Publishing,input,769
+792,welt.de,Die Welt,News & Publishing,input,777
+793,zillow.com,Zillow,"Travel, Mobility & Automotive",input,783
+794,mckinsey.com,McKinsey,SaaS & Productivity,input,790
+795,moloco.com,Moloco,"Marketing, Ads & Growth",input,791
+796,imgur.com,Imgur,"Social, Communication & Messaging",input,803
+797,people.com,People,"Media, Entertainment & Streaming",input,819
+798,adjust.com,Adjust,"Marketing, Ads & Growth",input,823
+799,deloitte.com,Deloitte,SaaS & Productivity,input,850
+800,pexels.com,Pexels,Developer Tools & Platforms,input,861
+801,academia.edu,Academia.edu,News & Publishing,input,864
+802,worldbank.org,World Bank,Government & Public Sector,input,868
+803,qualtrics.com,Qualtrics,SaaS & Productivity,input,903
+804,corriere.it,Corriere della Sera,News & Publishing,input,922
+805,pbs.org,PBS,News & Publishing,input,929
+806,youku.com,Youku,"Media, Entertainment & Streaming",input,939
+807,hm.com,H&M,E-commerce & Retail,input,951
+808,odoo.com,Odoo,SaaS & Productivity,input,952
+809,sofascore.com,Sofascore,"Media, Entertainment & Streaming",input,970
+810,threema.ch,Threema,"Social, Communication & Messaging",input,985
+811,oecd.org,OECD,Government & Public Sector,input,988
+812,quizlet.com,Quizlet,Education,input,995
+813,xing.com,Xing,"Social, Communication & Messaging",input,996
+814,xiaohongshu.com,Xiaohongshu,"Social, Communication & Messaging",input,999
+815,nationalgeographic.com,National Geographic,"Media, Entertainment & Streaming",input,1004
+816,nextcloud.com,Nextcloud,"Cloud, Hosting & Infrastructure",input,1010
+817,flashscore.com,Flashscore,"Media, Entertainment & Streaming",input,1038
+818,garmin.com,Garmin,Consumer Tech & Hardware,input,1055
+819,redfin.com,Redfin,"Travel, Mobility & Automotive",input,1060
+820,douyin.com,Douyin,"Social, Communication & Messaging",input,1065
+821,ipinfo.io,IPinfo,Developer Tools & Platforms,input,1067
+822,battle.net,Battle.net,Gaming,input,1085
+823,canada.ca,Government of Canada,Government & Public Sector,input,1102
+824,typeform.com,Typeform,Developer Tools & Platforms,input,1104
+825,cbc.ca,CBC,News & Publishing,input,1108
+826,plos.org,PLOS,News & Publishing,input,1129
+827,siemens.com,Siemens,Consumer Tech & Hardware,input,1150
+828,pluto.tv,Pluto TV,"Media, Entertainment & Streaming",input,1152
+829,mlb.com,MLB,"Media, Entertainment & Streaming",input,1184
+830,rightmove.co.uk,Rightmove,"Travel, Mobility & Automotive",input,1215
+831,jstor.org,JSTOR,News & Publishing,input,1249
+832,cricbuzz.com,Cricbuzz,"Media, Entertainment & Streaming",input,1256
+833,abc.net.au,ABC Australia,News & Publishing,input,1258
+834,polybuzz.ai,PolyBuzz,AI & Machine Learning,input,1267
+835,aljazeera.com,Al Jazeera,News & Publishing,input,1297
+836,zhihu.com,Zhihu,"Social, Communication & Messaging",input,1308
+837,daum.net,Daum,"Social, Communication & Messaging",input,1310
+838,sectigo.com,Sectigo,"Cloud, Hosting & Infrastructure",input,1320
+839,fedoraproject.org,Fedora,Developer Tools & Platforms,input,1391
+840,dw.com,Deutsche Welle,News & Publishing,input,1403
+841,cardekho.com,CarDekho,E-commerce & Retail,input,1452
+842,eff.org,Electronic Frontier Foundation,Cybersecurity & Identity,input,1488
+843,fedex.com,FedEx,"Travel, Mobility & Automotive",input,1531
+844,acm.org,ACM,News & Publishing,input,1569
+845,dribbble.com,Dribbble,Developer Tools & Platforms,input,1641
+846,trello.com,Trello,Developer Tools & Platforms,input,1768
+847,trustarc.com,TrustArc,Cybersecurity & Identity,input,1799
+848,vmware.com,VMware,"Cloud, Hosting & Infrastructure",input,1823
+849,investing.com,Investing.com,Fintech & Payments,input,1836
+850,moodle.org,Moodle,SaaS & Productivity,input,1844
+851,w3schools.com,W3Schools,Developer Tools & Platforms,input,1849
+852,bigcommerce.com,BigCommerce,SaaS & Productivity,input,1860
+853,dhl.com,DHL,"Travel, Mobility & Automotive",input,1878
+854,mapbox.com,Mapbox,Developer Tools & Platforms,input,1884
+855,hostinger.com,Hostinger,"Cloud, Hosting & Infrastructure",input,1890
+856,marketwatch.com,MarketWatch,Fintech & Payments,input,1903
+857,ionos.de,IONOS,"Cloud, Hosting & Infrastructure",input,1924
+858,git-scm.com,Git,Developer Tools & Platforms,input,1932
+859,clevelandclinic.org,Cleveland Clinic,Healthcare & Life Sciences,input,1941
+860,vinted.com,Vinted,E-commerce & Retail,input,1944
+861,mega.nz,MEGA,"Cloud, Hosting & Infrastructure",input,1946
+862,toasttab.com,Toast,SaaS & Productivity,input,1980
+863,freebsd.org,FreeBSD,Developer Tools & Platforms,input,1989
+864,logitech.com,Logitech,Consumer Tech & Hardware,input,1991
+865,scopely.io,Scopely,Gaming,input,2017
+866,egnyte.com,Egnyte,SaaS & Productivity,input,2022
+867,ssl.com,SSL.com,Cybersecurity & Identity,input,2041
+868,ign.com,IGN,Gaming,input,2064
+869,symantec.com,Symantec,Cybersecurity & Identity,input,2114
+870,island.io,Island,Cybersecurity & Identity,input,2127
+871,jumpcloud.com,JumpCloud,"Cloud, Hosting & Infrastructure",input,2134
+872,elastic-cloud.com,Elastic Cloud,"Data, Databases & Analytics",input,2152
+873,pwc.com,PwC,SaaS & Productivity,input,2191
+874,nest.com,Nest,Consumer Tech & Hardware,input,2208
+875,shodan.io,Shodan,Developer Tools & Platforms,input,2212
+876,bytedance.com,ByteDance,Consumer Tech & Hardware,input,2218
+877,cookiebot.com,Cookiebot,Cybersecurity & Identity,input,2280
+878,miro.com,Miro,Developer Tools & Platforms,input,2297
+879,onetrust.io,OneTrust,Cybersecurity & Identity,input,2309
+880,hoyoverse.com,HoYoverse,Gaming,input,2333
+881,sardine.ai,Sardine,Cybersecurity & Identity,input,2377
+882,home-assistant.io,Home Assistant,Developer Tools & Platforms,input,2382
+883,ey.com,EY,SaaS & Productivity,input,2420
+884,scw.cloud,Scaleway,"Cloud, Hosting & Infrastructure",input,2430
+885,splunkcloud.com,Splunk Cloud,"Data, Databases & Analytics",input,2435
+886,wetransfer.com,WeTransfer,"Cloud, Hosting & Infrastructure",input,2448
+887,accenture.com,Accenture,SaaS & Productivity,input,2546
+888,rudderstack.com,RudderStack,"Data, Databases & Analytics",input,2617
+889,nexon.com,Nexon,Gaming,input,2635
+890,slashdot.org,Slashdot,Developer Tools & Platforms,input,2648
+891,archlinux.org,Arch Linux,Developer Tools & Platforms,input,2657
+892,woocommerce.com,WooCommerce,SaaS & Productivity,input,2785
+893,loom.com,Loom,Developer Tools & Platforms,input,2796
+894,npmjs.org,npm,Developer Tools & Platforms,input,2805
+895,kpmg.com,KPMG,SaaS & Productivity,input,2817
+896,zynga.com,Zynga,Gaming,input,2830
+897,alchemer.com,Alchemer,SaaS & Productivity,input,2832
+898,centos.org,CentOS,Developer Tools & Platforms,input,2849
+899,prezi.com,Prezi,SaaS & Productivity,input,2855
+900,gamespot.com,GameSpot,Gaming,input,2869
+901,zapier.com,Zapier,AI & Machine Learning,input,2977
+902,mathworks.com,MathWorks,SaaS & Productivity,input,2998
+903,cloudflarestatus.com,Cloudflare Status,"Cloud, Hosting & Infrastructure",input,3077
+904,backblaze.com,Backblaze,"Cloud, Hosting & Infrastructure",input,3079
+905,citrix.com,Citrix,"Cloud, Hosting & Infrastructure",input,3108
+906,snowflakecomputing.com,Snowflake,"Data, Databases & Analytics",input,3183
+907,ably.io,Ably,Developer Tools & Platforms,input,3279
+908,adidas.com,Adidas,E-commerce & Retail,input,3358
+909,zara.com,Zara,E-commerce & Retail,input,3380
+910,uniqlo.com,Uniqlo,E-commerce & Retail,input,3427
+911,macys.com,Macy's,E-commerce & Retail,input,3449
+912,geeksforgeeks.org,GeeksforGeeks,Developer Tools & Platforms,input,3486
+913,xero.com,Xero,SaaS & Productivity,input,3553
+914,blackboard.com,Blackboard,SaaS & Productivity,input,3589
+915,onenote.com,OneNote,SaaS & Productivity,input,3591
+916,clinicaltrials.gov,ClinicalTrials.gov,Healthcare & Life Sciences,input,3685
+917,cribl.cloud,Cribl,"Data, Databases & Analytics",input,3687
+918,gap.com,Gap,E-commerce & Retail,input,3734
+919,epam.com,EPAM,SaaS & Productivity,input,3738
+920,tesco.com,Tesco,"Food, Grocery & Delivery",input,3773
+921,hopkinsmedicine.org,Johns Hopkins Medicine,Healthcare & Life Sciences,input,3790
+922,mercari.com,Mercari,E-commerce & Retail,input,3812
+923,mariadb.org,MariaDB,"Data, Databases & Analytics",input,3828
+924,opsgenie.com,Opsgenie,"Cloud, Hosting & Infrastructure",input,3830
+925,opensuse.org,openSUSE,Developer Tools & Platforms,input,3843
+926,capitaloneshopping.com,Capital One Shopping,Fintech & Payments,input,3884
+927,poshmark.com,Poshmark,E-commerce & Retail,input,3914
+928,zoho.eu,Zoho,SaaS & Productivity,input,3916
+929,business-standard.com,Business Standard,Fintech & Payments,input,3921
+930,todoist.com,Todoist,SaaS & Productivity,input,3931
+931,kit.com,Kit,SaaS & Productivity,input,4020
+932,ubs.com,UBS,Fintech & Payments,input,4035
+933,db.com,Deutsche Bank,Fintech & Payments,input,4118
+934,mailerlite.com,MailerLite,SaaS & Productivity,input,4160
+935,seekingalpha.com,Seeking Alpha,Fintech & Payments,input,4174
+936,ghost.org,Ghost,SaaS & Productivity,input,4234
+937,gitlab.io,GitLab Pages,Developer Tools & Platforms,input,4253
+938,paylocity.com,Paylocity,SaaS & Productivity,input,4291
+939,bcg.com,Boston Consulting Group,SaaS & Productivity,input,4323
+940,sas.com,SAS,"Data, Databases & Analytics",input,4388
+941,leetcode.com,LeetCode,Developer Tools & Platforms,input,4412
+942,readthedocs.org,Read the Docs,Developer Tools & Platforms,input,4427
+943,openoffice.org,Apache OpenOffice,SaaS & Productivity,input,4437
+944,tally.so,Tally,Developer Tools & Platforms,input,4441
+945,packagist.org,Packagist,Developer Tools & Platforms,input,4460
+946,sqlite.org,SQLite,"Data, Databases & Analytics",input,4476
+947,cargurus.com,CarGurus,E-commerce & Retail,input,4500
+948,libreoffice.org,LibreOffice,SaaS & Productivity,input,4516
+949,depop.com,Depop,E-commerce & Retail,input,4633
+950,sephora.com,Sephora,E-commerce & Retail,input,4648
+951,obsidian.md,Obsidian,Developer Tools & Platforms,input,4829
+952,capgemini.com,Capgemini,SaaS & Productivity,input,4846
+953,westernunion.com,Western Union,Fintech & Payments,input,4872
+954,nordstrom.com,Nordstrom,E-commerce & Retail,input,4892
+955,wolfram.com,Wolfram,SaaS & Productivity,input,4904
+956,bitrix24.com,Bitrix24,SaaS & Productivity,input,4946
+957,lululemon.com,Lululemon,E-commerce & Retail,input,4997
+958,pcloud.com,pCloud,"Cloud, Hosting & Infrastructure",input,5002
+959,verywellhealth.com,Verywell Health,Healthcare & Life Sciences,input,5004
+960,autotrader.com,Autotrader,E-commerce & Retail,input,5005
+961,cars.com,Cars.com,E-commerce & Retail,input,5019
+962,zappos.com,Zappos,E-commerce & Retail,input,5051
+963,remitly.com,Remitly,Fintech & Payments,input,5172
+964,codeforces.com,Codeforces,Developer Tools & Platforms,input,5213
+965,ionos.com,IONOS,"Cloud, Hosting & Infrastructure",input,5245
+966,overleaf.com,Overleaf,SaaS & Productivity,input,5259
+967,louisvuitton.com,Louis Vuitton,E-commerce & Retail,input,5296
+968,tripo3d.ai,Tripo 3D,AI & Machine Learning,input,5352
+969,sainsburys.co.uk,Sainsbury's,"Food, Grocery & Delivery",input,5382
+970,getcomposer.org,Composer,Developer Tools & Platforms,input,5495
+971,ulta.com,Ulta,E-commerce & Retail,input,5504
+972,usbank.com,U.S. Bank,Fintech & Payments,input,5543
+973,pythonhosted.org,Python Hosted,Developer Tools & Platforms,input,5584
+974,credit-agricole.fr,Crédit Agricole,Fintech & Payments,input,5677
+975,drift.com,Drift,SaaS & Productivity,input,5813
+976,beehiiv.com,beehiiv,SaaS & Productivity,input,5844
+977,smashingmagazine.com,Smashing Magazine,Developer Tools & Platforms,input,5882
+978,shopee.com,Shopee,E-commerce & Retail,input,5969
+979,appdynamics.com,AppDynamics,"Data, Databases & Analytics",input,5980
+980,zoho.in,Zoho,SaaS & Productivity,input,5988
+981,td.com,TD,Fintech & Payments,input,6053
+982,puma.com,Puma,E-commerce & Retail,input,6108
+983,esri.com,Esri,SaaS & Productivity,input,6151
+984,cal.com,Cal.com,Developer Tools & Platforms,input,6412
+985,techsmith.com,TechSmith,SaaS & Productivity,input,6418
+986,goodrx.com,GoodRx,Healthcare & Life Sciences,input,6467
+987,sofi.com,SoFi,Fintech & Payments,input,6567
+988,logmein.com,LogMeIn,SaaS & Productivity,input,6570
+989,freshservice.com,Freshservice,SaaS & Productivity,input,6775
+990,make.com,Make,SaaS & Productivity,input,6834
+991,lazada.com,Lazada,E-commerce & Retail,input,6933
+992,chanel.com,Chanel,E-commerce & Retail,input,6949
+993,dior.com,Dior,E-commerce & Retail,input,7504
+994,muse.ai,Muse.ai,AI & Machine Learning,input,7562
+995,carwale.com,CarWale,E-commerce & Retail,input,7580
+996,gitbook.com,GitBook,Developer Tools & Platforms,input,7602
+997,turboscribe.ai,TurboScribe,AI & Machine Learning,input,7718
+998,ericsson.com,Ericsson,Telecom & Networking,input,8093
+999,gucci.com,Gucci,E-commerce & Retail,input,8565
+1000,patagonia.com,Patagonia,E-commerce & Retail,input,9183
+1001,anyscale.com,Anyscale,AI & Machine Learning,added,
+1002,assemblyai.com,AssemblyAI,AI & Machine Learning,added,
+1003,bolt.new,Bolt.new,AI & Machine Learning,added,
+1004,braintrust.dev,Braintrust,AI & Machine Learning,added,
+1005,browserbase.com,Browserbase,AI & Machine Learning,added,
+1006,cerebras.ai,Cerebras,AI & Machine Learning,added,
+1007,cognition.ai,Cognition,AI & Machine Learning,added,
+1008,cohere.com,Cohere,AI & Machine Learning,added,
+1009,confident-ai.com,Confident AI,AI & Machine Learning,added,
+1010,coreweave.com,CoreWeave,AI & Machine Learning,added,
+1011,crewai.com,CrewAI,AI & Machine Learning,added,
+1012,daytona.io,Daytona,AI & Machine Learning,added,
+1013,deepeval.com,DeepEval,AI & Machine Learning,added,
+1014,deepgram.com,Deepgram,AI & Machine Learning,added,
+1015,descript.com,Descript,AI & Machine Learning,added,
+1016,dify.ai,Dify,AI & Machine Learning,added,
+1017,e2b.dev,E2B,AI & Machine Learning,added,
+1018,fal.ai,fal,AI & Machine Learning,added,
+1019,firecrawl.dev,Firecrawl,AI & Machine Learning,added,
+1020,fireworks.ai,Fireworks AI,AI & Machine Learning,added,
+1021,groq.com,Groq,AI & Machine Learning,added,
+1022,helicone.ai,Helicone,AI & Machine Learning,added,
+1023,heygen.com,HeyGen,AI & Machine Learning,added,
+1024,hume.ai,Hume AI,AI & Machine Learning,added,
+1025,ideogram.ai,Ideogram,AI & Machine Learning,added,
+1026,kagi.com,Kagi,AI & Machine Learning,added,
+1027,krea.ai,Krea,AI & Machine Learning,added,
+1028,langchain.com,LangChain,AI & Machine Learning,added,
+1029,langfuse.com,Langfuse,AI & Machine Learning,added,
+1030,langsmith.com,LangSmith,AI & Machine Learning,added,
+1031,leonardo.ai,Leonardo.AI,AI & Machine Learning,added,
+1032,llamaindex.ai,LlamaIndex,AI & Machine Learning,added,
+1033,lumalabs.ai,Luma AI,AI & Machine Learning,added,
+1034,mem0.ai,Mem0,AI & Machine Learning,added,
+1035,modal.com,Modal,AI & Machine Learning,added,
+1036,phind.com,Phind,AI & Machine Learning,added,
+1037,pika.art,Pika,AI & Machine Learning,added,
+1038,pinecone.io,Pinecone,AI & Machine Learning,added,
+1039,poe.com,Poe,AI & Machine Learning,added,
+1040,promptfoo.dev,Promptfoo,AI & Machine Learning,added,
+1041,qdrant.tech,Qdrant,AI & Machine Learning,added,
+1042,replicate.com,Replicate,AI & Machine Learning,added,
+1043,runpod.io,RunPod,AI & Machine Learning,added,
+1044,scale.com,Scale AI,AI & Machine Learning,added,
+1045,sourcegraph.com,Sourcegraph,AI & Machine Learning,added,
+1046,stability.ai,Stability AI,AI & Machine Learning,added,
+1047,synthesia.io,Synthesia,AI & Machine Learning,added,
+1048,tabnine.com,Tabnine,AI & Machine Learning,added,
+1049,tavily.com,Tavily,AI & Machine Learning,added,
+1050,together.ai,Together AI,AI & Machine Learning,added,
+1051,v0.dev,v0,AI & Machine Learning,added,
+1052,weaviate.io,Weaviate,AI & Machine Learning,added,
+1053,wandb.ai,Weights & Biases,AI & Machine Learning,added,
+1054,windsurf.com,Windsurf,AI & Machine Learning,added,
+1055,yellow.ai,Yellow.ai,AI & Machine Learning,added,
+1056,angular.dev,Angular,Developer Tools & Platforms,added,
+1057,astro.build,Astro,Developer Tools & Platforms,added,
+1058,biomejs.dev,Biome,Developer Tools & Platforms,added,
+1059,bun.sh,Bun,Developer Tools & Platforms,added,
+1060,circleci.com,CircleCI,Developer Tools & Platforms,added,
+1061,codesandbox.io,CodeSandbox,Developer Tools & Platforms,added,
+1062,convex.dev,Convex,Developer Tools & Platforms,added,
+1063,cypress.io,Cypress,Developer Tools & Platforms,added,
+1064,deno.com,Deno,Developer Tools & Platforms,added,
+1065,docusaurus.io,Docusaurus,Developer Tools & Platforms,added,
+1066,drizzle.team,Drizzle,Developer Tools & Platforms,added,
+1067,electronjs.org,Electron,Developer Tools & Platforms,added,
+1068,eslint.org,ESLint,Developer Tools & Platforms,added,
+1069,flutter.dev,Flutter,Developer Tools & Platforms,added,
+1070,gitpod.io,Gitpod,Developer Tools & Platforms,added,
+1071,graphql.org,GraphQL,Developer Tools & Platforms,added,
+1072,hashnode.com,Hashnode,Developer Tools & Platforms,added,
+1073,inngest.com,Inngest,Developer Tools & Platforms,added,
+1074,lambdatest.com,LambdaTest,Developer Tools & Platforms,added,
+1075,livekit.io,LiveKit,Developer Tools & Platforms,added,
+1076,mintlify.com,Mintlify,Developer Tools & Platforms,added,
+1077,nextjs.org,Next.js,Developer Tools & Platforms,added,
+1078,nuxt.com,Nuxt,Developer Tools & Platforms,added,
+1079,playwright.dev,Playwright,Developer Tools & Platforms,added,
+1080,pnpm.io,pnpm,Developer Tools & Platforms,added,
+1081,prettier.io,Prettier,Developer Tools & Platforms,added,
+1082,prisma.io,Prisma,Developer Tools & Platforms,added,
+1083,radix-ui.com,Radix UI,Developer Tools & Platforms,added,
+1084,raycast.com,Raycast,Developer Tools & Platforms,added,
+1085,reactnative.dev,React Native,Developer Tools & Platforms,added,
+1086,remix.run,Remix,Developer Tools & Platforms,added,
+1087,resend.com,Resend,Developer Tools & Platforms,added,
+1088,ruby-lang.org,Ruby,Developer Tools & Platforms,added,
+1089,selenium.dev,Selenium,Developer Tools & Platforms,added,
+1090,ui.shadcn.com,shadcn/ui,Developer Tools & Platforms,added,
+1091,stackblitz.com,StackBlitz,Developer Tools & Platforms,added,
+1092,storybook.js.org,Storybook,Developer Tools & Platforms,added,
+1093,strapi.io,Strapi,Developer Tools & Platforms,added,
+1094,svelte.dev,Svelte,Developer Tools & Platforms,added,
+1095,tanstack.com,TanStack,Developer Tools & Platforms,added,
+1096,tauri.app,Tauri,Developer Tools & Platforms,added,
+1097,temporal.io,Temporal,Developer Tools & Platforms,added,
+1098,trigger.dev,Trigger.dev,Developer Tools & Platforms,added,
+1099,trpc.io,tRPC,Developer Tools & Platforms,added,
+1100,turbo.build,Turborepo,Developer Tools & Platforms,added,
+1101,typescriptlang.org,TypeScript,Developer Tools & Platforms,added,
+1102,vitejs.dev,Vite,Developer Tools & Platforms,added,
+1103,vitest.dev,Vitest,Developer Tools & Platforms,added,
+1104,warp.dev,Warp,Developer Tools & Platforms,added,
+1105,workos.com,WorkOS,Developer Tools & Platforms,added,
+1106,yarnpkg.com,Yarn,Developer Tools & Platforms,added,
+1107,zed.dev,Zed,Developer Tools & Platforms,added,
+1108,appwrite.io,Appwrite,"Cloud, Hosting & Infrastructure",added,
+1109,betterstack.com,Better Stack,"Cloud, Hosting & Infrastructure",added,
+1110,checkly.com,Checkly,"Cloud, Hosting & Infrastructure",added,
+1111,coolify.io,Coolify,"Cloud, Hosting & Infrastructure",added,
+1112,dokploy.com,Dokploy,"Cloud, Hosting & Infrastructure",added,
+1113,fly.io,Fly.io,"Cloud, Hosting & Infrastructure",added,
+1114,localstack.cloud,LocalStack,"Cloud, Hosting & Infrastructure",added,
+1115,min.io,MinIO,"Cloud, Hosting & Infrastructure",added,
+1116,northflank.com,Northflank,"Cloud, Hosting & Infrastructure",added,
+1117,pagerduty.com,PagerDuty,"Cloud, Hosting & Infrastructure",added,
+1118,pulumi.com,Pulumi,"Cloud, Hosting & Infrastructure",added,
+1119,railway.com,Railway,"Cloud, Hosting & Infrastructure",added,
+1120,render.com,Render,"Cloud, Hosting & Infrastructure",added,
+1121,sst.dev,SST,"Cloud, Hosting & Infrastructure",added,
+1122,terraform.io,Terraform,"Cloud, Hosting & Infrastructure",added,
+1123,airbyte.com,Airbyte,"Data, Databases & Analytics",added,
+1124,algolia.com,Algolia,"Data, Databases & Analytics",added,
+1125,clickhouse.com,ClickHouse,"Data, Databases & Analytics",added,
+1126,cockroachlabs.com,Cockroach Labs,"Data, Databases & Analytics",added,
+1127,confluent.io,Confluent,"Data, Databases & Analytics",added,
+1128,getdbt.com,dbt Labs,"Data, Databases & Analytics",added,
+1129,fivetran.com,Fivetran,"Data, Databases & Analytics",added,
+1130,hasura.io,Hasura,"Data, Databases & Analytics",added,
+1131,meilisearch.com,Meilisearch,"Data, Databases & Analytics",added,
+1132,metabase.com,Metabase,"Data, Databases & Analytics",added,
+1133,planetscale.com,PlanetScale,"Data, Databases & Analytics",added,
+1134,timescale.com,Timescale,"Data, Databases & Analytics",added,
+1135,tinybird.co,Tinybird,"Data, Databases & Analytics",added,
+1136,turso.tech,Turso,"Data, Databases & Analytics",added,
+1137,typesense.org,Typesense,"Data, Databases & Analytics",added,
+1138,umami.is,Umami,"Data, Databases & Analytics",added,
+1139,upstash.com,Upstash,"Data, Databases & Analytics",added,
+1140,semgrep.dev,Semgrep,Cybersecurity & Identity,added,
+1141,sentinelone.com,SentinelOne,Cybersecurity & Identity,added,
+1142,snyk.io,Snyk,Cybersecurity & Identity,added,
+1143,socket.dev,Socket,Cybersecurity & Identity,added,
+1144,sonarqube.org,SonarQube,Cybersecurity & Identity,added,
+1145,stytch.com,Stytch,Cybersecurity & Identity,added,
+1146,hcltech.com,HCLTech,SaaS & Productivity,added,
+1147,infosys.com,Infosys,SaaS & Productivity,added,
+1148,shiprocket.in,Shiprocket,SaaS & Productivity,added,
+1149,tcs.com,Tata Consultancy Services,SaaS & Productivity,added,
+1150,techmahindra.com,Tech Mahindra,SaaS & Productivity,added,
+1151,wipro.com,Wipro,SaaS & Productivity,added,
+1152,sharechat.com,ShareChat,"Social, Communication & Messaging",added,
+1153,boat-lifestyle.com,boAt,Consumer Tech & Hardware,added,
+1154,oneplus.com,OnePlus,Consumer Tech & Hardware,added,
+1155,jiomart.com,JioMart,E-commerce & Retail,added,
+1156,lenskart.com,Lenskart,E-commerce & Retail,added,
+1157,nykaa.com,Nykaa,E-commerce & Retail,added,
+1158,tatacliq.com,Tata CLiQ,E-commerce & Retail,added,
+1159,acko.com,Acko,Fintech & Payments,added,
+1160,axisbank.com,Axis Bank,Fintech & Payments,added,
+1161,bharatpe.com,BharatPe,Fintech & Payments,added,
+1162,cashfree.com,Cashfree,Fintech & Payments,added,
+1163,chargebee.com,Chargebee,Fintech & Payments,added,
+1164,cleartax.in,ClearTax,Fintech & Payments,added,
+1165,cred.club,CRED,Fintech & Payments,added,
+1166,fi.money,Fi,Fintech & Payments,added,
+1167,hdfcbank.com,HDFC Bank,Fintech & Payments,added,
+1168,icicibank.com,ICICI Bank,Fintech & Payments,added,
+1169,instamojo.com,Instamojo,Fintech & Payments,added,
+1170,juspay.io,Juspay,Fintech & Payments,added,
+1171,kotakbank.com,Kotak Mahindra Bank,Fintech & Payments,added,
+1172,lemonsqueezy.com,Lemon Squeezy,Fintech & Payments,added,
+1173,mobikwik.com,MobiKwik,Fintech & Payments,added,
+1174,paddle.com,Paddle,Fintech & Payments,added,
+1175,payu.in,PayU,Fintech & Payments,added,
+1176,polar.sh,Polar,Fintech & Payments,added,
+1177,policybazaar.com,Policybazaar,Fintech & Payments,added,
+1178,setu.co,Setu,Fintech & Payments,added,
+1179,smallcase.com,smallcase,Fintech & Payments,added,
+1180,sbi.co.in,State Bank of India,Fintech & Payments,added,
+1181,upstox.com,Upstox,Fintech & Payments,added,
+1182,zerodha.com,Zerodha,Fintech & Payments,added,
+1183,jiocinema.com,JioCinema,"Media, Entertainment & Streaming",added,
+1184,inc42.com,Inc42,News & Publishing,added,
+1185,yourstory.com,YourStory,News & Publishing,added,
+1186,airindia.com,Air India,"Travel, Mobility & Automotive",added,
+1187,cleartrip.com,Cleartrip,"Travel, Mobility & Automotive",added,
+1188,olacabs.com,Ola,"Travel, Mobility & Automotive",added,
+1189,urbancompany.com,Urban Company,"Travel, Mobility & Automotive",added,
+1190,apna.co,apna,Education,added,
+1191,internshala.com,Internshala,Education,added,
+1192,scaler.com,Scaler,Education,added,
+1193,unacademy.com,Unacademy,Education,added,
+1194,upgrad.com,upGrad,Education,added,
+1195,wellfound.com,Wellfound,Education,added,
+1196,apollo247.com,Apollo 24|7,Healthcare & Life Sciences,added,
+1197,netmeds.com,Netmeds,Healthcare & Life Sciences,added,
+1198,pharmeasy.in,PharmEasy,Healthcare & Life Sciences,added,
+1199,dream11.com,Dream11,Gaming,added,
+1200,myvi.in,Vi,Telecom & Networking,added,

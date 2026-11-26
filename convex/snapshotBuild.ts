@@ -1,7 +1,8 @@
 "use node";
 // Builds a Snapshot's Site list step by step (each step is a short action that schedules the next):
-// download the Tranco list once, apply the static filters, then preflight candidates with a free
-// plain GET of the homepage and accept them until the limit is reached. No credits are spent here.
+// take the curated list (or download the Tranco list once and apply its static filters), then
+// preflight candidates with a free plain GET of the homepage and accept them until the limit is
+// reached. No credits are spent here.
 import { v } from "convex/values";
 import { fetchHomepage, judgeHomepage } from "../scanner/checks";
 import { analyzeHtml } from "../scanner/html";
@@ -9,6 +10,7 @@ import { pool } from "../scanner/http";
 import { internal } from "./_generated/api";
 import { internalAction } from "./_generated/server";
 import { USER_AGENT } from "./lib/constants";
+import { curatedCandidates } from "./lib/curated";
 import { registrable } from "./lib/domains";
 import { type Candidate, filterCandidates, parseTrancoCsv, strata } from "./lib/snapshotList";
 
@@ -38,6 +40,11 @@ export const step = internalAction({
     let excluded: { domain: string; rank: number; reason: string }[] = [];
     if (snap.explicitDomains) {
       list = snap.explicitDomains.map((domain) => ({ domain, rank: 0 }));
+    } else if (snap.source === "curated") {
+      // The hand-picked list: no Tranco filters, only the owner's removal list (ADR 0003).
+      const c = curatedCandidates(new Map(got.blocked));
+      list = c.candidates;
+      if (snap.cursor === 0) excluded = c.excluded;
     } else {
       let csv: string;
       if (snap.trancoFileId) {
@@ -62,7 +69,7 @@ export const step = internalAction({
     let exhausted: boolean;
     if (snap.kind === "pilot") {
       // One Site per stratum of the filtered top 1,000: the first candidate in the stratum that passes.
-      const groups = strata(list, snap.limit);
+      const groups = strata(list, snap.limit, snap.source === "curated" ? list.length : 1000);
       const batch = groups.slice(snap.cursor, snap.cursor + PILOT_STRATA_PER_STEP);
       const perStratum = await pool(batch, 10, async (g) => {
         const tried: Awaited<ReturnType<typeof preflight>>[] = [];

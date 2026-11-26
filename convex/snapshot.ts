@@ -1,8 +1,10 @@
-// The Snapshot: one dated scan of the filtered Tranco top list, Entry Pages only.
+// The Snapshot: one dated scan of a Site list, Entry Pages only. The list is the curated one in
+// lists/companies-curated.csv (ADR 0003): its Top 1k group and its Notable group, 1,200 Sites.
+// The older Tranco list is still available with {"source":"tranco"}.
 //
 // Owner commands (each prints its credit limit before anything is spent; scanning starts 15 s later):
-//   npx convex run snapshot:start '{"limit":50,"pilot":true}'   pilot, 50 Sites sampled across the top 1,000 (testing budget)
-//   npx convex run snapshot:start '{"limit":1000}'              the full Snapshot (snapshot budget)
+//   npx convex run snapshot:start '{"limit":50,"pilot":true}'   pilot, 50 Sites sampled across the list (testing budget)
+//   npx convex run snapshot:start                               the full Snapshot: every Site on the list (snapshot budget)
 //   npx convex run snapshot:cancel                              stop the running Snapshot
 import { v } from "convex/values";
 import { internal } from "./_generated/api";
@@ -10,6 +12,7 @@ import type { Doc, Id } from "./_generated/dataModel";
 import { internalMutation, internalQuery } from "./_generated/server";
 import { budgetRemaining } from "./credits";
 import { dayKey } from "./lib/constants";
+import { CURATED } from "./lib/curated";
 import { normalizeDomainInput } from "./lib/domains";
 import { deriveLabel } from "./scanStore";
 import { snapshotPool } from "./pools";
@@ -24,6 +27,7 @@ export const start = internalMutation({
     limit: v.optional(v.number()),
     pilot: v.optional(v.boolean()),
     domains: v.optional(v.array(v.string())),
+    source: v.optional(v.union(v.literal("curated"), v.literal("tranco"))),
     maxCredits: v.optional(v.number()),
   },
   handler: async (ctx, a) => {
@@ -36,7 +40,9 @@ export const start = internalMutation({
     const kind = a.domains ? "smoke" : a.pilot ? "pilot" : "full";
     const budget = kind === "full" ? "snapshot" : "testing";
     const explicit = a.domains?.map((d) => normalizeDomainInput(d)).filter((d): d is string => !!d);
-    const limit = explicit ? explicit.length : (a.limit ?? (kind === "pilot" ? 50 : 1000));
+    const source = explicit ? undefined : (a.source ?? "curated");
+    const fullSize = source === "curated" ? CURATED.size : 1000;
+    const limit = explicit ? explicit.length : (a.limit ?? (kind === "pilot" ? 50 : fullSize));
     const b = await budgetRemaining(ctx, budget);
     const defaultCap = kind === "full" ? b.remaining : Math.ceil(limit * 3);
     const maxCredits = Math.min(b.remaining, a.maxCredits ?? defaultCap);
@@ -50,6 +56,7 @@ export const start = internalMutation({
       budget,
       limit,
       explicitDomains: explicit,
+      source,
       status: "building",
       cursor: 0,
       claimed: [],
@@ -63,18 +70,19 @@ export const start = internalMutation({
       creditsReserved: 0,
       startedAt: now,
     });
-    // The newest Snapshot becomes the current one: its Sites carry the Top 1k label and percentiles
-    // are computed against it.
+    // The newest Snapshot becomes the current one: its Sites carry the Top 1k and Notable labels and
+    // percentiles are computed against it.
     const settings = await ensureSettings(ctx);
     await ctx.db.patch(settings._id, { currentSnapshotId: snapshotId });
-    for (const site of await ctx.db.query("sites").withIndex("by_inSnapshot", (q) => q.eq("inSnapshot", true)).collect()) {
-      await ctx.db.patch(site._id, { inSnapshot: false, label: deriveLabel({ ...site, inSnapshot: false }) });
+    for (const site of await ctx.db.query("sites").collect()) {
+      if (!site.inSnapshot && !site.notable) continue;
+      await ctx.db.patch(site._id, { inSnapshot: false, notable: false, label: deriveLabel({ ...site, inSnapshot: false, notable: false }) });
     }
     await ctx.scheduler.runAfter(START_DELAY_MS, internal.snapshotBuild.step, { snapshotId });
 
     const estimate = Math.round(limit * EST_CREDITS_PER_SNAPSHOT_SITE);
     const lines = [
-      `${name}: ${limit} Sites, Entry Pages only.`,
+      `${name}: ${limit} Sites from the ${source === "curated" ? "curated list (lists/companies-curated.csv)" : source === "tranco" ? "Tranco list" : "given domains"}, Entry Pages only.`,
       `CREDIT LIMIT: ${maxCredits} credits (budget "${budget}": ${b.used} used of ${b.limit}). Expected about ${estimate}.`,
       `Scanning starts in ${START_DELAY_MS / 1000} s. To stop it: npx convex run snapshot:cancel`,
       `Progress: npx convex run admin:status`,
@@ -164,7 +172,14 @@ export const accept = internalMutation({
   },
 });
 
-async function queueSnapshotScan(ctx: Parameters<typeof ensureSettings>[0], snap: Doc<"snapshots">, domain: string, rank: number | undefined) {
+async function queueSnapshotScan(ctx: Parameters<typeof ensureSettings>[0], snap: Doc<"snapshots">, domain: string, listRank: number | undefined) {
+  // On the curated list a row is in the Top 1k or the Notable group, and brings its traffic rank
+  // and its industry. The list's industry replaces a model label, never a manual override.
+  const row = snap.source === "curated" ? CURATED.get(domain) : undefined;
+  const notable = row?.group === "notable";
+  const rank = row ? row.rank : listRank;
+  const flags = { inSnapshot: !notable, notable };
+  const industry = row ? { industry: row.industry, industryModel: "curated list" } : {};
   const existing = await ctx.db
     .query("sites")
     .withIndex("by_domain", (q) => q.eq("domain", domain))
@@ -172,9 +187,18 @@ async function queueSnapshotScan(ctx: Parameters<typeof ensureSettings>[0], snap
   let siteId: Id<"sites">;
   if (existing) {
     siteId = existing._id;
-    await ctx.db.patch(siteId, { inSnapshot: true, trancoRank: rank, label: deriveLabel({ ...existing, inSnapshot: true }) });
+    await ctx.db.patch(siteId, { ...flags, ...industry, trancoRank: rank, label: deriveLabel({ ...existing, ...flags }) });
   } else {
-    siteId = await ctx.db.insert("sites", { domain, featured: false, inSnapshot: true, communityOptIn: false, label: "top1k", hidden: false, trancoRank: rank });
+    siteId = await ctx.db.insert("sites", {
+      domain,
+      featured: false,
+      ...flags,
+      communityOptIn: false,
+      label: notable ? "notable" : "top1k",
+      hidden: false,
+      trancoRank: rank,
+      ...industry,
+    });
   }
   const scanId = await ctx.db.insert("scans", {
     domain,

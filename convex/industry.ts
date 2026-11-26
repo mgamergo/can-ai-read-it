@@ -1,12 +1,14 @@
 // Industry labels: one OpenRouter call per Site with a small, cheap model (settings.industryModel,
 // default google/gemma-3-12b-it at $0.05 / $0.15 per million tokens). Input: the homepage title and meta
 // description. Output: exactly one label from the fixed list, enforced with a JSON schema enum.
+// Sites on the curated list (ADR 0003) take the list's industry instead, with no model call.
 // Manual corrections go in `sites.industryOverride` and always win.
 import { NonRetryableError } from "@convex-dev/workpool";
 import { v } from "convex/values";
 import { internal } from "./_generated/api";
 import { internalAction, internalMutation, internalQuery } from "./_generated/server";
 import { INDUSTRIES, PUBLIC_HOST } from "./lib/constants";
+import { CURATED } from "./lib/curated";
 import type { PageRaw } from "./lib/types";
 import { labelPool } from "./pools";
 import { readSettings } from "./settings";
@@ -96,5 +98,35 @@ export const labelMissing = internalMutation({
     const sites = (await ctx.db.query("sites").collect()).filter((s) => s.currentScanId && !s.industry && !s.industryOverride);
     for (const s of sites) await labelPool.enqueueAction(ctx, internal.industry.label, { siteId: s._id });
     return { queued: sites.length };
+  },
+});
+
+/**
+ * After the industry list changes (ADR 0003): Sites on the curated list take its industry, and any
+ * other Site whose industry is no longer on the list is labelled again by the model. Manual
+ * overrides are left alone. No Firecrawl credits; one small model call per relabelled Site.
+ * Run: npx convex run industry:applyList
+ */
+export const applyList = internalMutation({
+  args: {},
+  handler: async (ctx) => {
+    const known = new Set<string>(INDUSTRIES);
+    let fromList = 0;
+    let relabel = 0;
+    for (const s of await ctx.db.query("sites").collect()) {
+      if (s.industryOverride) continue;
+      const row = CURATED.get(s.domain);
+      if (row) {
+        if (s.industry !== row.industry) {
+          await ctx.db.patch(s._id, { industry: row.industry, industryModel: "curated list" });
+          fromList++;
+        }
+      } else if (s.industry && !known.has(s.industry)) {
+        await ctx.db.patch(s._id, { industry: undefined, industryModel: undefined });
+        if (s.currentScanId) await labelPool.enqueueAction(ctx, internal.industry.label, { siteId: s._id });
+        relabel++;
+      }
+    }
+    return { fromList, relabel };
   },
 });
