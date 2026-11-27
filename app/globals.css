@@ -191,39 +191,6 @@
   }
 }
 
-/* Real text that the reading-scan beam reads (components/ReadingScan.tsx). The beam position
-   arrives as --beam (px from the element's left edge): text it has passed takes the brand ink
-   and fades back to its own colour over --trail, as the dithered words around it do. */
-@layer components {
-  .scan-ink {
-    --scan-base: var(--foreground);
-    color: var(--scan-base);
-  }
-  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
-    .scan-ink {
-      background-image: linear-gradient(
-        90deg,
-        var(--scan-base) calc(var(--beam, -10000px) - var(--trail, 320px)),
-        var(--brand) calc(var(--beam, -10000px) - 4px),
-        var(--brand) calc(var(--beam, -10000px) + 2px),
-        var(--scan-base) calc(var(--beam, -10000px) + 36px)
-      );
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-    .scan-ink::selection {
-      color: var(--foreground);
-    }
-  }
-  @media (forced-colors: active) {
-    .scan-ink {
-      background: none;
-      color: CanvasText;
-    }
-  }
-}
-
 /* A soft brand glow that follows the pointer across a card (components/home/Spotlight.ts writes
    --x and --y). Purely decorative: it sits behind the card's content and ignores the pointer. */
 @layer components {
