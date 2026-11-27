@@ -1,5 +1,6 @@
 import type { FunctionReturnType } from "convex/server";
 import { CheckIcon, XIcon } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { LabelBadge, OpennessBadge, PartBars, ScoreValue } from "@/components/Score";
 import { Badge } from "@/components/ui/badge";
@@ -312,8 +313,16 @@ export function ResultView({ b, privateResult = false }: { b: Bundle; privateRes
         </div>
         {homeEntry?.screenshotUrl && (
           <figure className="m-0 overflow-hidden rounded-xl border bg-muted/30 shadow-sm">
-            {/* eslint-disable-next-line @next/next/no-img-element -- Convex storage URL */}
-            <img src={homeEntry.screenshotUrl} alt={`Screenshot of ${hostOf(homeEntry.url)} as our reader saw it`} width={1280} height={800} className="block h-auto w-full" />
+            {/* Through the Next image optimizer: Convex serves each screenshot once per size, not once per visitor. */}
+            <Image
+              src={homeEntry.screenshotUrl}
+              alt={`Screenshot of ${hostOf(homeEntry.url)} as our reader saw it`}
+              width={1280}
+              height={800}
+              sizes="(min-width: 1024px) 540px, 100vw"
+              loading="eager"
+              className="block h-auto w-full"
+            />
             <figcaption className="border-t px-3 py-2 text-xs text-muted-foreground">The homepage as our reader saw it, {fmtDate(homeEntry.scrapedAt)}.</figcaption>
           </figure>
         )}
