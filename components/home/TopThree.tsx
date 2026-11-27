@@ -5,8 +5,9 @@ import { LayoutGroup, motion, useInView } from "motion/react";
 import Link from "next/link";
 import { useRef } from "react";
 import { LabelBadge } from "@/components/Score";
+import { ShareCard } from "@/components/ShareCard";
 import type { api } from "@/convex/_generated/api";
-import { PARTS, type Parts, band, fmtPoints, partMax } from "@/lib/format";
+import { PARTS, type Parts, band, fmtPoints, fmtScore, partMax } from "@/lib/format";
 import { enter, onceInView, rise, settle, snappy, stagger } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { ScoreRing } from "./ScoreRing";
@@ -89,7 +90,7 @@ export function TopThree({ board }: { board: Board }) {
                   variants={rise}
                   transition={{ layout: settle }}
                   whileHover={{ y: -3, transition: snappy }}
-                  className={cn("min-w-0", lead ? "md:col-span-3 md:row-span-2" : "md:col-span-2")}
+                  className={cn("relative min-w-0", lead ? "md:col-span-3 md:row-span-2" : "md:col-span-2")}
                 >
                   <Link href={`/site/${r.domain}`} onPointerMove={trackPointer} className={cn(card, lead ? "gap-8 p-6 sm:p-8" : "justify-center p-5")}>
                     {lead ? (
@@ -131,6 +132,15 @@ export function TopThree({ board }: { board: Board }) {
                       </div>
                     )}
                   </Link>
+                  {/* Beside the link, not in it: a button can't sit inside an <a>. */}
+                  <ShareCard
+                    domain={r.domain}
+                    score={fmtScore(r.siteScore)}
+                    rank={r.rank}
+                    total={totals.sites}
+                    size="icon"
+                    className={cn("absolute text-muted-foreground", lead ? "right-4 bottom-4 sm:right-6 sm:bottom-6" : "top-2 right-2")}
+                  />
                 </motion.li>
               );
             })}

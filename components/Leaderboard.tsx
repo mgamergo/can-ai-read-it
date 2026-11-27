@@ -5,13 +5,14 @@ import { ArrowDownIcon, ArrowUpIcon, ChevronLeftIcon, ChevronRightIcon, SearchIc
 import Link from "next/link";
 import { Fragment, useMemo, useRef, useState } from "react";
 import { LabelBadge, OpennessBadge, PartBars, ScoreValue } from "@/components/Score";
+import { ShareCard } from "@/components/ShareCard";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { api } from "@/convex/_generated/api";
-import { OPENNESS_LONG, hostOf } from "@/lib/format";
+import { OPENNESS_LONG, fmtScore, hostOf } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 type Row = FunctionReturnType<typeof api.leaderboard.sites>["rows"][number];
@@ -334,10 +335,11 @@ export function Leaderboard({
                               No Docs Surface found, so the Site score is the Homepage score.
                             </div>
                           )}
-                          <div className="sm:col-span-2">
+                          <div className="flex flex-wrap gap-2 sm:col-span-2">
                             <Link href={`/site/${r.domain}`} className={buttonVariants({ variant: "outline", size: "sm" })}>
                               Full breakdown for {r.domain}
                             </Link>
+                            <ShareCard domain={r.domain} score={fmtScore(r.siteScore)} rank={r.rank} total={totals.sites} size="sm" />
                           </div>
                         </div>
                       </TableCell>

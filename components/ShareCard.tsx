@@ -8,7 +8,15 @@ import { SITE_URL } from "@/lib/format";
 
 const linkButton = buttonVariants({ variant: "outline" });
 
-type Props = { domain: string; score: string; rank: number | null; total: number | null };
+type Props = {
+  domain: string;
+  score: string;
+  rank: number | null;
+  total: number | null;
+  /** "icon" for tight spots such as cards: the label is for screen readers only. */
+  size?: "default" | "sm" | "icon";
+  className?: string;
+};
 
 /** "Copied" for a moment after an action succeeds, keyed by which button did it. */
 function useFlash() {
@@ -32,7 +40,7 @@ const hasShare = () => typeof navigator.share === "function";
 const hasCopyImage = () => typeof ClipboardItem !== "undefined" && typeof navigator.clipboard?.write === "function";
 
 /** A Share button for a Site page: the score card image, plus ways to post, copy or download it. */
-export function ShareCard({ domain, score, rank, total }: Props) {
+export function ShareCard({ domain, score, rank, total, size = "default", className }: Props) {
   const [done, setDone] = useFlash();
   const [error, setError] = useState<string | null>(null);
   const can = { share: useBrowserHas(hasShare), copyImage: useBrowserHas(hasCopyImage) };
@@ -73,9 +81,12 @@ export function ShareCard({ domain, score, rank, total }: Props) {
 
   return (
     <Dialog onOpenChange={prepare}>
-      <DialogTrigger render={<Button variant="outline" />}>
+      <DialogTrigger
+        render={<Button variant={size === "icon" ? "ghost" : "outline"} size={size === "icon" ? "icon-sm" : size} className={className} />}
+        title={size === "icon" ? `Share ${domain}'s score` : undefined}
+      >
         <Share2Icon />
-        Share
+        <span className={size === "icon" ? "sr-only" : undefined}>{size === "icon" ? `Share ${domain}'s score` : "Share"}</span>
       </DialogTrigger>
       <DialogContent className="sm:max-w-xl">
         <DialogHeader>
