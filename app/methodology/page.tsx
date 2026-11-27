@@ -2,7 +2,8 @@ import { fetchQuery } from "convex/nextjs";
 import type { Metadata } from "next";
 import { api } from "@/convex/_generated/api";
 import { AI_BOTS } from "@/convex/lib/robots";
-import { POINTS, SCORING_VERSION } from "@/convex/lib/scoring";
+import { BASE, DEFAULT_WEIGHTS, POINTS, SCORING_VERSION } from "@/convex/lib/scoring";
+import { PARTS, fmtPoints } from "@/lib/format";
 
 export const metadata: Metadata = {
   title: "Methodology",
@@ -17,6 +18,7 @@ const S = POINTS.structure;
 export default async function Methodology() {
   const s = await fetchQuery(api.settings.publicSettings, {}).catch(() => null);
   const operators = [...new Set(AI_BOTS.map((b) => b.operator))];
+  const w = s?.scoreWeights ?? DEFAULT_WEIGHTS;
   return (
     <article className="mx-auto max-w-3xl px-4 py-12 sm:px-6 text-[15px] leading-7 text-foreground/90 [&_h1]:text-4xl [&_h1]:font-semibold [&_h1]:tracking-tight [&_h1]:text-foreground [&_h1]:mb-6 [&_h2]:mt-12 [&_h2]:mb-3 [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:tracking-tight [&_h2]:text-foreground [&_h2]:scroll-mt-20 [&_h3]:mt-8 [&_h3]:mb-2 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:text-foreground [&_p]:mb-4 [&_ul]:mb-4 [&_ul]:list-disc [&_ul]:pl-5 [&_li]:mb-1.5 [&_a]:underline [&_a]:underline-offset-4 [&_b]:font-semibold [&_b]:text-foreground [&_table]:mb-6 [&_table]:w-full [&_table]:overflow-hidden [&_table]:rounded-lg [&_table]:border [&_table]:text-sm [&_td]:border-b [&_td]:px-3 [&_td]:py-2 [&_td:last-child]:w-16 [&_td:last-child]:text-right [&_td:last-child]:font-semibold [&_td:last-child]:tabular-nums">
       <h1>How scoring works</h1>
@@ -50,8 +52,29 @@ export default async function Methodology() {
         browser-based agent sees it. We never use stealth proxies: if a site blocks our reader, that&rsquo;s the result.
       </p>
 
-      <h2>The AI-Ready Score: four parts, 25 points each</h2>
-      <h3>1. Discoverability</h3>
+      <h2>The AI-Ready Score: four weighted parts</h2>
+      <p>
+        The score adds up four parts, out of 100 in total. They don&rsquo;t count equally: an agent that can&rsquo;t find a page gets nothing from it being tidy, so finding the content
+        counts most and trimming the clutter least.
+      </p>
+      <table>
+        <tbody>
+          {PARTS.map((p) => (
+            <tr key={p.key}>
+              <td>{p.name}</td>
+              <td>{fmtPoints(w[p.key])}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p>
+        Each part is first measured out of {BASE} base points, from the checks below, then scaled to its weight:
+      </p>
+      <p className="my-4 rounded-lg border bg-muted/40 px-4 py-3 text-lg font-medium">part = base points ÷ {BASE} × weight</p>
+      <p>So a perfect Discoverability is {fmtPoints(w.discoverability)} points, and half of it is {fmtPoints(w.discoverability / 2)}.</p>
+
+      <h3>1. Discoverability ({fmtPoints(w.discoverability)} points)</h3>
+      <p className="text-sm text-muted-foreground">Base points, out of {BASE}:</p>
       <table>
         <tbody>
           <tr>
@@ -85,17 +108,8 @@ export default async function Methodology() {
         </tbody>
       </table>
 
-      <h3>2. Renderability</h3>
-      <p>How much of the visible text is there without JavaScript, compared with the rendered page.</p>
-      <p className="my-4 rounded-lg border bg-muted/40 px-4 py-3 text-lg font-medium">
-        {POINTS.renderability.full} × min(1, words without JS ÷ rendered words ÷ {POINTS.renderability.fullAtRatio})
-      </p>
-      <p>
-        90% or more of the text in plain HTML gets full marks. A bot wall on the plain fetch counts as no text; a page that couldn&rsquo;t be rendered at all scores 0. A page <b>needs
-        JavaScript</b> when less than half its text is there without it.
-      </p>
-
-      <h3>3. Structure</h3>
+      <h3>2. Structure ({fmtPoints(w.structure)} points)</h3>
+      <p className="text-sm text-muted-foreground">Base points, out of {BASE}:</p>
       <table>
         <tbody>
           <tr>
@@ -133,7 +147,18 @@ export default async function Methodology() {
         </tbody>
       </table>
 
-      <h3>4. Signal-to-noise</h3>
+      <h3>3. Renderability ({fmtPoints(w.renderability)} points)</h3>
+      <p>How much of the visible text is there without JavaScript, compared with the rendered page.</p>
+      <p className="my-4 rounded-lg border bg-muted/40 px-4 py-3 text-lg font-medium">
+        {fmtPoints(w.renderability)} × min(1, words without JS ÷ rendered words ÷ {POINTS.renderability.fullAtRatio})
+      </p>
+      <p>
+        90% or more of the text in plain HTML gets full marks. A bot wall on the plain fetch counts as no text; a page that couldn&rsquo;t be rendered at all scores 0. A page <b>needs
+        JavaScript</b> when less than half its text is there without it.
+      </p>
+
+
+      <h3>4. Signal-to-noise ({fmtPoints(w.signal)} points)</h3>
       <p>
         Half for <b>density</b>: rendered markdown length ÷ rendered HTML size, on a log scale from {POINTS.signal.ratioLow * 100}% (nothing) to {POINTS.signal.ratioHigh * 100}% (full). Half
         for <b>clean text</b>: the share of visible text that is navigation, headers, footers, sidebars or link lists. {POINTS.signal.boilerFull * 100}% or less gets full marks,{" "}

@@ -1,7 +1,7 @@
 import { fetchQuery } from "convex/nextjs";
 import { ImageResponse } from "next/og";
 import { api } from "@/convex/_generated/api";
-import { LABEL_TEXT, band } from "@/lib/format";
+import { LABEL_TEXT, PARTS, band, partMax } from "@/lib/format";
 import { displayFont } from "@/lib/ogFont";
 
 export const alt = "AI-Ready Score card";
@@ -50,11 +50,15 @@ export default async function Image({ params }: { params: Promise<{ domain: stri
             )}
             {parts && (
               <div style={{ display: "flex", marginTop: 26 }}>
-                {[parts.discoverability, parts.renderability, parts.structure, parts.signal].map((p, i) => (
-                  <div key={i} style={{ width: 120, height: 16, background: "#e8edfc", borderRadius: 4, marginRight: 8, display: "flex" }}>
-                    <div style={{ display: "flex", width: `${(p / 25) * 100}%`, background: band((p / 25) * 100).hex, borderRadius: 4 }} />
-                  </div>
-                ))}
+                {PARTS.map(({ key }) => {
+                  const max = partMax(parts, key);
+                  const pct = max ? (parts[key] / max) * 100 : 0;
+                  return (
+                    <div key={key} style={{ width: max * 4.8, height: 16, background: "#e8edfc", borderRadius: 4, marginRight: 8, display: "flex" }}>
+                      <div style={{ display: "flex", width: `${pct}%`, background: band(pct).hex, borderRadius: 4 }} />
+                    </div>
+                  );
+                })}
               </div>
             )}
           </div>

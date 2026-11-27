@@ -2,6 +2,9 @@
 import { ArrowUpRightIcon } from "lucide-react";
 import { motion } from "motion/react";
 import Link from "next/link";
+import { DEFAULT_WEIGHTS } from "@/convex/lib/scoring";
+import type { Weights } from "@/convex/lib/types";
+import { PARTS, fmtPoints } from "@/lib/format";
 import { onceInView, rise, snappy, stagger } from "@/lib/motion";
 import { trackPointer } from "./Spotlight";
 
@@ -37,18 +40,20 @@ function ChartArt() {
   );
 }
 
-function PartsArt() {
+/** One column per part, as tall as its weight. */
+function PartsArt({ weights }: { weights: Weights }) {
+  const top = Math.max(...PARTS.map((p) => weights[p.key]));
   return (
     <div className="grid w-40 grid-cols-4 gap-1" aria-hidden="true">
-      {[1, 0.8, 0.6, 0.9].map((f, i) => (
-        <div key={i} className="grid gap-1">
+      {PARTS.map(({ key }, i) => (
+        <div key={key} className="grid gap-1">
           <span className="h-[34px] overflow-hidden rounded-[3px] bg-muted">
             <span
-              className="block h-full origin-bottom bg-brand/70 transition-transform duration-500 ease-out [transform:scaleY(var(--f))] group-hover:[transform:scaleY(1)]"
-              style={{ "--f": f * 0.75, transitionDelay: `${i * 40}ms` } as React.CSSProperties}
+              className="block h-full origin-bottom bg-brand/70 transition-transform duration-500 ease-out [transform:scaleY(calc(var(--f)*0.8))] group-hover:[transform:scaleY(var(--f))]"
+              style={{ "--f": weights[key] / top, transitionDelay: `${i * 40}ms` } as React.CSSProperties}
             />
           </span>
-          <span className="text-center text-[10px] text-muted-foreground tabular">25</span>
+          <span className="text-center text-[10px] text-muted-foreground tabular">{fmtPoints(weights[key])}</span>
         </div>
       ))}
     </div>
@@ -71,12 +76,12 @@ const TILES = [
   {
     href: "/methodology",
     title: "How we score",
-    body: "Four parts, 25 points each, read the way an agent reads. Openness is shown beside the score, never in it.",
-    art: <PartsArt />,
+    body: "Four weighted parts, finding the content first, read the way an agent reads. Openness is shown beside the score, never in it.",
+    art: null, // drawn from the live weights
   },
 ];
 
-export function Pointers() {
+export function Pointers({ weights = DEFAULT_WEIGHTS }: { weights?: Weights }) {
   return (
     <motion.ul className="grid gap-3 md:grid-cols-3" variants={stagger(0.08)} initial="hidden" whileInView="shown" viewport={onceInView}>
       {TILES.map((t) => (
@@ -86,7 +91,7 @@ export function Pointers() {
             onPointerMove={trackPointer}
             className="spotlight group flex h-full flex-col gap-6 rounded-2xl border bg-card p-6 outline-none transition-[border-color,box-shadow] hover:border-foreground/15 hover:shadow-[0_8px_30px_-12px_color-mix(in_oklch,var(--foreground)_18%,transparent)] focus-visible:ring-3 focus-visible:ring-ring/50"
           >
-            <div className="flex h-[60px] items-end">{t.art}</div>
+            <div className="flex h-[60px] items-end">{t.art ?? <PartsArt weights={weights} />}</div>
             <div>
               <h3 className="flex items-center gap-1 text-lg font-semibold tracking-tight">
                 {t.title}

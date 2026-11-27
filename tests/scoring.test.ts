@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { POINTS, noJsRatio, percentile, renderabilityScore, scorePage, signalScore, siteScore, structureScore } from "../convex/lib/scoring";
+import { DEFAULT_WEIGHTS, POINTS, V1_WEIGHTS, normalizeWeights, noJsRatio, percentile, renderabilityScore, scorePage, signalScore, siteScore, structureScore } from "../convex/lib/scoring";
 import type { PageRaw, SurfaceRaw } from "../convex/lib/types";
 
 function surface(over: Partial<SurfaceRaw> = {}): SurfaceRaw {
@@ -61,23 +61,50 @@ describe("point budget", () => {
     expect(s.jsonld + s.oneH1 + s.subheadings + s.noSkips + s.title + s.description + s.openGraph + s.lang).toBe(25);
   });
 
-  it("a perfect page scores 100", () => {
+  it("a perfect page scores 100, each part at its full weight", () => {
     const s = surface({
       llmsTxt: { status: "valid", url: "", bytes: 5000, links: 40 },
       llmsFullTxt: { status: "valid", url: "", bytes: 100_000 },
       sitemap: { found: true, source: "robots", urls: 300, estimated: false },
     });
     const p = page({ markdown: { negotiated: true }, rendered: { boilerplateChars: 0, linkChars: 0, markdownChars: 10_000, htmlBytes: 100_000 } });
-    expect(scorePage(s, p)).toEqual({ discoverability: 25, renderability: 25, structure: 25, signal: 25, total: 100 });
+    expect(scorePage(s, p, DEFAULT_WEIGHTS)).toEqual({ discoverability: 40, structure: 30, renderability: 20, signal: 10, total: 100, weights: DEFAULT_WEIGHTS });
+  });
+});
+
+describe("weights", () => {
+  it("default to Discoverability > Structure > Renderability > Signal-to-noise, adding up to 100", () => {
+    expect(DEFAULT_WEIGHTS).toEqual({ discoverability: 40, structure: 30, renderability: 20, signal: 10 });
+    expect(normalizeWeights(undefined)).toEqual(DEFAULT_WEIGHTS);
+  });
+
+  it("scale any proportions to 100", () => {
+    expect(normalizeWeights({ discoverability: 4, structure: 3, renderability: 2, signal: 1 })).toEqual(DEFAULT_WEIGHTS);
+    const thirds = normalizeWeights({ discoverability: 1, structure: 1, renderability: 1, signal: 0 });
+    expect(thirds.signal).toBe(0);
+    expect(thirds.discoverability).toBeCloseTo(33.333);
+  });
+
+  it("fall back to the defaults when they can't be used", () => {
+    expect(normalizeWeights({ discoverability: 40, structure: 30, renderability: 20 })).toEqual(DEFAULT_WEIGHTS);
+    expect(normalizeWeights({ discoverability: -1, structure: 30, renderability: 20, signal: 10 })).toEqual(DEFAULT_WEIGHTS);
+    expect(normalizeWeights({ discoverability: 0, structure: 0, renderability: 0, signal: 0 })).toEqual(DEFAULT_WEIGHTS);
+  });
+
+  it("scale each part from its base points", () => {
+    const half = page({ http: { words: 225 }, rendered: { words: 500 } }); // renderability 12.5 of 25
+    expect(scorePage(surface(), half, DEFAULT_WEIGHTS).renderability).toBe(10);
+    expect(scorePage(surface(), half, V1_WEIGHTS).renderability).toBe(12.5);
+    expect(scorePage(surface({ sitemap: { found: true, source: "default", urls: 10, estimated: false } }), page(), DEFAULT_WEIGHTS).discoverability).toBe(9.6);
   });
 });
 
 describe("discoverability", () => {
   it("rewards llms.txt, sitemap and markdown negotiation separately", () => {
-    expect(scorePage(surface(), page()).discoverability).toBe(0);
-    expect(scorePage(surface({ llmsTxt: { status: "invalid", url: "", bytes: 100, links: 0 } }), page()).discoverability).toBe(4);
-    expect(scorePage(surface({ sitemap: { found: true, source: "default", urls: 10, estimated: false } }), page()).discoverability).toBe(6);
-    expect(scorePage(surface(), page({ markdown: { altLink: true } })).discoverability).toBe(3);
+    expect(scorePage(surface(), page(), V1_WEIGHTS).discoverability).toBe(0);
+    expect(scorePage(surface({ llmsTxt: { status: "invalid", url: "", bytes: 100, links: 0 } }), page(), V1_WEIGHTS).discoverability).toBe(4);
+    expect(scorePage(surface({ sitemap: { found: true, source: "default", urls: 10, estimated: false } }), page(), V1_WEIGHTS).discoverability).toBe(6);
+    expect(scorePage(surface(), page({ markdown: { altLink: true } }), V1_WEIGHTS).discoverability).toBe(3);
   });
 });
 

@@ -6,46 +6,40 @@ import Link from "next/link";
 import { useRef } from "react";
 import { LabelBadge } from "@/components/Score";
 import type { api } from "@/convex/_generated/api";
-import { band } from "@/lib/format";
+import { PARTS, type Parts, band, fmtPoints, partMax } from "@/lib/format";
 import { enter, onceInView, rise, settle, snappy, stagger } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { ScoreRing } from "./ScoreRing";
 import { trackPointer } from "./Spotlight";
 
 type Board = Preloaded<typeof api.leaderboard.sites>;
-type Parts = { discoverability: number; renderability: number; structure: number; signal: number };
-
-const PARTS: [keyof Parts, string][] = [
-  ["discoverability", "Discoverability"],
-  ["renderability", "Renderability"],
-  ["structure", "Structure"],
-  ["signal", "Signal-to-noise"],
-];
-
-/** Each part out of 25, as a bar that grows in after the ring. */
+/** Each part out of the points it's worth, as a bar that grows in after the ring. */
 function PartRows({ parts, play }: { parts: Parts; play: boolean }) {
   return (
     <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
-      {PARTS.map(([k, name], i) => (
-        <div key={k} className="grid gap-1.5">
-          <div className="flex items-baseline justify-between text-sm">
-            <dt className="text-muted-foreground">{name}</dt>
-            <dd className="font-medium tabular">
-              {Math.round(parts[k])}
-              <span className="text-muted-foreground">/25</span>
-            </dd>
+      {PARTS.map(({ key: k, name }, i) => {
+        const max = partMax(parts, k);
+        return (
+          <div key={k} className="grid gap-1.5">
+            <div className="flex items-baseline justify-between text-sm">
+              <dt className="text-muted-foreground">{name}</dt>
+              <dd className="font-medium tabular">
+                {Math.round(parts[k])}
+                <span className="text-muted-foreground">/{fmtPoints(max)}</span>
+              </dd>
+            </div>
+            <div className="h-1.5 overflow-hidden rounded-full bg-muted" aria-hidden="true">
+              <motion.div
+                className={cn("h-full origin-left rounded-full", band(max ? (parts[k] / max) * 100 : 0).bg)}
+                style={{ width: `${max ? (parts[k] / max) * 100 : 0}%` }}
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: play ? 1 : 0 }}
+                transition={{ ...enter, duration: 1, delay: 0.35 + i * 0.07 }}
+              />
+            </div>
           </div>
-          <div className="h-1.5 overflow-hidden rounded-full bg-muted" aria-hidden="true">
-            <motion.div
-              className={cn("h-full origin-left rounded-full", band((parts[k] / 25) * 100).bg)}
-              style={{ width: `${(parts[k] / 25) * 100}%` }}
-              initial={{ scaleX: 0 }}
-              animate={{ scaleX: play ? 1 : 0 }}
-              transition={{ ...enter, duration: 1, delay: 0.35 + i * 0.07 }}
-            />
-          </div>
-        </div>
-      ))}
+        );
+      })}
     </dl>
   );
 }

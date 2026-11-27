@@ -1,16 +1,8 @@
 import { Badge } from "@/components/ui/badge";
-import { LABEL_TEXT, OPENNESS_TEXT, band, fmtScore } from "@/lib/format";
+import { LABEL_TEXT, OPENNESS_TEXT, PARTS, type Parts, band, fmtPoints, fmtScore, partMax } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
-type Parts = { discoverability: number; renderability: number; structure: number; signal: number };
 type Openness = keyof typeof OPENNESS_TEXT;
-
-const PART_NAMES: [keyof Parts, string][] = [
-  ["discoverability", "Discoverability"],
-  ["renderability", "Renderability"],
-  ["structure", "Structure"],
-  ["signal", "Signal-to-noise"],
-];
 
 /** A score as a number with a coloured dot for its band. */
 export function ScoreValue({ score, className }: { score: number | null | undefined; className?: string }) {
@@ -24,16 +16,17 @@ export function ScoreValue({ score, className }: { score: number | null | undefi
   );
 }
 
-/** Four small bars, one per part of the score (each out of 25). */
+/** Four small bars, one per part of the score, each as wide as the points the part is worth. */
 export function PartBars({ parts, className }: { parts: Parts | null | undefined; className?: string }) {
   if (!parts) return <span className={cn("block h-1.5", className)} />;
+  const bars = PARTS.map((p) => ({ ...p, value: parts[p.key], max: partMax(parts, p.key) })).filter((p) => p.max > 0);
   return (
-    <span className={cn("flex h-1.5 gap-0.5", className)} role="img" aria-label={PART_NAMES.map(([k, n]) => `${n} ${Math.round(parts[k])} of 25`).join(", ")}>
-      {PART_NAMES.map(([k, n]) => (
-        <span key={k} className="relative flex-1 overflow-hidden rounded-full bg-muted" title={`${n}: ${Math.round(parts[k])}/25`}>
+    <span className={cn("flex h-1.5 gap-0.5", className)} role="img" aria-label={bars.map((b) => `${b.name} ${Math.round(b.value)} of ${fmtPoints(b.max)}`).join(", ")}>
+      {bars.map((b) => (
+        <span key={b.key} className="relative overflow-hidden rounded-full bg-muted" style={{ flexGrow: b.max }} title={`${b.name}: ${Math.round(b.value)}/${fmtPoints(b.max)}`}>
           <span
-            className={cn("absolute inset-y-0 left-0 rounded-full motion-safe:transition-[width] motion-safe:duration-700", band((parts[k] / 25) * 100).bg)}
-            style={{ width: `${(parts[k] / 25) * 100}%` }}
+            className={cn("absolute inset-y-0 left-0 rounded-full motion-safe:transition-[width] motion-safe:duration-700", band((b.value / b.max) * 100).bg)}
+            style={{ width: `${(b.value / b.max) * 100}%` }}
           />
         </span>
       ))}

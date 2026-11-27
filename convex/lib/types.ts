@@ -73,10 +73,12 @@ export interface SurfaceRaw {
   };
 }
 
-export interface ScoreParts {
-  discoverability: number;
-  renderability: number;
-  structure: number;
-  signal: number;
+export type PartKey = "discoverability" | "structure" | "renderability" | "signal";
+
+/** Points each part is out of. Always adds up to 100 once normalised. */
+export type Weights = Record<PartKey, number>;
+
+export interface ScoreParts extends Record<PartKey, number> {
   total: number;
+  weights: Weights; // the weights these parts were computed with
 }

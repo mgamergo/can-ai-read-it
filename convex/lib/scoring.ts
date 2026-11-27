@@ -1,11 +1,38 @@
 // AI-Ready Score v1. Pure: depends only on stored raw results, never on the network.
 // Every number here is explained in METHODOLOGY.md and on /methodology. Keep them in sync, and bump
 // SCORING_VERSION whenever a weight or threshold changes (then run `npx convex run rescore:all`).
-import type { PageRaw, ScoreParts, SurfaceRaw } from "./types";
+import type { PageRaw, PartKey, ScoreParts, SurfaceRaw, Weights } from "./types";
 
-export const SCORING_VERSION = 1;
+export const SCORING_VERSION = 2;
 
-/** Points available per part. Four parts × 25 = 100. */
+/**
+ * Each part's share of the 100 points, most important first. Rank-sum weights (4 : 3 : 2 : 1):
+ * an agent that can't find the content gains nothing from it being clean. The live weights are
+ * `settings.scoreWeights`; these are the defaults.
+ */
+export const DEFAULT_WEIGHTS: Weights = { discoverability: 40, structure: 30, renderability: 20, signal: 10 };
+
+/** Scores stored before weights existed (scoring v1) gave every part 25 points. */
+export const V1_WEIGHTS: Weights = { discoverability: 25, structure: 25, renderability: 25, signal: 25 };
+
+export const PART_KEYS = Object.keys(DEFAULT_WEIGHTS) as PartKey[];
+
+/**
+ * Scales weights to add up to 100, so 4/3/2/1 works as well as 40/30/20/10. Falls back to the
+ * defaults when they can't be used: a missing part, a negative number, or all zero.
+ */
+export function normalizeWeights(w: Partial<Weights> | null | undefined): Weights {
+  const values = PART_KEYS.map((k) => w?.[k]);
+  if (values.some((x) => typeof x !== "number" || !Number.isFinite(x) || x < 0)) return DEFAULT_WEIGHTS;
+  const sum = (values as number[]).reduce((a, b) => a + b, 0);
+  if (sum <= 0) return DEFAULT_WEIGHTS;
+  return Object.fromEntries(PART_KEYS.map((k, i) => [k, ((values[i] as number) * 100) / sum])) as Weights;
+}
+
+/** Every part is first measured out of BASE points, then scaled to its weight. */
+export const BASE = 25;
+
+/** Base points per check. Each part adds up to BASE. */
 export const POINTS = {
   discoverability: {
     llmsTxtExists: 4, // llms.txt is served as text (not an HTML error page)
@@ -16,7 +43,7 @@ export const POINTS = {
     sitemap: 6, // a sitemap with at least one URL (from robots.txt or /sitemap.xml)
     markdown: 6, // 6 for Accept: text/markdown negotiation, 3 for a <link rel="alternate" type="text/markdown">
   },
-  renderability: { full: 25, fullAtRatio: 0.9 }, // 25 × min(1, ratio / 0.9)
+  renderability: { full: BASE, fullAtRatio: 0.9 }, // BASE × min(1, ratio / 0.9)
   structure: {
     jsonld: 6, // 6 with a schema.org type, 2 if JSON-LD exists but none parses
     oneH1: 3, // 3 for exactly one <h1>, 1 for several
@@ -27,7 +54,7 @@ export const POINTS = {
     openGraph: 3, // 1 each for og:title, og:description, og:image
     lang: 3, // <html lang>
   },
-  signal: { full: 25, ratioLow: 0.002, ratioHigh: 0.05, boilerFull: 0.4, boilerZero: 0.85 },
+  signal: { full: BASE, ratioLow: 0.002, ratioHigh: 0.05, boilerFull: 0.4, boilerZero: 0.85 },
 } as const;
 
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
@@ -113,14 +140,16 @@ export function signalScore(p: PageRaw): number {
 export const isMeasurable = (p: PageRaw): boolean =>
   p.rendered.status !== "unsupported" && !(p.rendered.status === "failed" && /do not support this site/i.test(p.rendered.error ?? ""));
 
-export function scorePage(surface: SurfaceRaw, page: PageRaw): ScoreParts {
-  const parts = {
-    discoverability: round1(discoverabilityScore(surface, page)),
-    renderability: round1(renderabilityScore(page)),
-    structure: round1(structureScore(page)),
-    signal: round1(signalScore(page)),
+/** A page's four parts, each out of its weight, and their sum out of 100. `weights` must be normalised. */
+export function scorePage(surface: SurfaceRaw, page: PageRaw, weights: Weights): ScoreParts {
+  const base: Weights = {
+    discoverability: discoverabilityScore(surface, page),
+    structure: structureScore(page),
+    renderability: renderabilityScore(page),
+    signal: signalScore(page),
   };
-  return { ...parts, total: round1(parts.discoverability + parts.renderability + parts.structure + parts.signal) };
+  const parts = Object.fromEntries(PART_KEYS.map((k) => [k, round1((base[k] * weights[k]) / BASE)])) as Weights;
+  return { ...parts, total: round1(PART_KEYS.reduce((sum, k) => sum + parts[k], 0)), weights };
 }
 
 /**

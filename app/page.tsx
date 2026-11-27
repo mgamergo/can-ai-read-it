@@ -1,4 +1,4 @@
-import { preloadQuery } from "convex/nextjs";
+import { fetchQuery, preloadQuery } from "convex/nextjs";
 import { ArrowRightIcon } from "lucide-react";
 import Link from "next/link";
 import { LookupDialog } from "@/components/LookupBox";
@@ -27,7 +27,11 @@ function SectionHead({ eyebrow, title, body, id }: { eyebrow: string; title: str
 
 /** The landing page: the reading-scan hero, the top three, two findings, and the way in to the rest. */
 export default async function Home() {
-  const [board, stats] = await Promise.all([preloadQuery(api.leaderboard.sites, {}), preloadQuery(api.leaderboard.stats, {})]);
+  const [board, stats, settings] = await Promise.all([
+    preloadQuery(api.leaderboard.sites, {}),
+    preloadQuery(api.leaderboard.stats, {}),
+    fetchQuery(api.settings.publicSettings, {}).catch(() => null),
+  ]);
   return (
     <>
       {/* The headline, intro and buttons are the first lines of the page being read: each sits on the 24px line grid. */}
@@ -71,7 +75,7 @@ export default async function Home() {
 
       <section aria-labelledby="more-title" className="mx-auto mt-24 max-w-6xl px-4 sm:mt-32 sm:px-6">
         <SectionHead id="more-title" eyebrow="Go deeper" title="Every table, every chart, and how it's all measured" />
-        <Pointers />
+        <Pointers weights={settings?.scoreWeights} />
       </section>
     </>
   );

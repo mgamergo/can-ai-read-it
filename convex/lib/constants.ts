@@ -1,4 +1,5 @@
 // Shared constants. Pure module: safe to import from queries, mutations, actions and Next.js.
+import { DEFAULT_WEIGHTS } from "./scoring";
 
 export const PUBLIC_HOST = "canaireadit.mgamergo.space";
 export const USER_AGENT = `CanAIReadIt/1.0 (+https://${PUBLIC_HOST})`;
@@ -27,6 +28,7 @@ export const DEFAULT_SETTINGS = {
   budgetLimits: { snapshot: 2000, featured: 1250, lookup: 4500, testing: 1300 } as Record<Budget, number>,
   industryModel: "google/gemma-3-12b-it",
   removalRequestUrl: "https://github.com/OWNER/can-ai-read-it/issues/new?template=removal.md",
+  scoreWeights: DEFAULT_WEIGHTS,
 };
 
 /**

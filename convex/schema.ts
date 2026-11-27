@@ -1,5 +1,6 @@
 // Database schema. Built to be managed from the Convex dashboard (there are no admin pages):
-//  - `settings`: one document with the Lookup switch, daily credit limit, per-IP limit and budgets
+//  - `settings`: one document with the Lookup switch, daily credit limit, per-IP limit, budgets
+//    and the score weights (`scoreWeights`, then run rescore:all)
 //  - `sites.hidden`: removes a Site from leaderboards and public pages (removal requests)
 //  - `sites.industryOverride`: manual industry correction
 //  - `featuredSites`: the hand-picked Featured Sites, one row each
@@ -16,12 +17,14 @@ export const vOwner = v.union(
   v.object({ kind: v.literal("featured"), id: v.id("featuredScans") }),
   v.object({ kind: v.literal("lookup"), id: v.id("lookups") }),
 );
+export const vWeights = v.object({ discoverability: v.number(), structure: v.number(), renderability: v.number(), signal: v.number() });
 export const vParts = v.object({
   discoverability: v.number(),
   renderability: v.number(),
   structure: v.number(),
   signal: v.number(),
   total: v.number(),
+  weights: v.optional(vWeights), // missing on scoring v1 scores, where every part was out of 25
 });
 const vVerdicts = v.record(v.string(), v.union(v.literal("allowed"), v.literal("partial"), v.literal("blocked")));
 const vOpenness = v.union(v.literal("open"), v.literal("partial"), v.literal("closed"), v.literal("unknown"));
@@ -38,6 +41,9 @@ export default defineSchema({
     budgetLimits: v.object({ snapshot: v.number(), featured: v.number(), lookup: v.number(), testing: v.number() }),
     industryModel: v.string(),
     removalRequestUrl: v.string(),
+    // Points per part of the AI-Ready Score, scaled to add up to 100. Change them here, then run
+    // rescore:all: scores are recomputed from stored results, with no Firecrawl calls.
+    scoreWeights: v.optional(vWeights),
     currentSnapshotId: v.optional(v.id("snapshots")),
   }).index("by_key", ["key"]),
 

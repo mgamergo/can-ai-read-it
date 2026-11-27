@@ -7,9 +7,10 @@ import type { Doc, Id } from "./_generated/dataModel";
 import { type MutationCtx, internalMutation, internalQuery } from "./_generated/server";
 import { opennessDiffers, opennessSummary } from "./lib/robots";
 import { SCORING_VERSION, isMeasurable, needsJs, noJsRatio, scorePage, siteScore } from "./lib/scoring";
-import type { PageRaw, SurfaceRaw } from "./lib/types";
+import type { PageRaw, ScoreParts, SurfaceRaw } from "./lib/types";
 import { labelPool } from "./pools";
 import { vOwner } from "./schema";
+import { scoreWeights } from "./settings";
 import { readSettings } from "./settings";
 
 export const context = internalQuery({
@@ -105,7 +106,7 @@ export const savePage = internalMutation({
     await ctx.db.patch(a.pageId, {
       status: "done",
       raw,
-      score: isMeasurable(raw) ? scorePage(surface.raw as SurfaceRaw, raw) : undefined,
+      score: isMeasurable(raw) ? scorePage(surface.raw as SurfaceRaw, raw, await scoreWeights(ctx)) : undefined,
       needsJs: needsJs(raw),
       scrapedAt: Date.now(),
       screenshotId: a.screenshotId,
@@ -127,12 +128,13 @@ export async function computeScan(ctx: MutationCtx, scanId: Id<"scans">) {
     .withIndex("by_scan", (q) => q.eq("scanId", scanId))
     .collect();
   const out: { home?: Doc<"surfaces">; docs?: Doc<"surfaces">; homePage?: Doc<"pages">; docsPage?: Doc<"pages"> } = {};
+  const weights = await scoreWeights(ctx);
   for (const s of surfaces) {
     const entry = pages.find((p) => p.surfaceId === s._id && p.role === "entry");
     if (!entry?.raw) continue;
-    const score = isMeasurable(entry.raw as PageRaw) ? scorePage(s.raw as SurfaceRaw, entry.raw as PageRaw) : undefined;
+    const score = isMeasurable(entry.raw as PageRaw) ? scorePage(s.raw as SurfaceRaw, entry.raw as PageRaw, weights) : undefined;
     await ctx.db.patch(s._id, { score, scoringVersion: SCORING_VERSION });
-    if (entry.score?.total !== score?.total) await ctx.db.patch(entry._id, { score, needsJs: needsJs(entry.raw as PageRaw) });
+    if (!sameScore(entry.score, score)) await ctx.db.patch(entry._id, { score, needsJs: needsJs(entry.raw as PageRaw) });
     const fresh = { ...s, score };
     if (s.kind === "home") Object.assign(out, { home: fresh, homePage: entry });
     else Object.assign(out, { docs: fresh, docsPage: entry });
@@ -150,6 +152,9 @@ export async function computeScan(ctx: MutationCtx, scanId: Id<"scans">) {
   });
   return { ...out, siteScore: total, mixed };
 }
+
+// Compares weights too: a rescore with new weights can leave the total unchanged.
+const sameScore = (a: Doc<"pages">["score"], b: ScoreParts | undefined) => JSON.stringify(a) === JSON.stringify(b);
 
 export function deriveLabel(s: Pick<Doc<"sites">, "featured" | "inSnapshot" | "notable" | "communityOptIn">) {
   if (s.featured) return "featured" as const;

@@ -28,7 +28,7 @@ Vocabulary is defined in [`GLOSSARY.md`](../GLOSSARY.md). Use those terms exactl
 - **Readable** means an AI agent can actually retrieve and understand the content, whatever the policies say.
 
 ## Scoring
-AI-Ready Score of an Entry Page: four parts × 25 points.
+AI-Ready Score of an Entry Page: four weighted parts adding up to 100 (Discoverability 40, Structure 30, Renderability 20, Signal-to-noise 10 by default; `settings.scoreWeights`).
 1. **Discoverability:** `llms.txt` / `llms-full.txt` (exists, valid, size, number of links); sitemap; markdown returned for `Accept: text/markdown`.
 2. **Renderability:** how much visible text appears without JS compared with after rendering. Raw HTML comes from plain HTTP; the rendered version comes from Firecrawl.
 3. **Structure:** JSON-LD / schema.org types, a sensible heading outline, meta description, OpenGraph tags, `<html lang>`.

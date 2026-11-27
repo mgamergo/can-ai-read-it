@@ -25,13 +25,26 @@ All the free checks (`robots.txt`, `llms.txt`, sitemap, markdown negotiation, do
 
 ## The AI-Ready Score
 
-Four parts, 25 points each, 100 in total.
+Four parts, 100 points in total. They don't count equally: an agent that can't find the content gets nothing from it being tidy, so finding it counts most and trimming the clutter least.
 
-### 1. Discoverability (25)
+| Part | Points |
+|---|---|
+| Discoverability | 40 |
+| Structure | 30 |
+| Renderability | 20 |
+| Signal-to-noise | 10 |
+
+These are rank-sum weights (4 : 3 : 2 : 1). Each part is first measured out of 25 **base points**, from the checks below, then scaled to its weight:
+
+`part = base points ÷ 25 × weight`
+
+So a Site with half the Discoverability checks gets 20 of its 40 points. The weights are `settings.scoreWeights` in the Convex dashboard; they're scaled to add up to 100, so `4 / 3 / 2 / 1` works too. After changing them, run `npx convex run rescore:all`.
+
+### 1. Discoverability (40 points)
 
 Can an agent find what's on the Surface without guessing?
 
-| Check | Points |
+| Check | Base points |
 |---|---|
 | `llms.txt` exists and is served as text, not an HTML error page | 4 |
 | `llms.txt` is valid: starts with `# Title` and links to at least one page | 3 |
@@ -43,23 +56,11 @@ Can an agent find what's on the Surface without guessing?
 
 For a Docs Surface at a path like `example.com/docs`, we look for `example.com/docs/llms.txt` first and then `example.com/llms.txt`.
 
-### 2. Renderability (25)
-
-How much of the page's visible text is there **without JavaScript**, compared with the rendered page?
-
-`ratio = words without JS ÷ words after rendering` (capped at 1)
-
-`points = 25 × min(1, ratio ÷ 0.9)`
-
-So a page with 90% or more of its text in the plain HTML gets full marks, and a page that is blank without JavaScript gets 0. A bot wall on the plain fetch counts as no text. If the rendered page couldn't be loaded at all (blocked or an error page), Renderability is 0.
-
-A page **needs JavaScript** when less than half its text is there without it.
-
-### 3. Structure (25)
+### 2. Structure (30 points)
 
 Can an agent understand what the page is? Read from the rendered page (or the plain HTML if rendering failed).
 
-| Check | Points |
+| Check | Base points |
 |---|---|
 | JSON-LD with at least one schema.org type (2 if JSON-LD exists but none of it parses) | 6 |
 | Exactly one `<h1>` (1 point for several) | 3 |
@@ -70,14 +71,26 @@ Can an agent understand what the page is? Read from the rendered page (or the pl
 | OpenGraph `og:title`, `og:description`, `og:image` (1 each) | 3 |
 | `<html lang>` | 3 |
 
-### 4. Signal-to-noise (25)
+### 3. Renderability (20 points)
+
+How much of the page's visible text is there **without JavaScript**, compared with the rendered page?
+
+`ratio = words without JS ÷ words after rendering` (capped at 1)
+
+`points = 20 × min(1, ratio ÷ 0.9)`
+
+So a page with 90% or more of its text in the plain HTML gets full marks, and a page that is blank without JavaScript gets 0. A bot wall on the plain fetch counts as no text. If the rendered page couldn't be loaded at all (blocked or an error page), Renderability is 0.
+
+A page **needs JavaScript** when less than half its text is there without it.
+
+### 4. Signal-to-noise (10 points)
 
 How much of what an agent downloads is actual content?
 
 - **Density**: the length of the rendered markdown divided by the size of the rendered HTML, on a log scale from 0.2% (0) to 5% (full).
 - **Clean text**: the share of the visible text that is navigation, header, footer, sidebars or link lists. 40% or less gets full marks, 85% or more gets nothing, linear in between.
 
-`points = 25 × (0.5 × density + 0.5 × clean)`
+`points = 10 × (0.5 × density + 0.5 × clean)`
 
 Both need a rendered page; if rendering failed, Signal-to-noise is 0.
 
@@ -137,7 +150,9 @@ Each Site gets one industry label from a fixed list of 21: the 20 categories of 
 
 ## Changing the weights
 
-We store the raw measurements for every page (word counts, which checks passed, rendered sizes) plus a gzipped copy of each Entry Page. Scores are always recomputed from those, so changing a weight rescores every Site without fetching anything again. Every score carries the `scoringVersion` it was computed with.
+We store the raw measurements for every page (word counts, which checks passed, rendered sizes) plus a gzipped copy of each Entry Page. Scores are always recomputed from those, so changing a weight rescores every Site without fetching anything again or spending Firecrawl credits. Every score carries the `scoringVersion` and the part weights it was computed with.
+
+To change the weights: edit `scoreWeights` on the `settings` document in the Convex dashboard, then run `rescore:all` (`npx convex run rescore:all`, or from the dashboard's Functions page). Scans that finish in between use the new weights straight away.
 
 ## Removal and data
 

@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import type { api } from "@/convex/_generated/api";
-import { band, fmtDate, fmtScore, hostOf } from "@/lib/format";
+import { band, fmtDate, fmtPoints, fmtScore, hostOf, partMax } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 export type Bundle = NonNullable<FunctionReturnType<typeof api.sites.page>>;
@@ -31,17 +31,17 @@ function Check({ ok, children }: { ok: boolean; children: React.ReactNode }) {
   );
 }
 
-function Part({ name, value, children }: { name: string; value: number; children: React.ReactNode }) {
-  const pct = (value / 25) * 100;
+function Part({ name, value, max, children }: { name: string; value: number; max: number; children: React.ReactNode }) {
+  const pct = max ? (value / max) * 100 : 0;
   return (
     <div className="rounded-lg border bg-background p-4">
       <div className="flex items-baseline justify-between gap-2">
         <h4 className="text-sm font-medium">{name}</h4>
         <span className="text-sm tabular text-muted-foreground">
-          <span className="text-base font-semibold text-foreground">{Math.round(value)}</span>/25
+          <span className="text-base font-semibold text-foreground">{Math.round(value)}</span>/{fmtPoints(max)}
         </span>
       </div>
-      <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted" role="img" aria-label={`${name}: ${Math.round(value)} of 25`}>
+      <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted" role="img" aria-label={`${name}: ${Math.round(value)} of ${fmtPoints(max)}`}>
         <div className={cn("h-full rounded-full", band(pct).bg)} style={{ width: `${pct}%` }} />
       </div>
       <ul className="mt-3 grid gap-1.5 text-xs text-muted-foreground">{children}</ul>
@@ -92,26 +92,26 @@ function SurfaceCard({ s, entry }: { s: Surface; entry: Page | undefined }) {
         )}
         {p && entry && (
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <Part name="Discoverability" value={p.discoverability}>
+            <Part name="Discoverability" value={p.discoverability} max={partMax(p, "discoverability")}>
               <Check ok={s.llmsTxt.status === "valid"}>llms.txt{s.llmsTxt.status === "invalid" ? " (not valid)" : ""}</Check>
               <Check ok={s.llmsFullTxt.status !== "missing"}>llms-full.txt</Check>
               <Check ok={s.sitemap.found}>Sitemap{s.sitemap.urls ? ` (${s.sitemap.urls.toLocaleString()} URLs)` : ""}</Check>
               <Check ok={!!entry.markdownNegotiated}>Markdown on request</Check>
             </Part>
-            <Part name="Renderability" value={p.renderability}>
-              <li>{pct === null || pct === undefined ? "Not measured" : `${Math.round(pct * 100)}% of the text is there without JavaScript`}</li>
-              <li>
-                {entry.rawWords ?? 0} words without JS, {entry.renderedWords ?? 0} rendered
-              </li>
-            </Part>
-            <Part name="Structure" value={p.structure}>
+            <Part name="Structure" value={p.structure} max={partMax(p, "structure")}>
               <Check ok={(entry.structure?.jsonldTypes.length ?? 0) > 0}>Schema.org {entry.structure?.jsonldTypes.slice(0, 2).join(", ")}</Check>
               <Check ok={entry.structure?.h1Count === 1}>One h1</Check>
               <Check ok={!!entry.structure?.description}>Meta description</Check>
               <Check ok={(entry.structure?.og ?? 0) === 3}>OpenGraph tags</Check>
               <Check ok={!!entry.structure?.lang}>Language set</Check>
             </Part>
-            <Part name="Signal-to-noise" value={p.signal}>
+            <Part name="Renderability" value={p.renderability} max={partMax(p, "renderability")}>
+              <li>{pct === null || pct === undefined ? "Not measured" : `${Math.round(pct * 100)}% of the text is there without JavaScript`}</li>
+              <li>
+                {entry.rawWords ?? 0} words without JS, {entry.renderedWords ?? 0} rendered
+              </li>
+            </Part>
+            <Part name="Signal-to-noise" value={p.signal} max={partMax(p, "signal")}>
               <li>{entry.markdownChars && entry.htmlBytes ? `${((entry.markdownChars / entry.htmlBytes) * 100).toFixed(1)}% of the page weight is content` : "Not measured"}</li>
             </Part>
           </div>
