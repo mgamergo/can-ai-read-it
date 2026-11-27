@@ -80,9 +80,21 @@ describe("weights", () => {
 
   it("scale any proportions to 100", () => {
     expect(normalizeWeights({ discoverability: 4, structure: 3, renderability: 2, signal: 1 })).toEqual(DEFAULT_WEIGHTS);
-    const thirds = normalizeWeights({ discoverability: 1, structure: 1, renderability: 1, signal: 0 });
-    expect(thirds.signal).toBe(0);
-    expect(thirds.discoverability).toBeCloseTo(33.333);
+    expect(normalizeWeights({ discoverability: 1, structure: 1, renderability: 1, signal: 0 })).toEqual({ discoverability: 33.4, structure: 33.3, renderability: 33.3, signal: 0 });
+  });
+
+  it("come out in tenths adding up to exactly 100, so a perfect page still scores 100", () => {
+    const odd = normalizeWeights({ discoverability: 1, structure: 1, renderability: 1, signal: 3 });
+    expect(odd).toEqual({ discoverability: 16.7, structure: 16.7, renderability: 16.6, signal: 50 });
+    const s = surface({
+      llmsTxt: { status: "valid", url: "", bytes: 5000, links: 40 },
+      llmsFullTxt: { status: "valid", url: "", bytes: 100_000 },
+      sitemap: { found: true, source: "robots", urls: 300, estimated: false },
+    });
+    const p = page({ markdown: { negotiated: true }, rendered: { boilerplateChars: 0, linkChars: 0, markdownChars: 10_000, htmlBytes: 100_000 } });
+    const score = scorePage(s, p, odd);
+    expect(score.total).toBe(100);
+    for (const k of ["discoverability", "structure", "renderability", "signal"] as const) expect(score[k]).toBeLessThanOrEqual(odd[k]);
   });
 
   it("fall back to the defaults when they can't be used", () => {

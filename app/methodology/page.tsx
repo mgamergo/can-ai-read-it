@@ -54,8 +54,8 @@ export default async function Methodology() {
 
       <h2>The AI-Ready Score: four weighted parts</h2>
       <p>
-        The score adds up four parts, out of 100 in total. They don&rsquo;t count equally: an agent that can&rsquo;t find a page gets nothing from it being tidy, so finding the content
-        counts most and trimming the clutter least.
+        The score adds up four parts, out of 100 in total, each worth the points below. By default they don&rsquo;t count equally: an agent that can&rsquo;t find a page gets
+        nothing from it being tidy, so finding the content counts most and trimming the clutter least.
       </p>
       <table>
         <tbody>

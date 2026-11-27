@@ -38,10 +38,10 @@ function Part({ name, value, max, children }: { name: string; value: number; max
       <div className="flex items-baseline justify-between gap-2">
         <h4 className="text-sm font-medium">{name}</h4>
         <span className="text-sm tabular text-muted-foreground">
-          <span className="text-base font-semibold text-foreground">{Math.round(value)}</span>/{fmtPoints(max)}
+          <span className="text-base font-semibold text-foreground">{fmtPoints(value)}</span>/{fmtPoints(max)}
         </span>
       </div>
-      <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted" role="img" aria-label={`${name}: ${Math.round(value)} of ${fmtPoints(max)}`}>
+      <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted" role="img" aria-label={`${name}: ${fmtPoints(value)} of ${fmtPoints(max)}`}>
         <div className={cn("h-full rounded-full", band(pct).bg)} style={{ width: `${pct}%` }} />
       </div>
       <ul className="mt-3 grid gap-1.5 text-xs text-muted-foreground">{children}</ul>

@@ -7,7 +7,7 @@ import type { Doc, Id } from "./_generated/dataModel";
 import { type MutationCtx, internalMutation, internalQuery } from "./_generated/server";
 import { opennessDiffers, opennessSummary } from "./lib/robots";
 import { SCORING_VERSION, isMeasurable, needsJs, noJsRatio, scorePage, siteScore } from "./lib/scoring";
-import type { PageRaw, ScoreParts, SurfaceRaw } from "./lib/types";
+import type { PageRaw, SurfaceRaw } from "./lib/types";
 import { labelPool } from "./pools";
 import { vOwner } from "./schema";
 import { scoreWeights } from "./settings";
@@ -134,7 +134,7 @@ export async function computeScan(ctx: MutationCtx, scanId: Id<"scans">) {
     if (!entry?.raw) continue;
     const score = isMeasurable(entry.raw as PageRaw) ? scorePage(s.raw as SurfaceRaw, entry.raw as PageRaw, weights) : undefined;
     await ctx.db.patch(s._id, { score, scoringVersion: SCORING_VERSION });
-    if (!sameScore(entry.score, score)) await ctx.db.patch(entry._id, { score, needsJs: needsJs(entry.raw as PageRaw) });
+    await ctx.db.patch(entry._id, { score, needsJs: needsJs(entry.raw as PageRaw) });
     const fresh = { ...s, score };
     if (s.kind === "home") Object.assign(out, { home: fresh, homePage: entry });
     else Object.assign(out, { docs: fresh, docsPage: entry });
@@ -152,9 +152,6 @@ export async function computeScan(ctx: MutationCtx, scanId: Id<"scans">) {
   });
   return { ...out, siteScore: total, mixed };
 }
-
-// Compares weights too: a rescore with new weights can leave the total unchanged.
-const sameScore = (a: Doc<"pages">["score"], b: ScoreParts | undefined) => JSON.stringify(a) === JSON.stringify(b);
 
 export function deriveLabel(s: Pick<Doc<"sites">, "featured" | "inSnapshot" | "notable" | "communityOptIn">) {
   if (s.featured) return "featured" as const;

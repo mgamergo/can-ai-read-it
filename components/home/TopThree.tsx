@@ -24,7 +24,7 @@ function PartRows({ parts, play }: { parts: Parts; play: boolean }) {
             <div className="flex items-baseline justify-between text-sm">
               <dt className="text-muted-foreground">{name}</dt>
               <dd className="font-medium tabular">
-                {Math.round(parts[k])}
+                {fmtPoints(parts[k])}
                 <span className="text-muted-foreground">/{fmtPoints(max)}</span>
               </dd>
             </div>

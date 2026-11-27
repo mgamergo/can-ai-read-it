@@ -19,14 +19,21 @@ export const PART_KEYS = Object.keys(DEFAULT_WEIGHTS) as PartKey[];
 
 /**
  * Scales weights to add up to 100, so 4/3/2/1 works as well as 40/30/20/10. Falls back to the
- * defaults when they can't be used: a missing part, a negative number, or all zero.
+ * defaults when they can't be used: a missing part, a negative number, or all zero. Results are
+ * in tenths that add up to exactly 100 (1/1/1 → 33.4/33.3/33.3), so a perfect page scores 100 and
+ * a part rounded to one decimal never goes over its weight.
  */
 export function normalizeWeights(w: Partial<Weights> | null | undefined): Weights {
   const values = PART_KEYS.map((k) => w?.[k]);
   if (values.some((x) => typeof x !== "number" || !Number.isFinite(x) || x < 0)) return DEFAULT_WEIGHTS;
   const sum = (values as number[]).reduce((a, b) => a + b, 0);
   if (sum <= 0) return DEFAULT_WEIGHTS;
-  return Object.fromEntries(PART_KEYS.map((k, i) => [k, ((values[i] as number) * 100) / sum])) as Weights;
+  // Largest remainder: floor each share in tenths, then give the leftover tenths to the biggest remainders.
+  const exact = (values as number[]).map((x) => (x * 1000) / sum);
+  const tenths = exact.map(Math.floor);
+  const order = exact.map((x, i) => i).sort((a, b) => exact[b] - tenths[b] - (exact[a] - tenths[a]));
+  for (let left = 1000 - tenths.reduce((a, b) => a + b, 0), j = 0; left > 0; left--, j++) tenths[order[j]]++;
+  return Object.fromEntries(PART_KEYS.map((k, i) => [k, tenths[i] / 10])) as Weights;
 }
 
 /** Every part is first measured out of BASE points, then scaled to its weight. */

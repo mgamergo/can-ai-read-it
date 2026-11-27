@@ -21,9 +21,9 @@ export function PartBars({ parts, className }: { parts: Parts | null | undefined
   if (!parts) return <span className={cn("block h-1.5", className)} />;
   const bars = PARTS.map((p) => ({ ...p, value: parts[p.key], max: partMax(parts, p.key) })).filter((p) => p.max > 0);
   return (
-    <span className={cn("flex h-1.5 gap-0.5", className)} role="img" aria-label={bars.map((b) => `${b.name} ${Math.round(b.value)} of ${fmtPoints(b.max)}`).join(", ")}>
+    <span className={cn("flex h-1.5 gap-0.5", className)} role="img" aria-label={bars.map((b) => `${b.name} ${fmtPoints(b.value)} of ${fmtPoints(b.max)}`).join(", ")}>
       {bars.map((b) => (
-        <span key={b.key} className="relative overflow-hidden rounded-full bg-muted" style={{ flexGrow: b.max }} title={`${b.name}: ${Math.round(b.value)}/${fmtPoints(b.max)}`}>
+        <span key={b.key} className="relative overflow-hidden rounded-full bg-muted" style={{ flexGrow: b.max }} title={`${b.name}: ${fmtPoints(b.value)}/${fmtPoints(b.max)}`}>
           <span
             className={cn("absolute inset-y-0 left-0 rounded-full motion-safe:transition-[width] motion-safe:duration-700", band((b.value / b.max) * 100).bg)}
             style={{ width: `${(b.value / b.max) * 100}%` }}
