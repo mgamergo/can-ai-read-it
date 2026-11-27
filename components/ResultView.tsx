@@ -3,6 +3,7 @@ import { CheckIcon, XIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { LabelBadge, OpennessBadge, PartBars, ScoreValue } from "@/components/Score";
+import { ShareCard } from "@/components/ShareCard";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -303,6 +304,12 @@ export function ResultView({ b, privateResult = false }: { b: Bundle; privateRes
             </p>
           ) : (
             <p className="mt-6 text-muted-foreground motion-safe:animate-pulse">Reading it now…</p>
+          )}
+          {/* Only listed Sites have a public page and a score card; Lookups are private by link. */}
+          {!privateResult && b.site?.label && b.siteScore !== null && (
+            <div className="mt-6">
+              <ShareCard domain={b.domain} score={fmtScore(b.siteScore)} rank={b.positions?.site ?? null} total={b.positions?.siteTotal ?? null} />
+            </div>
           )}
           <p className="mt-5 text-xs text-muted-foreground">
             Checked {fmtDate(b.checkedAt)}. Scoring v{b.scoringVersion ?? 1}.{" "}
