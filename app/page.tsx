@@ -34,25 +34,27 @@ export default async function Home() {
   ]);
   return (
     <>
-      {/* The headline, intro and buttons are the first lines of the page being read: each sits on the 24px line grid. */}
-      <ReadingScan bandClassName="border-b pt-10 pb-16 sm:pt-14 sm:pb-24">
-        <h1 data-scan="heading" className="scan-ink w-fit text-4xl leading-[48px] font-semibold tracking-tight sm:text-5xl sm:leading-[72px]">
-          Can AI read it?
-        </h1>
-        <p data-scan="body" className="scan-ink max-w-xl text-[15px] leading-6 text-pretty [--scan-base:var(--muted-foreground)] sm:text-base sm:leading-6">
-          How much of each website an AI agent can actually retrieve and understand, scored 0 to 100. Whether a site allows AI crawlers is shown next to the score, never inside it.
-        </p>
-        <div data-scan="box" className="mt-6 flex h-12 w-fit items-center gap-2">
-          <Link href="/leaderboard" className={cn(buttonVariants({ size: "lg" }), "gap-1.5 px-4")}>
-            See the leaderboard
-            <ArrowRightIcon />
-          </Link>
-          {/* On phones the header's own "Check a site" button is right above, so one button is enough here. */}
-          <span className="hidden sm:contents">
-            <LookupDialog size="lg" variant="outline" className="gap-1.5 bg-background px-4" label="Check your site" />
-          </span>
+      <section className="border-b">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 pt-10 pb-16 sm:px-6 sm:pt-14 sm:pb-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] lg:gap-16">
+          <div>
+            <h1 className="text-4xl leading-tight font-semibold tracking-tight text-balance sm:text-5xl">Can AI read it?</h1>
+            <p className="mt-3 max-w-xl text-[15px] leading-6 text-pretty text-muted-foreground sm:text-base">
+              How much of each website an AI agent can actually retrieve and understand, scored 0 to 100. Whether a site allows AI crawlers is shown next to the score, never inside it.
+            </p>
+            <div className="mt-6 flex items-center gap-2">
+              <Link href="/leaderboard" className={cn(buttonVariants({ size: "lg" }), "gap-1.5 px-4")}>
+                See the leaderboard
+                <ArrowRightIcon />
+              </Link>
+              {/* On phones the header's own "Check a site" button is right above, so one button is enough here. */}
+              <span className="hidden sm:contents">
+                <LookupDialog size="lg" variant="outline" className="gap-1.5 px-4" label="Check your site" />
+              </span>
+            </div>
+          </div>
+          <ReadingScan className="h-56 sm:h-64 lg:h-72" />
         </div>
-      </ReadingScan>
+      </section>
 
       <div className="mt-16 sm:mt-20">
         <TopThree board={board} />

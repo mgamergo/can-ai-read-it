@@ -26,7 +26,7 @@ Browser ──► Next.js (Dokploy, this repo's Dockerfile)
 | `convex/` | Schema, scans, credits, Snapshot / Featured / Lookup, queries. `convex/lib/` is pure logic shared with Next.js and the tests: scoring, robots, Deep Page selection, domains, exclusions. |
 | `scanner/` | Node-only scanning code (plain HTTP, HTML analysis with cheerio, Firecrawl client), used by `"use node"` actions. |
 | `app/`, `components/`, `lib/` | The Next.js frontend: Tailwind CSS v4, shadcn/ui (`components/ui`, Base UI), Recharts charts, Motion and NumberFlow for animation, and Geist. Pages: `/` (landing), `/leaderboard`, `/findings`, `/methodology`, `/site/[domain]`. The landing page's sections are in `components/home/`. |
-| `lib/dither/` | The dithercn engine. `components/ReadingScan.tsx` is the reading-scan band at the top of the home page, a custom `DitherShader` field. The agent skill that explains the engine lives in `.agents/skills/dithercn` (and `.claude/skills/dithercn`). |
+| `lib/dither/` | The dithercn engine. `components/ReadingScan.tsx` is the dithered page being read beside the home page headline, a custom `DitherShader` field. The agent skill that explains the engine lives in `.agents/skills/dithercn` (and `.claude/skills/dithercn`). |
 | `tests/` | Vitest unit tests: robots parsing, scoring, the Site score formula, Deep Page selection, domains. |
 
 ## Setup
