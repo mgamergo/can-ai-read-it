@@ -58,15 +58,21 @@ export function ShareCard({ domain, score, rank, total }: Props) {
     if (!res.ok) throw new Error(`Card image: HTTP ${res.status}`);
     return res.blob();
   };
-  const nativeShare = async () => {
-    const files = [new File([await pngBlob()], file, { type: "image/png" })];
-    await navigator.share(navigator.canShare?.({ files }) ? { files, text, url } : { text, url });
+  // Fetched when the dialog opens: Safari only opens the share sheet straight from the tap, with nothing awaited
+  // first. Until the image is ready, or if it fails, More… shares the link alone.
+  const [png, setPng] = useState<File | null>(null);
+  const prepare = (open: boolean) => {
+    if (!open || !can.share || png) return;
+    pngBlob()
+      .then((blob) => setPng(new File([blob], file, { type: "image/png" })))
+      .catch(() => {});
   };
+  const nativeShare = () => navigator.share(png && navigator.canShare?.({ files: [png] }) ? { files: [png], text, url } : { text, url });
 
   const done_ = (key: string) => done === key && <CheckIcon className="text-score-3" />;
 
   return (
-    <Dialog>
+    <Dialog onOpenChange={prepare}>
       <DialogTrigger render={<Button variant="outline" />}>
         <Share2Icon />
         Share
