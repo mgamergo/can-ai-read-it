@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 import { ScoreRing } from "./ScoreRing";
 import { trackPointer } from "./Spotlight";
 
-type Board = Preloaded<typeof api.leaderboard.sites>;
+type Board = Preloaded<typeof api.leaderboard.home>;
 /** Each part out of the points it's worth, as a bar that grows in after the ring. */
 function PartRows({ parts, play }: { parts: Parts; play: boolean }) {
   return (
@@ -50,8 +50,7 @@ const card =
 
 /** The top three Sites as a bento: the leader large, the next two beside it. Re-ranks glide into place. */
 export function TopThree({ board }: { board: Board }) {
-  const { rows, totals } = usePreloadedQuery(board);
-  const top = rows.slice(0, 3);
+  const { top, totals } = usePreloadedQuery(board);
   const ref = useRef<HTMLOListElement>(null);
   const seen = useInView(ref, onceInView);
 

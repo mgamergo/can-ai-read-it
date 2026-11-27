@@ -7,7 +7,7 @@ import type { api } from "@/convex/_generated/api";
 import { band } from "@/lib/format";
 import { enter, onceInView, snappy } from "@/lib/motion";
 
-type Board = Preloaded<typeof api.leaderboard.sites>;
+type Board = Preloaded<typeof api.leaderboard.home>;
 
 /** The four score bands, left to right, with the score each starts at. */
 const BANDS = [0, 40, 60, 80].map((from, i, a) => ({ from, to: a[i + 1] ?? 100, ...band(from) }));
@@ -20,7 +20,7 @@ const MAX_STACK = 24; // the tallest column, in dots; past this each dot stands 
  * Sites in it.
  */
 export function ScoreSpread({ board }: { board: Board }) {
-  const { rows } = usePreloadedQuery(board);
+  const { scores: all } = usePreloadedQuery(board);
   const wrap = useRef<HTMLDivElement>(null);
   const [w, setW] = useState(0);
   const [hover, setHover] = useState<number | null>(null);
@@ -35,7 +35,7 @@ export function ScoreSpread({ board }: { board: Board }) {
     return () => ro.disconnect();
   }, []);
 
-  const scores = useMemo(() => rows.map((r) => ({ domain: r.domain, score: r.siteScore })).sort((a, b) => a.score - b.score), [rows]);
+  const scores = useMemo(() => [...all].sort((a, b) => a.score - b.score), [all]);
   const median = scores.length ? scores[Math.floor(scores.length / 2)].score : null;
   const counts = BANDS.map((b) => scores.filter((s) => s.score >= b.from && (b.to === 100 ? s.score <= 100 : s.score < b.to)).length);
 

@@ -1,7 +1,7 @@
 // Public read queries: the Site Leaderboard, the Surface Leaderboards, chart data and the dataset.
 import { v } from "convex/values";
 import type { Doc } from "./_generated/dataModel";
-import { query } from "./_generated/server";
+import { type QueryCtx, query } from "./_generated/server";
 import { INDUSTRIES } from "./lib/constants";
 import { CURATED } from "./lib/curated";
 import { type Rejection, classifyPreflight, failedScan, unreadable } from "./lib/rejections";
@@ -9,44 +9,56 @@ import { AI_BOTS } from "./lib/robots";
 import { effectiveIndustry, listedSites, positions, sitePositions, snapshotScores } from "./results";
 import { readSettings } from "./settings";
 
-/** Every listed Site with its Surface scores and its positions on all three leaderboards. */
-export const sites = query({
+/** Every listed Site with its Surface scores and its positions on all three leaderboards, best first. */
+async function board(ctx: QueryCtx) {
+  const listed = await listedSites(ctx);
+  const sitePos = positions(listed, (s) => s.siteScore);
+  const homePos = positions(listed, (s) => s.homeScore);
+  const withDocs = listed.filter((s) => s.docsScore !== undefined);
+  const docsPos = positions(withDocs, (s) => s.docsScore);
+  const rows = listed.map((s) => ({
+    domain: s.domain,
+    title: s.title ?? null,
+    label: s.label!,
+    industry: effectiveIndustry(s),
+    siteScore: s.siteScore,
+    homeScore: s.homeScore,
+    docsScore: s.docsScore ?? null,
+    homeParts: s.homeParts ?? null,
+    docsParts: s.docsParts ?? null,
+    homeUrl: s.homeUrl ?? null,
+    docsUrl: s.docsUrl ?? null,
+    docsHosted: s.docsHosted ?? false,
+    docsPlatform: s.docsPlatform ?? null,
+    homeOpenness: s.homeOpenness ?? "unknown",
+    docsOpenness: s.docsOpenness ?? null,
+    opennessMixed: s.opennessMixed ?? false,
+    homeNoJsRatio: s.homeNoJsRatio ?? null,
+    homeLlms: s.homeLlms ?? null,
+    docsLlms: s.docsLlms ?? null,
+    homeRender: s.homeRender ?? null,
+    checkedAt: s.checkedAt ?? null,
+    trancoRank: s.trancoRank ?? null,
+    rank: sitePos.get(s)!,
+    homeRank: homePos.get(s)!,
+    docsRank: docsPos.get(s) ?? null,
+  }));
+  rows.sort((a, b) => a.rank - b.rank || a.domain.localeCompare(b.domain));
+  return { rows, totals: { sites: listed.length, docs: withDocs.length } };
+}
+
+export const sites = query({ args: {}, handler: board });
+
+/**
+ * The landing page's share of the board: the top three in full, and every Site as just a domain and a score
+ * for the spread chart. The full board is about 1 MB; the page would otherwise carry it in its HTML and then
+ * fetch it again when its live subscription starts.
+ */
+export const home = query({
   args: {},
   handler: async (ctx) => {
-    const listed = await listedSites(ctx);
-    const sitePos = positions(listed, (s) => s.siteScore);
-    const homePos = positions(listed, (s) => s.homeScore);
-    const withDocs = listed.filter((s) => s.docsScore !== undefined);
-    const docsPos = positions(withDocs, (s) => s.docsScore);
-    const rows = listed.map((s) => ({
-      domain: s.domain,
-      title: s.title ?? null,
-      label: s.label!,
-      industry: effectiveIndustry(s),
-      siteScore: s.siteScore,
-      homeScore: s.homeScore,
-      docsScore: s.docsScore ?? null,
-      homeParts: s.homeParts ?? null,
-      docsParts: s.docsParts ?? null,
-      homeUrl: s.homeUrl ?? null,
-      docsUrl: s.docsUrl ?? null,
-      docsHosted: s.docsHosted ?? false,
-      docsPlatform: s.docsPlatform ?? null,
-      homeOpenness: s.homeOpenness ?? "unknown",
-      docsOpenness: s.docsOpenness ?? null,
-      opennessMixed: s.opennessMixed ?? false,
-      homeNoJsRatio: s.homeNoJsRatio ?? null,
-      homeLlms: s.homeLlms ?? null,
-      docsLlms: s.docsLlms ?? null,
-      homeRender: s.homeRender ?? null,
-      checkedAt: s.checkedAt ?? null,
-      trancoRank: s.trancoRank ?? null,
-      rank: sitePos.get(s)!,
-      homeRank: homePos.get(s)!,
-      docsRank: docsPos.get(s) ?? null,
-    }));
-    rows.sort((a, b) => a.rank - b.rank || a.domain.localeCompare(b.domain));
-    return { rows, totals: { sites: listed.length, docs: withDocs.length } };
+    const { rows, totals } = await board(ctx);
+    return { top: rows.slice(0, 3), scores: rows.map((r) => ({ domain: r.domain, score: r.siteScore })), totals };
   },
 });
 

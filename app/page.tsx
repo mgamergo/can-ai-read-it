@@ -28,7 +28,7 @@ function SectionHead({ eyebrow, title, body, id }: { eyebrow: string; title: str
 /** The landing page: the reading-scan hero, the top three, two findings, and the way in to the rest. */
 export default async function Home() {
   const [board, stats, settings] = await Promise.all([
-    preloadQuery(api.leaderboard.sites, {}),
+    preloadQuery(api.leaderboard.home, {}),
     preloadQuery(api.leaderboard.stats, {}),
     fetchQuery(api.settings.publicSettings, {}).catch(() => null),
   ]);
