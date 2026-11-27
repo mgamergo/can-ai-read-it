@@ -27,7 +27,8 @@ function FilterSelect({ value, onChange, items, label }: { value: string; onChan
       <SelectTrigger aria-label={label} className="h-9 min-w-36 shrink-0 bg-background">
         <SelectValue />
       </SelectTrigger>
-      <SelectContent>
+      {/* As wide as the longest option ("Media, Entertainment & Streaming"), never narrower than the trigger. */}
+      <SelectContent className="w-max max-w-[calc(100vw-2rem)] min-w-(--anchor-width)">
         {items.map((i) => (
           <SelectItem key={i.value} value={i.value}>
             {i.label}
