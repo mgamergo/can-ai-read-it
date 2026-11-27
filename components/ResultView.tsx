@@ -51,18 +51,65 @@ function Part({ name, value, max, children }: { name: string; value: number; max
   );
 }
 
-function BotTable({ bots }: { bots: Surface["bots"] }) {
-  const order = { blocked: 0, partial: 1, allowed: 2 } as const;
-  const sorted = [...bots].sort((a, b) => order[a.verdict ?? "allowed"] - order[b.verdict ?? "allowed"] || a.token.localeCompare(b.token));
-  const tone = { blocked: "text-score-0", partial: "text-[color-mix(in_oklch,var(--score-1)_70%,var(--foreground))]", allowed: "text-muted-foreground" } as const;
+type Bot = Surface["bots"][number];
+type Verdict = NonNullable<Bot["verdict"]>;
+
+// The groups that are shown open, most restrictive first. Allowed bots follow, folded away.
+const RESTRICTED: { verdict: Verdict; label: string; tone: string; note?: string }[] = [
+  { verdict: "blocked", label: "Blocked", tone: "text-score-0" },
+  {
+    verdict: "partial",
+    label: "Partly blocked",
+    tone: "text-[color-mix(in_oklch,var(--score-1)_70%,var(--foreground))]",
+    note: "Blocked from some pages, allowed on others",
+  },
+];
+
+function BotChips({ bots }: { bots: Bot[] }) {
   return (
-    <div className="grid gap-x-6 sm:grid-cols-2 lg:grid-cols-3">
-      {sorted.map((b) => (
-        <div key={b.token} className="flex items-center justify-between gap-2 border-b py-1.5 text-sm" title={`${b.operator}, ${b.kind} bot`}>
-          <span className="truncate">{b.token}</span>
-          <span className={cn("shrink-0 text-xs font-medium capitalize", tone[b.verdict ?? "allowed"])}>{b.verdict}</span>
-        </div>
+    <ul className="mt-2 flex flex-wrap gap-1.5">
+      {bots.map((b) => (
+        <li key={b.token}>
+          <Badge variant="outline" className="font-normal" title={`${b.operator}, ${b.kind} bot`}>
+            {b.token}
+          </Badge>
+        </li>
       ))}
+    </ul>
+  );
+}
+
+/** The AI bots grouped by what robots.txt tells them, so the group says the verdict once. */
+function BotGroups({ bots }: { bots: Bot[] }) {
+  const sorted = [...bots].sort((a, b) => a.token.localeCompare(b.token));
+  const withVerdict = (v: Verdict) => sorted.filter((b) => (b.verdict ?? "allowed") === v);
+  const allowed = withVerdict("allowed");
+  return (
+    <div className="grid gap-4">
+      {RESTRICTED.map(({ verdict, label, tone, note }) => {
+        const group = withVerdict(verdict);
+        if (group.length === 0) return null;
+        return (
+          <div key={verdict}>
+            <div className="flex flex-wrap items-baseline gap-x-2">
+              <h4 className="text-sm">
+                <span className={cn("font-medium", tone)}>{label}</span>
+                <span className="tabular text-muted-foreground"> · {group.length}</span>
+              </h4>
+              {note && <p className="text-xs text-muted-foreground">{note}</p>}
+            </div>
+            <BotChips bots={group} />
+          </div>
+        );
+      })}
+      {allowed.length > 0 && (
+        <details className="text-sm">
+          <summary className="cursor-pointer text-muted-foreground hover:text-foreground">
+            {allowed.length === bots.length ? `All ${bots.length} AI bots we check are allowed` : `Allowed · ${allowed.length}`}
+          </summary>
+          <BotChips bots={allowed} />
+        </details>
+      )}
     </div>
   );
 }
@@ -70,7 +117,6 @@ function BotTable({ bots }: { bots: Surface["bots"] }) {
 function SurfaceCard({ s, entry }: { s: Surface; entry: Page | undefined }) {
   const p = s.score;
   const pct = entry?.noJsRatio;
-  const allAllowed = s.bots.every((b) => b.verdict === "allowed");
   return (
     <Card>
       <CardHeader>
@@ -129,15 +175,8 @@ function SurfaceCard({ s, entry }: { s: Surface; entry: Page | undefined }) {
           <div className="mt-3">
             {s.robots.unknown ? (
               <p className="text-sm text-muted-foreground">We couldn&rsquo;t read this host&rsquo;s robots.txt (HTTP {s.robots.status ?? "error"}), so its rules are unknown.</p>
-            ) : allAllowed ? (
-              <details className="text-sm">
-                <summary className="cursor-pointer text-muted-foreground hover:text-foreground">All {s.bots.length} AI bots we check are allowed</summary>
-                <div className="mt-2">
-                  <BotTable bots={s.bots} />
-                </div>
-              </details>
             ) : (
-              <BotTable bots={s.bots} />
+              <BotGroups bots={s.bots} />
             )}
           </div>
           {s.robots.contentSignal && (
