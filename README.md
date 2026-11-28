@@ -36,22 +36,6 @@ Browser ──► Next.js (Docker image from this repo)
 
 Each Entry Page is read twice: once over plain HTTP, the way a simple agent fetches a page (no JavaScript), and once through [Firecrawl](https://firecrawl.dev), the way a capable agent does. The gap between the two shows how much of a site is lost without a browser.
 
-### Built with
-
-[Next.js](https://nextjs.org) 16 · [Convex](https://convex.dev) · [Firecrawl](https://firecrawl.dev) · [OpenRouter](https://openrouter.ai) · Tailwind CSS v4 · [shadcn/ui](https://ui.shadcn.com) (Base UI) · Recharts · Motion · NumberFlow · Geist · Vitest
-
-### Project layout
-
-| Folder | What's in it |
-|---|---|
-| `convex/` | Schema, scans, credits, Snapshot / Featured / Lookup, queries. `convex/lib/` is pure logic shared with Next.js and the tests: scoring, robots parsing, Deep Page selection, domains, exclusions. |
-| `scanner/` | Node-only scanning code (plain HTTP, HTML analysis with cheerio, the Firecrawl client), used by `"use node"` actions. |
-| `app/`, `components/`, `lib/` | The frontend. Pages: `/`, `/leaderboard`, `/findings`, `/methodology`, `/site/[domain]`. The home page's sections are in `components/home/`. |
-| `lib/dither/` | The dithercn engine behind the dithered visuals, such as `components/ReadingScan.tsx` on the home page. |
-| `lists/` | `companies-curated.csv`, the 1,200 Sites in the Snapshot ([ADR 0003](docs/adr/0003-the-snapshot-list-is-a-curated-csv.md)). |
-| `tests/` | Vitest unit tests: robots parsing, scoring, the Site score formula, Deep Page selection, domains. |
-| `docs/` | The product spec, architecture decision records and the decisions log. |
-
 The vocabulary (Site, Surface, Entry Page, Deep Page, Openness…) is defined in [`GLOSSARY.md`](GLOSSARY.md). Design decisions are in [`docs/adr/`](docs/adr/) and [`docs/DECISIONS-LOG.md`](docs/DECISIONS-LOG.md).
 
 ## Running it locally
