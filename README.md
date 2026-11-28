@@ -201,3 +201,7 @@ Issues and pull requests are welcome, especially:
 Before opening a PR, run `npm run typecheck`, `npm run lint` and `npm test`. A change to scoring should update `METHODOLOGY.md` and the tests in `tests/` with it.
 
 **Site owners:** to have your site removed from the index, follow the instructions at [`/methodology#removal`](https://cari.mgamergo.space/methodology#removal).
+
+## License
+
+[MIT](LICENSE)

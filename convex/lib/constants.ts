@@ -1,7 +1,7 @@
 // Shared constants. Pure module: safe to import from queries, mutations, actions and Next.js.
 import { DEFAULT_WEIGHTS } from "./scoring";
 
-export const PUBLIC_HOST = "canaireadit.mgamergo.space";
+export const PUBLIC_HOST = "cari.mgamergo.space";
 export const USER_AGENT = `CanAIReadIt/1.0 (+https://${PUBLIC_HOST})`;
 
 /** Where a Site came from. Shown as the row label on the leaderboards. */

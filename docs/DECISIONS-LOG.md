@@ -86,7 +86,7 @@ Choices made while building v1 where the spec left room. Each one names what was
 
 ## Open questions for the owner
 
-- **Dataset licence** (e.g. CC BY 4.0) and the **removal-request URL** (`settings.removalRequestUrl`).
+- **Dataset licence** (the code is MIT; the dataset could take e.g. CC BY 4.0) and the **removal-request URL** (`settings.removalRequestUrl`).
 - **Convex storage on the free plan (1 GB).** Entry Page copies and screenshots are roughly 150–300 KB per Entry Page. The Snapshot (~1,300 Entry Pages) fits comfortably, but thousands of Lookups would not. If storage grows, a cleanup job could drop the gzipped HTML copies older than N days.
 - **Featured budget.** 50 Sites × (25 pages + 1 map) is up to 1,300 credits, slightly over the 1,250 limit. The limit stops the scan, so the last Sites in the queue could miss their Deep Pages. Either raise `budgetLimits.featured` to 1,300 or lower `featuredMaxPages` to 24.
 - **Firecrawl "unsupported" Sites** are left unranked (entry 11). If the owner would rather show them as "Can't read it", change `isMeasurable` in `convex/lib/scoring.ts` and run `rescore:all`.

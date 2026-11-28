@@ -2,7 +2,7 @@
 
 Can AI Read It? measures how **readable** a website is for an AI agent that actually tries to read it: can the agent retrieve the content and understand it? Whether the site's policies *allow* AI crawlers is a separate question called **Openness**. We report it next to the score and never fold it into the score.
 
-The public version of this page is at [`/methodology`](https://canaireadit.mgamergo.space/methodology). The numbers below come from [`convex/lib/scoring.ts`](convex/lib/scoring.ts); if the two ever disagree, the code is right and this file is a bug.
+The public version of this page is at [`/methodology`](https://cari.mgamergo.space/methodology). The numbers below come from [`convex/lib/scoring.ts`](convex/lib/scoring.ts); if the two ever disagree, the code is right and this file is a bug.
 
 ## What gets scored
 
@@ -18,7 +18,7 @@ The public version of this page is at [`/methodology`](https://canaireadit.mgame
 
 Every Entry Page is read twice:
 
-1. **Plain HTTP**, the way a simple agent fetches a page: no JavaScript, an honest User-Agent (`CanAIReadIt/1.0 (+https://canaireadit.mgamergo.space)`). This costs us nothing.
+1. **Plain HTTP**, the way a simple agent fetches a page: no JavaScript, an honest User-Agent (`CanAIReadIt/1.0 (+https://cari.mgamergo.space)`). This costs us nothing.
 2. **Rendered**, through Firecrawl, the way a browser-based agent sees it: JavaScript runs, and we get the rendered HTML, the page as markdown, and a screenshot. We never use stealth or enhanced proxies. If a site blocks the reader, we record that as a result instead of trying to get around it.
 
 All the free checks (`robots.txt`, `llms.txt`, sitemap, markdown negotiation, docs discovery) use plain HTTP.

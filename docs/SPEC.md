@@ -1,6 +1,6 @@
 # Can AI Read It? — Product Spec (v1)
 
-Public name: **Can AI Read It?** · Headline: **"Can AI read it?"** · Host: `canaireadit.mgamergo.space` (self-hosted on the owner's Dokploy VPS).
+Public name: **Can AI Read It?** · Headline: **"Can AI read it?"** · Host: `cari.mgamergo.space` (self-hosted on the owner's Dokploy VPS).
 
 Vocabulary is defined in [`GLOSSARY.md`](../GLOSSARY.md). Use those terms exactly in code, UI copy and docs. Architecture decisions live in [`docs/adr/`](./adr/).
 
@@ -40,7 +40,7 @@ AI-Ready Score of an Entry Page: four weighted parts adding up to 100 (Discovera
 - Write `METHODOLOGY.md` and a public methodology page that explains every check, weight and formula in plain words, including why Openness is kept separate.
 
 ## Checks: free versus Firecrawl
-- **Plain HTTP, no credits** (honest User-Agent, e.g. `CanAIReadIt/1.0 (+https://canaireadit.mgamergo.space)`):
+- **Plain HTTP, no credits** (honest User-Agent, e.g. `CanAIReadIt/1.0 (+https://cari.mgamergo.space)`):
   - `robots.txt`: rules for each AI bot, covering GPTBot, ChatGPT-User, OAI-SearchBot, ClaudeBot, Claude-User, Claude-SearchBot, anthropic-ai, Google-Extended, PerplexityBot, Perplexity-User, CCBot, Applebot-Extended, Bytespider, Meta-ExternalAgent, Amazonbot, plus any others that are documented. Also record whether a `Content-Signal` directive is present.
   - `llms.txt` / `llms-full.txt`, sitemap, raw HTML, markdown content negotiation, Docs Surface detection.
 - **Firecrawl:** only to load each Entry Page and Deep Page fully, with formats `markdown` + `html` + viewport `screenshot`, plus `/map` for picking Deep Pages.

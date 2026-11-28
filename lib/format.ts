@@ -2,7 +2,7 @@
 import { V1_WEIGHTS } from "@/convex/lib/scoring";
 import type { PartKey, Weights } from "@/convex/lib/types";
 
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://canaireadit.mgamergo.space").replace(/\/$/, "");
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://cari.mgamergo.space").replace(/\/$/, "");
 export const REPO_URL = "https://github.com/mgamergo/can-ai-read-it";
 
 /** Score bands, read like an eye-test result. `color` is a CSS variable; `hex` is for OG images. */
