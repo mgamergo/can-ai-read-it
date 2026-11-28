@@ -138,7 +138,7 @@ export function TopThree({ board }: { board: Board }) {
                     rank={r.rank}
                     total={totals.sites}
                     size="icon"
-                    className={cn("absolute text-muted-foreground", lead ? "right-4 bottom-4 sm:right-6 sm:bottom-6" : "top-2 right-2")}
+                    className={cn("absolute", lead ? "right-4 bottom-4 sm:right-6 sm:bottom-6" : "top-2 right-2")}
                   />
                 </motion.li>
               );

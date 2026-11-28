@@ -2,6 +2,7 @@ import { fetchQuery, preloadQuery } from "convex/nextjs";
 import { ArrowRightIcon } from "lucide-react";
 import Link from "next/link";
 import { LookupDialog } from "@/components/LookupBox";
+import { GitHubIcon } from "@/components/GitHubIcon";
 import { ReadingScan } from "@/components/ReadingScan";
 import { Pointers } from "@/components/home/Pointers";
 import { ScoreSpread } from "@/components/home/ScoreSpread";
@@ -9,6 +10,7 @@ import { TopThree } from "@/components/home/TopThree";
 import { WebIn100 } from "@/components/home/WebIn100";
 import { buttonVariants } from "@/components/ui/button";
 import { api } from "@/convex/_generated/api";
+import { REPO_URL } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
@@ -50,6 +52,15 @@ export default async function Home() {
               <span className="hidden sm:contents">
                 <LookupDialog size="lg" variant="outline" className="gap-1.5 px-4" label="Check your site" />
               </span>
+              <a
+                href={REPO_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={cn(buttonVariants({ size: "lg", variant: "ghost" }), "gap-1.5 px-3 text-muted-foreground")}
+              >
+                <GitHubIcon className="size-4" />
+                GitHub
+              </a>
             </div>
           </div>
           <ReadingScan className="h-56 sm:h-64 lg:h-72" />

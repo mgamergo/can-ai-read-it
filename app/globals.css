@@ -218,3 +218,56 @@
     }
   }
 }
+
+/* The Share button's idle cue: every few seconds the icon hops and a brand ring pings out from the
+   button. It stops while the pointer is on the button or its dialog is open. */
+@layer components {
+  .share-cue {
+    position: relative;
+  }
+  .share-cue::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .share-cue::after {
+      animation: share-ping 3.6s ease-out infinite;
+    }
+    .share-cue > svg {
+      animation: share-hop 3.6s ease-in-out infinite;
+    }
+    .share-cue:hover::after,
+    .share-cue:hover > svg,
+    .share-cue[aria-expanded="true"]::after,
+    .share-cue[aria-expanded="true"] > svg {
+      animation: none;
+    }
+  }
+}
+
+@keyframes share-ping {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in oklch, var(--brand) 55%, transparent);
+  }
+  40%,
+  100% {
+    box-shadow: 0 0 0 8px color-mix(in oklch, var(--brand) 0%, transparent);
+  }
+}
+
+@keyframes share-hop {
+  0%,
+  16%,
+  100% {
+    transform: none;
+  }
+  5% {
+    transform: translateY(-2px) rotate(-14deg) scale(1.15);
+  }
+  10% {
+    transform: translateY(0) rotate(8deg) scale(1.05);
+  }
+}

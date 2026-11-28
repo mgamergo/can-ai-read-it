@@ -7,7 +7,7 @@ import { LookupDialog } from "@/components/LookupBox";
 import { MotionProvider, NavLinks, NavTabs } from "@/components/NavLinks";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { SITE_URL } from "@/lib/format";
+import { REPO_URL, SITE_URL } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import "./globals.css";
 
@@ -83,6 +83,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   <Link className="hover:text-foreground" href="/methodology#removal">
                     Request removal
                   </Link>
+                  <a className="hover:text-foreground" href={REPO_URL} target="_blank" rel="noopener noreferrer">
+                    GitHub
+                  </a>
                 </nav>
               </div>
             </footer>

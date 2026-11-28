@@ -5,6 +5,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { SITE_URL } from "@/lib/format";
+import { cn } from "@/lib/utils";
 
 const linkButton = buttonVariants({ variant: "outline" });
 
@@ -82,7 +83,17 @@ export function ShareCard({ domain, score, rank, total, size = "default", classN
   return (
     <Dialog onOpenChange={prepare}>
       <DialogTrigger
-        render={<Button variant={size === "icon" ? "ghost" : "outline"} size={size === "icon" ? "icon-sm" : size} className={className} />}
+        render={
+          <Button
+            variant={size === "icon" ? "ghost" : "outline"}
+            size={size === "icon" ? "icon-sm" : size}
+            className={cn(
+              "share-cue text-brand hover:text-brand aria-expanded:text-brand",
+              size === "icon" ? "bg-brand/10 hover:bg-brand/15 dark:hover:bg-brand/15" : "border-brand/40 dark:border-brand/40",
+              className,
+            )}
+          />
+        }
         title={size === "icon" ? `Share ${domain}'s score` : undefined}
       >
         <Share2Icon />
